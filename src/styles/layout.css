@@ -493,3 +493,25 @@ html.nav-menu-open {
     transition: none;
   }
 }
+
+/* ---------- Skip link ----------
+   First focusable element on every page (SiteLayout). Parked above the
+   viewport and slid in only on keyboard focus, so it never shows for mouse
+   or touch visitors. z-index sits above the nav (100) and page transition. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10000;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}

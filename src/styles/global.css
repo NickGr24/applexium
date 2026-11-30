@@ -87,6 +87,20 @@ button:focus-visible,
   outline-offset: 3px;
 }
 
+/* Text for assistive tech only (link context a sighted visitor gets from
+   the surrounding layout). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .container {
   width: var(--container);
   margin-inline: auto;

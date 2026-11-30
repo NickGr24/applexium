@@ -38,11 +38,12 @@ mkdirSync(dirname(enIndexCopy), { recursive: true })
 copyFileSync(enHome, enIndexCopy)
 
 // --- 2. dist/sitemap.xml ---------------------------------------------------
-const lastmod = new Date(
-  process.env.SOURCE_DATE_EPOCH ? Number(process.env.SOURCE_DATE_EPOCH) * 1000 : Date.now(),
-)
-  .toISOString()
-  .slice(0, 10)
+// No <lastmod>. It used to be the build date, stamped identically on every
+// URL at every deploy — the 2026-11 audit flagged it (40/40 URLs sharing one
+// date), and Google ignores lastmod site-wide once it proves unreliable.
+// A static build has no per-page modification date to offer (CI and the
+// gh-pages mirror build from shallow or git-less checkouts), so omitting it
+// is the honest option; crawlers fall back to their own recrawl signals.
 
 const sitemapPages = pages.filter((p) => p.inSitemap)
 
@@ -53,7 +54,6 @@ const urlEntry = (lang, slug) => {
   return [
     '  <url>',
     `    <loc>${xmlEscape(loc)}</loc>`,
-    `    <lastmod>${lastmod}</lastmod>`,
     `    <xhtml:link rel="alternate" hreflang="ro" href="${xmlEscape(roUrl)}"/>`,
     `    <xhtml:link rel="alternate" hreflang="en" href="${xmlEscape(enUrl)}"/>`,
     `    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEscape(roUrl)}"/>`,

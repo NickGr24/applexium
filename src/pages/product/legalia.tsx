@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Faq } from '../../components/Faq'
 import { MagneticButton } from '../../components/MagneticButton'
 import { MonoLabel } from '../../components/MonoLabel'
 import { RevealText } from '../../components/RevealText'
@@ -9,7 +10,8 @@ import { SpotlightCard } from '../../components/SpotlightCard'
 import { StatCount } from '../../components/StatCount'
 import { localePath, t, useLang, type Lang } from '../../i18n'
 import { BeamsRBBackground } from '../../scenes/BeamsRBBackground'
-import { softwareApplicationJsonLd } from '../../site/jsonld'
+import { faqItems } from '../../site/faq'
+import { faqPageJsonLd, softwareApplicationJsonLd } from '../../site/jsonld'
 import { ProductPage } from './ProductPage'
 import './legalia.css'
 
@@ -180,11 +182,19 @@ function Facts({ lang }: { lang: Lang }) {
   )
 }
 
+function Questions({ lang }: { lang: Lang }) {
+  return (
+    <Section id="intrebari" index="06" label={t(lang, 'legalia.faq.label')} title={t(lang, 'legalia.faq.title')}>
+      <Faq items={faqItems(lang, 'legalia')} />
+    </Section>
+  )
+}
+
 function FinalCta({ lang }: { lang: Lang }) {
   return (
     <section className="product-final">
       <div className="product-final__inner container">
-        <MonoLabel index="06">{t(lang, 'legalia.final.label')}</MonoLabel>
+        <MonoLabel index="07">{t(lang, 'legalia.final.label')}</MonoLabel>
         <SplitHeading as="h2" className="product-final__title">
           {t(lang, 'legalia.final.title')}
         </SplitHeading>
@@ -209,7 +219,7 @@ export default function Legalia() {
 
   return (
     <>
-      <Seo page="legalia" lang={lang} jsonLd={[softwareApplicationJsonLd('legalia', lang)]} />
+      <Seo page="legalia" lang={lang} jsonLd={[softwareApplicationJsonLd('legalia', lang), faqPageJsonLd(lang, 'legalia')]} />
 
       <ProductPage
         background={
@@ -247,6 +257,7 @@ export default function Legalia() {
             <Preview lang={lang} />
             <Audiences lang={lang} />
             <Facts lang={lang} />
+            <Questions lang={lang} />
             <FinalCta lang={lang} />
           </>
         }

@@ -1,10 +1,19 @@
 import { type Lang, t } from '../i18n'
 
-/** Number of entries under `home.faq.items` in both dictionaries. */
-const FAQ_COUNT = 6
+/** Pages that carry a visible FAQ, mapped to the number of entries under
+ * `<page>.faq.items` in both dictionaries. The product pages got theirs in
+ * the 2026-11 GEO pass (the audit's `aeo-faq-only-home`). */
+const FAQ_COUNT = {
+  home: 6,
+  emmi: 7,
+  legalia: 6,
+  precedentia: 6,
+} as const
+
+export type FaqPage = keyof typeof FAQ_COUNT
 
 /**
- * The home page's questions and answers, read from the translation dictionaries.
+ * A page's questions and answers, read from the translation dictionaries.
  *
  * Both the visible accordion and the FAQPage structured data are built from this
  * one function, so the markup always restates text that is actually on the page —
@@ -12,9 +21,9 @@ const FAQ_COUNT = 6
  * step. `t` throws on a missing key, so a partial translation fails the build
  * rather than shipping an empty answer.
  */
-export function faqItems(lang: Lang): { q: string; a: string }[] {
-  return Array.from({ length: FAQ_COUNT }, (_, i) => ({
-    q: t(lang, `home.faq.items.${i}.q`),
-    a: t(lang, `home.faq.items.${i}.a`),
+export function faqItems(lang: Lang, page: FaqPage = 'home'): { q: string; a: string }[] {
+  return Array.from({ length: FAQ_COUNT[page] }, (_, i) => ({
+    q: t(lang, `${page}.faq.items.${i}.q`),
+    a: t(lang, `${page}.faq.items.${i}.a`),
   }))
 }

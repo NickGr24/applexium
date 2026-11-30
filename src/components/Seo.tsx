@@ -1,7 +1,18 @@
 import { Head } from 'vite-react-ssg'
 import { type Lang, localePath } from '../i18n'
 import pages from '../site/pages.json'
+import { breadcrumbJsonLd } from '../site/jsonld'
 import { pageMeta, SITE_ORIGIN } from '../site/meta'
+
+/** Pages that get no automatic BreadcrumbList: home is the trail's root and
+ * 404 is not a place in the site's hierarchy. Profiles build their own
+ * (inside `personJsonLd`), detected below by type. */
+const NO_BREADCRUMB = new Set(['home', 'not-found'])
+
+function hasBreadcrumb(obj: object): boolean {
+  const o = obj as { '@type'?: string; '@graph'?: { '@type'?: string }[] }
+  return o['@type'] === 'BreadcrumbList' || !!o['@graph']?.some(n => n['@type'] === 'BreadcrumbList')
+}
 
 // No `<link rel="preload" as="font">` here, deliberately. This component used
 // to preload Clash Display 500 (every page's H1) to start that fetch early.
@@ -20,6 +31,8 @@ export function Seo({ page, lang, jsonLd = [] }: { page: string; lang: Lang; jso
   const slug = pages.find(p => p.id === page)!.slug
   const m = pageMeta[page][lang]
   const url = SITE_ORIGIN + localePath(lang, slug)
+  const blocks =
+    NO_BREADCRUMB.has(page) || jsonLd.some(hasBreadcrumb) ? jsonLd : [...jsonLd, breadcrumbJsonLd(page, lang)]
   return (
     <Head>
       <html lang={lang} />
@@ -35,7 +48,7 @@ export function Seo({ page, lang, jsonLd = [] }: { page: string; lang: Lang; jso
       <meta property="og:image" content={`${SITE_ORIGIN}/og-image.png`} />
       <meta property="og:locale" content={lang === 'ro' ? 'ro_RO' : 'en_US'} />
       <meta name="twitter:card" content="summary_large_image" />
-      {jsonLd.map((obj, i) => (
+      {blocks.map((obj, i) => (
         <script key={i} type="application/ld+json">
           {JSON.stringify(obj)}
         </script>

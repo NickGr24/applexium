@@ -1,4 +1,5 @@
 import { useCallback, type ReactNode } from 'react'
+import { Faq } from '../../components/Faq'
 import { MagneticButton } from '../../components/MagneticButton'
 import { MonoLabel } from '../../components/MonoLabel'
 import { RevealText } from '../../components/RevealText'
@@ -8,7 +9,8 @@ import { SplitHeading } from '../../components/SplitHeading'
 import { SpotlightCard } from '../../components/SpotlightCard'
 import { localePath, t, useLang, type Lang } from '../../i18n'
 import { ThreadsBackground } from '../../scenes/ThreadsBackground'
-import { softwareApplicationJsonLd } from '../../site/jsonld'
+import { faqItems } from '../../site/faq'
+import { faqPageJsonLd, softwareApplicationJsonLd } from '../../site/jsonld'
 import { ProductPage } from './ProductPage'
 import './emmi.css'
 
@@ -83,6 +85,11 @@ const CHANNELS: { key: ChannelKey; icon: ReactNode }[] = [
 
 const CAPABILITY_KEYS = ['item1', 'item2', 'item3', 'item4', 'item5', 'item6', 'item7'] as const
 
+const HOW_STEPS = [0, 1, 2, 3] as const
+
+/** The product's own site — sign-up and the client dashboard. */
+const EMMI_SITE = 'https://emmi-agent.com/'
+
 const GUARANTEE_KEYS = ['speed', 'voice', 'documents', 'connections', 'memory', 'hosting'] as const
 
 function Channels({ lang }: { lang: Lang }) {
@@ -108,9 +115,34 @@ function Channels({ lang }: { lang: Lang }) {
   )
 }
 
+/** "How does Emmi work?" (2026-11 GEO audit, `aeo-no-how-it-works`): the
+ * setup-to-reporting flow as one ordered list, restating facts the cards
+ * below and the trust page already state, so it can be quoted as one
+ * answer. Ends with the cross-link to the product's own site. */
+function HowItWorks({ lang }: { lang: Lang }) {
+  return (
+    <Section id="cum-functioneaza" index="03" label={t(lang, 'emmi.how.label')} title={t(lang, 'emmi.how.title')}>
+      <p className="emmi-channels__intro">{t(lang, 'emmi.how.intro')}</p>
+      <RevealText>
+        <ol className="emmi-capabilities__list emmi-how__steps">
+          {HOW_STEPS.map(i => (
+            <li key={i}>{t(lang, `emmi.how.steps.${i}`)}</li>
+          ))}
+        </ol>
+      </RevealText>
+      <p className="emmi-channels__intro emmi-how__site">
+        {t(lang, 'emmi.how.site')}{' '}
+        <a href={EMMI_SITE} target="_blank" rel="noopener">
+          emmi-agent.com
+        </a>
+      </p>
+    </Section>
+  )
+}
+
 function Capabilities({ lang }: { lang: Lang }) {
   return (
-    <Section index="03" label={t(lang, 'emmi.capabilities.label')} title={t(lang, 'emmi.capabilities.title')}>
+    <Section index="04" label={t(lang, 'emmi.capabilities.label')} title={t(lang, 'emmi.capabilities.title')}>
       <RevealText>
         <ul className="emmi-capabilities__list">
           {CAPABILITY_KEYS.map(key => (
@@ -124,7 +156,7 @@ function Capabilities({ lang }: { lang: Lang }) {
 
 function Guarantees({ lang }: { lang: Lang }) {
   return (
-    <Section index="04" label={t(lang, 'emmi.guarantees.label')} title={t(lang, 'emmi.guarantees.title')}>
+    <Section index="05" label={t(lang, 'emmi.guarantees.label')} title={t(lang, 'emmi.guarantees.title')}>
       <div className="spotlight-grid">
         {GUARANTEE_KEYS.map(key => (
           <SpotlightCard
@@ -138,11 +170,19 @@ function Guarantees({ lang }: { lang: Lang }) {
   )
 }
 
+function Questions({ lang }: { lang: Lang }) {
+  return (
+    <Section id="intrebari" index="06" label={t(lang, 'emmi.faq.label')} title={t(lang, 'emmi.faq.title')}>
+      <Faq items={faqItems(lang, 'emmi')} />
+    </Section>
+  )
+}
+
 function FinalCta({ lang, onTryWidget }: { lang: Lang; onTryWidget: () => void }) {
   return (
     <section className="product-final">
       <div className="product-final__inner container">
-        <MonoLabel index="05">{t(lang, 'emmi.final.label')}</MonoLabel>
+        <MonoLabel index="07">{t(lang, 'emmi.final.label')}</MonoLabel>
         <SplitHeading as="h2" className="product-final__title">
           {t(lang, 'emmi.final.title')}
         </SplitHeading>
@@ -200,7 +240,7 @@ export default function Emmi() {
 
   return (
     <>
-      <Seo page="emmi" lang={lang} jsonLd={[softwareApplicationJsonLd('emmi', lang)]} />
+      <Seo page="emmi" lang={lang} jsonLd={[softwareApplicationJsonLd('emmi', lang), faqPageJsonLd(lang, 'emmi')]} />
 
       <ProductPage
         background={
@@ -235,8 +275,10 @@ export default function Emmi() {
         chapters={
           <>
             <Channels lang={lang} />
+            <HowItWorks lang={lang} />
             <Capabilities lang={lang} />
             <Guarantees lang={lang} />
+            <Questions lang={lang} />
             <FinalCta lang={lang} onTryWidget={openWidget} />
           </>
         }

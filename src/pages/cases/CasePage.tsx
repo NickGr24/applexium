@@ -15,6 +15,17 @@ import '../cases.css'
  * supplied yet (results, testimonial) are simply not rendered — see
  * src/site/cases.ts for why they start empty.
  */
+/** "2026-09-04" -> "4 septembrie 2026" / "4 September 2026". Fixed to UTC
+ * so the pre-rendered text and the hydrated text cannot disagree. */
+function formatDate(iso: string, lang: 'ro' | 'en'): string {
+  return new Intl.DateTimeFormat(lang === 'ro' ? 'ro-RO' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${iso}T00:00:00Z`))
+}
+
 export function CasePage({ id }: { id: CaseKey }) {
   const lang = useLang()
   const study = caseByKey(id)
@@ -55,6 +66,10 @@ export function CasePage({ id }: { id: CaseKey }) {
           <li>
             <span className="mono-label">{t(lang, 'cases.common.year')}</span>
             <span>{study.year}</span>
+          </li>
+          <li>
+            <span className="mono-label">{t(lang, 'cases.common.published')}</span>
+            <time dateTime={study.published}>{formatDate(study.published, lang)}</time>
           </li>
           <li>
             <span className="mono-label">{t(lang, 'cases.common.visit')}</span>

@@ -109,7 +109,7 @@ export function Nav() {
               from the very first frame — fetchPriority hints the browser to
               fetch it ahead of same-priority discovered-later resources
               instead of at the default priority an <img> otherwise gets. */}
-          <img src="/brand/applexium-horizontal.png" alt="Applexium" fetchPriority="high" />
+          <img src="/brand/applexium-horizontal.png" alt="Applexium" width={726} height={180} fetchPriority="high" />
         </Link>
 
         <nav className="nav__links" aria-label={t(lang, 'nav.primary')}>

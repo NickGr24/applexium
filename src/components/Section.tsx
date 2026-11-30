@@ -12,6 +12,10 @@ type SectionProps = {
   label: string
   index: string
   title: string
+  /** Heading level of the title. A page whose first section *is* the page
+   * (Team, Projects) passes `'h1'` so the document has exactly one h1;
+   * every other section stays an h2 under the page's own hero h1. */
+  titleAs?: 'h1' | 'h2'
   children?: React.ReactNode
 }
 
@@ -26,7 +30,7 @@ type SectionProps = {
  * state (full width), so the server and reduced-motion visitors never see
  * a collapsed line waiting to animate.
  */
-export function Section({ id, label, index, title, children }: SectionProps) {
+export function Section({ id, label, index, title, titleAs = 'h2', children }: SectionProps) {
   const lineRef = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
 
@@ -51,7 +55,7 @@ export function Section({ id, label, index, title, children }: SectionProps) {
         <MonoLabel index={index}>{label}</MonoLabel>
         <div ref={lineRef} className="section__line" aria-hidden="true" />
       </header>
-      <SplitHeading as="h2" className="section__title">
+      <SplitHeading as={titleAs} className="section__title">
         {title}
       </SplitHeading>
       <div className="section__content">{children}</div>

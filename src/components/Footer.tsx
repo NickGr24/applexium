@@ -22,7 +22,7 @@ export function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           <Link to={localePath(lang, '')} className="footer__logo" aria-label="Applexium">
-            <img src="/brand/applexium-horizontal.png" alt="Applexium" />
+            <img src="/brand/applexium-horizontal.png" alt="Applexium" width={726} height={180} />
           </Link>
           <p className="footer__copy mono-label">
             © {year} Applexium. {t(lang, 'footer.rights')}

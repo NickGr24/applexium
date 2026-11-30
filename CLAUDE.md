@@ -57,7 +57,8 @@ src/
                          Add a page here first, then wire routes.tsx + pageMeta.
     meta.ts              Per-page <title>/<meta description>, both languages, keyed
                          by pages.json's `id`. tests/meta.test.ts enforces every
-                         page has both languages and description length > 50 chars.
+                         page has both languages, descriptions of 100–128 chars
+                         (SERP snippet ~920px) and titles of 25–60 chars.
     jsonld.ts            JSON-LD factories (Organization, WebSite, SoftwareApplication,
                           Person, ContactPage, WebPage, BreadcrumbList, LegalPage's own type)
   i18n/

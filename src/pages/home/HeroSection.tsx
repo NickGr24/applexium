@@ -132,8 +132,11 @@ export function HeroSection({ lang }: { lang: Lang }) {
 
         <div className="hero__copy container" ref={copyRef}>
           <h1 className="hero__title">
-            <span className="hero__line">{t(lang, 'home.hero.line1')}</span>
-            <span className="hero__line">{t(lang, 'home.hero.line2')}</span>
+            {/* The {' '} separators are invisible (the lines are blocks) but
+                keep CSS-less text extractors from gluing "deja" + "în" into
+                "dejaîn" (2026-11 GEO audit). */}
+            <span className="hero__line">{t(lang, 'home.hero.line1')}</span>{' '}
+            <span className="hero__line">{t(lang, 'home.hero.line2')}</span>{' '}
             <span className="hero__line">{t(lang, 'home.hero.line3')}</span>
           </h1>
 

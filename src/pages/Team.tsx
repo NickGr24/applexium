@@ -20,7 +20,7 @@ function TeamCard({ member, lang, first }: { member: (typeof MEMBERS)[number]; l
   return (
     <Link className="team-card" to={localePath(lang, member.slug)}>
       <div className="team-card__photo photo-hover">
-        {/* alt="" — the name is already the card's own visible <h3>, right
+        {/* alt="" — the name is already the card's own visible <h2>, right
             below; repeating it here would just double the Link's
             accessible name (same call as `home.css`'s `.case__media`). */}
         {/* The first card's photo is the LCP element on phones: lazy-loading
@@ -36,7 +36,7 @@ function TeamCard({ member, lang, first }: { member: (typeof MEMBERS)[number]; l
           decoding="async"
         />
       </div>
-      <h3 className="team-card__name">{name}</h3>
+      <h2 className="team-card__name">{name}</h2>
       <span className="team-card__role mono-label">{t(lang, `team.${member.key}.role`)}</span>
       <p className="team-card__text">{t(lang, `team.${member.key}.text`)}</p>
       <span className="team-card__cta" aria-hidden="true">
@@ -53,7 +53,7 @@ export default function Team() {
     <>
       <Seo page="team" lang={lang} jsonLd={[aboutPageJsonLd(lang)]} />
 
-      <Section id="team" index="01" label={t(lang, 'team.label')} title={t(lang, 'team.title')}>
+      <Section id="team" index="01" label={t(lang, 'team.label')} title={t(lang, 'team.title')} titleAs="h1">
         <RevealText>
           <p className="team-intro">{t(lang, 'team.intro')}</p>
         </RevealText>

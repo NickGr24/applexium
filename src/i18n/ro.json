@@ -7,7 +7,8 @@
     "contact": "Contact",
     "primary": "Navigare principală",
     "menuOpen": "Deschide meniul",
-    "menuClose": "Închide meniul"
+    "menuClose": "Închide meniul",
+    "skip": "Sari la conținut"
   },
   "footer": {
     "rights": "Toate drepturile rezervate.",
@@ -36,7 +37,7 @@
       "line1": "Agentul AI care lucrează deja",
       "line2": "în instituțiile publice din Moldova.",
       "line3": "Și juriștii care îl mențin conform.",
-      "sub": "Platforme, agenți AI și produse SaaS pentru instituții și afaceri — livrate împreună cu partea juridică și de reglementare: GDPR, AI Act, conformitate prin design.",
+      "sub": "Applexium este o companie IT din Chișinău care construiește platforme, agenți AI și produse SaaS pentru instituții și afaceri — livrate împreună cu partea juridică și de reglementare: GDPR, AI Act, conformitate prin design.",
       "primary": "Programează o consultație",
       "ghost": "Explorează serviciile",
       "scroll": "Derulează",
@@ -143,11 +144,11 @@
       "items": [
         {
           "q": "Ce face Applexium?",
-          "a": "Construim produse digitale și oferim servicii IT pentru instituții și afaceri: platforme web și mobile, agenți AI conversaționali, produse SaaS și EdTech, integrări API și mentenanță — împreună cu consultanța juridică și de reglementare care vine odată cu ele."
+          "a": "Applexium construiește produse digitale și le livrează împreună cu partea juridică pe care acestea o cer. Concret, facem patru lucruri. Dezvoltăm site-uri și aplicații web și mobile, native și cross-platform, pentru iOS, Android și web. Implementăm agenți AI conversaționali — în primul rând Emmi, agentul AI de la Applexium, care răspunde la telefon, pe site, pe Instagram, WhatsApp și Telegram din documentele clientului. Construim platforme SaaS și EdTech, precum Legalia (105 discipline juridice) și Precedentia (peste 275.000 de hotărâri judecătorești), plus integrările API și mentenanța de după lansare. Și oferim consultanță juridică și de reglementare: conformitatea cu GDPR, AI Act, DORA și NIS2 este tratată încă din etapa de arhitectură. Lucrăm cu instituții publice — Institutul Național al Justiției, CMDA, programe de cooperare transfrontalieră finanțate de UE — și cu companii private, în română, engleză și rusă. Entitatea juridică este SCALELAW SOLUTIONS SRL, IDNO 1025600064372, Chișinău."
         },
         {
           "q": "Ce produse proprii are Applexium?",
-          "a": "Trei: Emmi, agent AI conversațional care răspunde pe telefon, pe site, pe Instagram, WhatsApp și Telegram; Legalia, platformă de educație juridică cu 105 discipline și 924 de subiecte de studiu; și Precedentia, motor de căutare în jurisprudența Moldovei și a României."
+          "a": "Trei: Emmi, agentul AI de la Applexium, care răspunde pe telefon, pe site, pe Instagram, WhatsApp și Telegram; Legalia, platformă de educație juridică cu 105 discipline și 924 de subiecte de studiu; și Precedentia, motor de căutare în jurisprudența Moldovei și a României."
         },
         {
           "q": "Pentru cine ați construit platforme?",
@@ -182,7 +183,7 @@
     "hero": {
       "label": "AI CONVERSAȚIONAL MULTI-CANAL",
       "title": "Un singur agent AI. Telefon, site și mesagerie.",
-      "sub": "Emmi răspunde în locul tău la telefon, în chatul site-ului și pe Instagram, WhatsApp și Telegram — 24/7, în română și rusă (în chat și în engleză și ucraineană). Învață din documentele tale și spune doar ce este adevărat — ca un coleg de echipă care nu doarme niciodată.",
+      "sub": "Emmi, agentul AI de la Applexium, răspunde în locul tău la telefon, în chatul site-ului și pe Instagram, WhatsApp și Telegram — 24/7, în română și rusă (în chat și în engleză și ucraineană). Învață din documentele tale și spune doar ce este adevărat — ca un coleg de echipă care nu doarme niciodată.",
       "cta1": "Solicită o demonstrație",
       "cta2": "Încearcă Emmi live"
     },
@@ -256,13 +257,59 @@
       "text": "Discută cu echipa noastră despre implementarea Emmi pentru organizația ta — sau deschide widgetul de pe această pagină și stai de vorbă chiar tu cu Emmi.",
       "cta1": "Solicită o demonstrație",
       "cta2": "Deschide widgetul live"
+    },
+    "how": {
+      "label": "CUM FUNCȚIONEAZĂ",
+      "title": "Cum funcționează Emmi?",
+      "intro": "Emmi funcționează în patru pași — de la documentele tale până la rezumatul de luni dimineață.",
+      "steps": [
+        "Încarci documentele, paginile de site și linkurile organizației. Ele devin baza de cunoștințe a lui Emmi, pe care echipa ta o editează din panou, cu istoricul fiecărei modificări.",
+        "Conectăm canalele — numărul de telefon, widgetul de pe site (o singură linie de cod), Instagram, WhatsApp și Telegram — pe calea oficială a fiecărei platforme.",
+        "Emmi răspunde 24/7, în mai puțin de o secundă: la telefon în română și rusă, iar în chat și în engleză și ucraineană. Fiecare răspuns se sprijină numai pe documentele tale; când informația lipsește, Emmi o spune și predă conversația unui coleg.",
+        "În panou vezi conversațiile, leadurile și statisticile pe canale și limbi, iar în fiecare luni primești un rezumat. Datele sunt găzduite în UE și izolate per client."
+      ],
+      "site": "Contul și panoul Emmi se creează pe site-ul produsului:"
+    },
+    "faq": {
+      "label": "ÎNTREBĂRI",
+      "title": "Întrebări frecvente despre Emmi",
+      "items": [
+        {
+          "q": "Ce este Emmi?",
+          "a": "Emmi este agentul AI de la Applexium: un singur asistent conversațional care răspunde la telefon, în chatul site-ului și pe Instagram, WhatsApp și Telegram, 24/7. Răspunde numai din documentele încărcate de organizația ta și predă conversația echipei atunci când nu are răspunsul."
+        },
+        {
+          "q": "În ce limbi vorbește Emmi?",
+          "a": "La telefon, în română și rusă, cu o voce caldă și firească. În chat răspunde și în engleză și ucraineană. Limba este detectată din întrebarea fiecărei persoane."
+        },
+        {
+          "q": "Ce se întâmplă dacă Emmi nu știe răspunsul?",
+          "a": "Spune deschis că nu are informația și predă conversația unui coleg din echipa ta, în loc să inventeze. Baza de cunoștințe poate fi completată oricând din panou, astfel încât data viitoare răspunsul să existe."
+        },
+        {
+          "q": "Unde sunt stocate datele?",
+          "a": "În Uniunea Europeană. Datele fiecărui client sunt izolate la nivel de bază de date, perioada de păstrare a conversațiilor se setează per client, iar la cerere le exportăm sau le ștergem, conform GDPR. Semnăm un acord de prelucrare a datelor (DPA) cu fiecare client care îl solicită. Detaliile sunt pe pagina Încredere și date."
+        },
+        {
+          "q": "Cum ajunge Emmi pe site-ul meu?",
+          "a": "Prin widgetul web: o singură linie de cod, în culorile site-ului tău. Telefonul, Instagram, WhatsApp și Telegram se conectează pe calea oficială a fiecărei platforme."
+        },
+        {
+          "q": "Cine folosește deja Emmi?",
+          "a": "Institutul Național al Justiției, Centrul Municipal pentru Dezvoltarea Antreprenoriatului din Chișinău (CMDA) și programul transfrontalier EUroBRIDGE UA-MD. Fiecare implementare are un studiu de caz pe pagina Proiecte."
+        },
+        {
+          "q": "Pot încerca Emmi înainte?",
+          "a": "Da. Deschide widgetul de pe această pagină și vorbește chiar tu cu Emmi, sau solicită o demonstrație pentru organizația ta."
+        }
+      ]
     }
   },
   "legalia": {
     "hero": {
       "label": "PLATFORMĂ DE EDUCAȚIE JURIDICĂ",
       "title": "Stăpânește dreptul așa cum înveți cel mai bine",
-      "sub": "Legalia transformă întreaga programă de drept într-o călătorie ghidată — teste interactive, lecții video, podcasturi și hărți mentale pentru fiecare subiect, cu feedback instant care îți explică de ce un răspuns e corect. Nu memorezi legea — o înțelegi.",
+      "sub": "Legalia este o aplicație de educație juridică pentru Moldova, pe iOS, Android și web: 105 discipline juridice, 924 de subiecte de studiu — aproape fiecare cu podcast, lecție video și hartă mentală — și 11.154 de întrebări de test, cu feedback care explică de ce un răspuns e corect. Nu memorezi legea — o înțelegi.",
       "cta1": "Contactează-ne",
       "cta2": "Vezi cum funcționează",
       "open": "Deschide Legalia",
@@ -333,6 +380,36 @@
       "text": "Discută cu echipa noastră despre Legalia pentru instituția sau universitatea ta — sau descoperă mai jos cum arată aplicația din interior.",
       "cta1": "Contactează-ne",
       "cta2": "Vezi cum arată"
+    },
+    "faq": {
+      "label": "ÎNTREBĂRI",
+      "title": "Întrebări frecvente despre Legalia",
+      "items": [
+        {
+          "q": "Cum funcționează Legalia?",
+          "a": "Alegi un program și parcurgi fiecare disciplină ca pe un traseu pas cu pas: completezi un nivel ca să-l deblochezi pe următorul. Aproape fiecare subiect are podcast, lecție video și hartă mentală, iar după studiu urmează testul. Dacă greșești, Legalia îți arată răspunsul corect și raționamentul, adesea citând articolul exact. XP-ul, seriile zilnice și statisticile de progres îți arată ce merită revizuit."
+        },
+        {
+          "q": "Pentru ce examene și etape pregătește Legalia?",
+          "a": "Are patru programe: pregătire pentru Institutul Național al Justiției (7 discipline), Barou și practică juridică (11 discipline), programa universitară de licență în drept (51 de discipline) și dreptul afacerilor și dreptul corporativ (36 de discipline)."
+        },
+        {
+          "q": "Cât conținut are Legalia?",
+          "a": "105 discipline juridice, 924 de subiecte de studiu și 11.154 de întrebări de test, fiecare cu feedback care explică de ce un răspuns este corect."
+        },
+        {
+          "q": "Pe ce dispozitive pot folosi Legalia?",
+          "a": "Pe web, la legalia.md, și în aplicația mobilă pentru iOS și Android; versiunea de Android se descarcă din Google Play."
+        },
+        {
+          "q": "Pot învăța împreună cu colegii?",
+          "a": "Da. Clasamentul te arată global, între prieteni sau pe universități, iar orice coleg poate fi provocat la un duel de test în timp real."
+        },
+        {
+          "q": "Poate o universitate sau o instituție să folosească Legalia?",
+          "a": "Da. Scrie-ne și discutăm despre Legalia pentru instituția sau universitatea ta."
+        }
+      ]
     }
   },
   "precedentia": {
@@ -352,7 +429,7 @@
     },
     "facts": {
       "label": "CIFRE",
-      "title": "Cea mai completă bază din regiune",
+      "title": "Baza de date, în cifre",
       "decisions": {
         "suffix": ".000+",
         "label": "hotărâri indexate"
@@ -398,6 +475,36 @@
       "text": "Peste 275.000 de hotărâri din Moldova și România, la o căutare distanță. Găsește precedentul care contează pentru cazul tău — în secunde, nu în ore.",
       "cta1": "Încearcă Precedentia",
       "cta2": "Contactează-ne"
+    },
+    "faq": {
+      "label": "ÎNTREBĂRI",
+      "title": "Întrebări frecvente despre Precedentia",
+      "items": [
+        {
+          "q": "Cum funcționează Precedentia?",
+          "a": "Cauți după cuvinte-cheie sau descrii situația cu propriile cuvinte, iar platforma caută deodată în hotărârile tuturor celor patru instanțe. Rezultatele se restrâng cu filtre: instanță, perioadă, civil sau penal și tipul de document. Asistentul AI răspunde la întrebări juridice cu citate exacte din hotărâri reale, iar dacă încarci o hotărâre sau îi lipești textul, găsește precedente similare."
+        },
+        {
+          "q": "Ce instanțe acoperă Precedentia?",
+          "a": "Patru: Curtea Supremă de Justiție și Curtea Constituțională a Republicii Moldova, Curtea Europeană a Drepturilor Omului (CEDO) și Înalta Curte de Casație și Justiție a României (ÎCCJ) — în total, peste 275.000 de hotărâri."
+        },
+        {
+          "q": "Ce este căutarea semantică?",
+          "a": "Căutarea după sens, nu doar după cuvinte exacte. Descrii situația așa cum i-ai povesti-o unui coleg, iar AI-ul înțelege ce vrei să spui și îți pune primele cele mai relevante cazuri."
+        },
+        {
+          "q": "Poate asistentul AI să inventeze hotărâri?",
+          "a": "Nu. Răspunsurile asistentului sunt construite pe hotărâri reale din baza de date, cu citate exacte, ca să poți verifica fiecare afirmație în textul hotărârii."
+        },
+        {
+          "q": "Cât de actuală este baza de date?",
+          "a": "Hotărârile noi ajung automat din sursele oficiale ale instanțelor, așa că lucrezi mereu cu cele mai recente decizii publicate."
+        },
+        {
+          "q": "Unde pot folosi Precedentia?",
+          "a": "Online, la precedentia.md, direct din browser."
+        }
+      ]
     }
   },
   "team": {
@@ -656,7 +763,7 @@
       },
       "penitaDreptului": {
         "name": "Penița Dreptului",
-        "text": "Platformă de educație juridică pentru viitori juriști",
+        "text": "Blog juridic despre dreptul procesual penal și criminalistică",
         "tag": "Educație juridică"
       },
       "cmda": {
@@ -733,7 +840,8 @@
       "visit": "Vezi platforma",
       "back": "Toate proiectele",
       "ctaTitle": "Vrei un rezultat asemănător pentru instituția ta?",
-      "ctaText": "Spune-ne ce întrebări primești acum de la cetățeni sau clienți și îți arătăm cum ar răspunde Emmi la ele."
+      "ctaText": "Spune-ne ce întrebări primești acum de la cetățeni sau clienți și îți arătăm cum ar răspunde Emmi la ele.",
+      "published": "Publicat"
     },
     "inj": {
       "client": "Institutul Național al Justiției",

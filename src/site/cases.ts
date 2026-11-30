@@ -30,6 +30,10 @@ export type CaseStudy = {
   key: CaseKey
   /** Year the engagement went live. Confirm with the client before publishing. */
   year: string
+  /** ISO date the case study was first published on applexium.com (the
+   * gh-pages deploy of c028672, 2026-09-04, per git history) — not the
+   * client's go-live date, which is still unconfirmed. */
+  published: string
   /** The client's own site. */
   href: string
   /** Logo under /public; when omitted the client's initials render instead.
@@ -37,6 +41,9 @@ export type CaseStudy = {
    * hero-strip variants (public/logos/hero): already in cache by the time
    * the portfolio scrolls in, instead of a second, full-size download. */
   logo?: string
+  /** Intrinsic pixel size of `logo`, emitted as the <img>'s width/height so
+   * the file's aspect ratio is known before it loads. */
+  logoSize?: readonly [number, number]
   initials: string
   metrics: CaseMetric[]
   testimonial: CaseTestimonial | null
@@ -46,8 +53,10 @@ export const CASES: CaseStudy[] = [
   {
     key: 'inj',
     year: '2026',
+    published: '2026-09-04',
     href: 'https://www.inj.md/',
     logo: '/logos/hero/inj.webp',
+    logoSize: [120, 120],
     initials: 'INJ',
     metrics: [],
     testimonial: null,
@@ -55,8 +64,10 @@ export const CASES: CaseStudy[] = [
   {
     key: 'eurobridge',
     year: '2026',
+    published: '2026-09-04',
     href: 'https://eurobridge-uamd.org/',
     logo: '/logos/hero/eurobridge.webp',
+    logoSize: [260, 54],
     initials: 'EUB',
     metrics: [],
     testimonial: null,
@@ -64,8 +75,10 @@ export const CASES: CaseStudy[] = [
   {
     key: 'cmda',
     year: '2026',
+    published: '2026-09-04',
     href: 'https://cmda.md/',
     logo: '/logos/hero/cmda.webp',
+    logoSize: [120, 120],
     initials: 'CMDA',
     metrics: [],
     testimonial: null,

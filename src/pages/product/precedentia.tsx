@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Faq } from '../../components/Faq'
 import { MagneticButton } from '../../components/MagneticButton'
 import { MonoLabel } from '../../components/MonoLabel'
 import { RevealText } from '../../components/RevealText'
@@ -9,7 +10,8 @@ import { SpotlightCard } from '../../components/SpotlightCard'
 import { StatCount } from '../../components/StatCount'
 import { localePath, t, useLang, type Lang } from '../../i18n'
 import { GalaxyRBBackground } from '../../scenes/GalaxyRBBackground'
-import { softwareApplicationJsonLd } from '../../site/jsonld'
+import { faqItems } from '../../site/faq'
+import { faqPageJsonLd, softwareApplicationJsonLd } from '../../site/jsonld'
 import { ProductPage } from './ProductPage'
 import './precedentia.css'
 
@@ -156,11 +158,19 @@ function Features({ lang }: { lang: Lang }) {
   )
 }
 
+function Questions({ lang }: { lang: Lang }) {
+  return (
+    <Section id="intrebari" index="05" label={t(lang, 'precedentia.faq.label')} title={t(lang, 'precedentia.faq.title')}>
+      <Faq items={faqItems(lang, 'precedentia')} />
+    </Section>
+  )
+}
+
 function FinalCta({ lang }: { lang: Lang }) {
   return (
     <section className="product-final">
       <div className="product-final__inner container">
-        <MonoLabel index="05">{t(lang, 'precedentia.final.label')}</MonoLabel>
+        <MonoLabel index="06">{t(lang, 'precedentia.final.label')}</MonoLabel>
         <SplitHeading as="h2" className="product-final__title">
           {t(lang, 'precedentia.final.title')}
         </SplitHeading>
@@ -185,7 +195,7 @@ export default function Precedentia() {
 
   return (
     <>
-      <Seo page="precedentia" lang={lang} jsonLd={[softwareApplicationJsonLd('precedentia', lang)]} />
+      <Seo page="precedentia" lang={lang} jsonLd={[softwareApplicationJsonLd('precedentia', lang), faqPageJsonLd(lang, 'precedentia')]} />
 
       <ProductPage
         background={
@@ -222,6 +232,7 @@ export default function Precedentia() {
             <About lang={lang} />
             <Facts lang={lang} />
             <Features lang={lang} />
+            <Questions lang={lang} />
             <FinalCta lang={lang} />
           </>
         }

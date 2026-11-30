@@ -191,6 +191,9 @@ export function ProductShowcase({ lang }: { lang: Lang }) {
                 </ul>
                 <MagneticButton variant="ghost" href={localePath(lang, id)}>
                   {t(lang, 'home.products.cta')}
+                  {/* Three identical "explore product" links would be
+                      indistinguishable in a screen reader's link list. */}
+                  <span className="sr-only"> {t(lang, `home.products.${id}.name`)}</span>
                 </MagneticButton>
               </div>
             </div>

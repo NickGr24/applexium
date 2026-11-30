@@ -16,7 +16,14 @@ export function CaseCard({ item, lang }: { item: CaseStudy; lang: Lang }) {
         {item.logo ? (
           <span className="case-card__logo">
             {/* alt="" — the client's name is the visible text right beside it. */}
-            <img src={item.logo} alt="" loading="lazy" decoding="async" />
+            <img
+              src={item.logo}
+              alt=""
+              width={item.logoSize?.[0]}
+              height={item.logoSize?.[1]}
+              loading="lazy"
+              decoding="async"
+            />
           </span>
         ) : (
           <span className="case-card__logo case-card__logo--initials" aria-hidden="true">

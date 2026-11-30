@@ -53,3 +53,35 @@
     bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+/* "Cum funcționează Emmi?" — the capabilities list with step numbers in
+   place of the accent dash (2026-11 GEO pass). */
+.emmi-how__steps {
+  counter-reset: emmi-step;
+}
+
+.emmi-how__steps li {
+  counter-increment: emmi-step;
+}
+
+.emmi-how__steps li::before {
+  content: counter(emmi-step) '.';
+  top: 0;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--page-accent);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9em;
+}
+
+.emmi-how__site {
+  margin-top: 1.8rem;
+  margin-bottom: 0;
+}
+
+.emmi-how__site a {
+  color: var(--page-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

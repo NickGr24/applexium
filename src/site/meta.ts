@@ -16,124 +16,131 @@ export type PageMetaEntry = { title: string; description: string }
  * (accessibility: the WCAG 2.1 AA / EU Directive 2016/2102 reference already
  * quoted in that page's own JSON-LD description; cookie-policy: what the page
  * itself covers) rather than inventing new claims.
+ *
+ * 2026-11-22 SEO pass: every description was rewritten to 110–128
+ * characters (Google cuts SERP snippets at ~920px, about 128 characters of
+ * mixed text; the 2026-11 audit flagged 17 of 25 pages as truncated and the
+ * legal pages as too short), and titles to 30–60 characters ending in
+ * " | Applexium". Each one only restates what is on its own page.
+ * tests/meta.test.ts pins both ranges.
  */
 export const pageMeta: Record<string, Record<Lang, PageMetaEntry>> = {
   home: {
     ro: {
-      title: 'Applexium — Produse digitale, servicii IT și consultanță pentru instituții și afaceri',
+      title: 'Produse digitale, servicii IT și consultanță | Applexium',
       description:
-        'Applexium creează produse digitale sigure, oferă servicii IT și consultanță pentru instituții și afaceri. Platforme, agenți AI, aplicații mobile și soluții legal-tech din Moldova.',
+        'Applexium creează produse digitale sigure, servicii IT și consultanță: platforme, agenți AI, aplicații mobile și legal-tech.',
     },
     en: {
-      title: 'Applexium - Digital Products, IT Services & Consulting for Institutions and Business',
+      title: 'Digital Products, IT Services & Consulting | Applexium',
       description:
-        'Applexium builds secure digital products and provides IT services and consulting for institutions and business. Platforms, AI agents, mobile apps and legal-tech solutions from Moldova.',
+        'Applexium builds secure digital products and provides IT services and consulting: platforms, AI agents, mobile apps, legal-tech.',
     },
   },
   emmi: {
     ro: {
       title: 'Emmi — AI conversațional multi-canal | Applexium',
       description:
-        'Emmi este un AI conversațional multi-canal pentru afaceri — răspunde la apeluri telefonice, chat web și mesaje pe Instagram, WhatsApp și Telegram, 24/7, în română și rusă, bazat pe propriile tale documente.',
+        'Emmi, agentul AI de la Applexium: răspunde 24/7 la apeluri, chat web, Instagram, WhatsApp, Telegram, din documentele tale.',
     },
     en: {
       title: 'Emmi — Multi-Channel Conversational AI | Applexium',
       description:
-        'Emmi is a multi-channel conversational AI for business — it answers phone calls, web chat and messages on Instagram, WhatsApp and Telegram, 24/7, in Romanian and Russian, grounded in your own documents.',
+        'Emmi, the AI agent by Applexium: answers calls, web chat, Instagram, WhatsApp and Telegram 24/7, from your own documents.',
     },
   },
   legalia: {
     ro: {
       title: 'Legalia - Platformă de educație juridică | Applexium',
       description:
-        'Legalia este o platformă de educație juridică creată pentru Moldova, care ajută utilizatorii să înțeleagă legislația prin cursuri structurate, teste interactive și educație juridică accesibilă.',
+        'Legalia este o platformă de educație juridică pentru Moldova: cursuri structurate și teste interactive care explică legislația.',
     },
     en: {
       title: 'Legalia - Legal Learning Platform | Applexium',
       description:
-        'Legalia is a legal education platform built for Moldova, helping users understand legislation through structured courses, interactive quizzes and accessible legal education.',
+        'Legalia is a legal education platform for Moldova: structured courses and interactive quizzes that help you understand the law.',
     },
   },
   precedentia: {
     ro: {
       title: 'Precedentia — Motor de căutare juridică cu AI | Applexium',
       description:
-        'Precedentia este un motor de căutare juridică bazat pe AI pentru jurisprudența Moldovei și României. Peste 275.000 de hotărâri — CSJ, Curtea Constituțională, CEDO și ÎCCJ — cu căutare după cuvinte-cheie, semantică și asistent AI.',
+        'Precedentia: căutare juridică cu AI în 275.000+ hotărâri din Moldova și România — CSJ, Curtea Constituțională, CEDO, ÎCCJ.',
     },
     en: {
       title: 'Precedentia - AI Legal Search Engine | Applexium',
       description:
-        "Precedentia is an AI-powered legal search engine for Moldovan and Romanian case law. Over 275,000 decisions — Supreme Court of Justice, Constitutional Court, ECHR and Romania's High Court of Cassation and Justice — with keyword, semantic and AI-assistant search.",
+        'Precedentia: AI legal search across 275,000+ Moldovan and Romanian decisions, with keyword, semantic and AI-assistant search.',
     },
   },
   team: {
     ro: {
-      title: 'Echipa noastră - Applexium',
+      title: 'Echipa noastră: cine construiește produsele | Applexium',
       description:
-        'Cunoaște echipa Applexium — minți pasionate dedicate construirii de soluții digitale inovatoare. Condusă de CEO Mircea Ursu și CTO Nichita Griu.',
+        'Echipa Applexium, condusă de CEO Mircea Ursu și CTO Nichita Griu, construiește produse digitale și soluții AI în Moldova.',
     },
     en: {
-      title: 'Our Team - Applexium',
+      title: 'Our Team: Who Builds the Products | Applexium',
       description:
-        'Meet the Applexium team — passionate minds dedicated to building innovative digital solutions. Led by CEO Mircea Ursu and CTO Nichita Griu.',
+        'The Applexium team, led by CEO Mircea Ursu and CTO Nichita Griu, builds digital products and AI-powered solutions in Moldova.',
     },
   },
   'mircea-ursu': {
     ro: {
-      title: 'Mircea Ursu — CEO | Applexium',
+      title: 'Mircea Ursu — Co-fondator și CEO | Applexium',
       description:
-        'Mircea Ursu — Co-fondator și CEO al Applexium. Cu experiență în drept, conformitate bancară, servicii AML și dezvoltarea de produse digitale în Moldova.',
+        'Mircea Ursu, co-fondator și CEO Applexium, cu experiență în drept, conformitate bancară, servicii AML și produse digitale.',
     },
     en: {
-      title: 'Mircea Ursu - CEO | Applexium',
+      title: 'Mircea Ursu - Co-founder & CEO | Applexium',
       description:
-        'Mircea Ursu — Co-founder and CEO of Applexium. Background in law, banking compliance, AML services and digital product development in Moldova.',
+        'Mircea Ursu, co-founder and CEO of Applexium, with a background in law, banking compliance, AML services and digital products.',
     },
   },
   'nichita-griu': {
     ro: {
-      title: 'Nichita Griu — CTO | Applexium',
+      title: 'Nichita Griu — Co-fondator și CTO | Applexium',
       description:
-        'Nichita Griu — Co-fondator și CTO al Applexium. Inginer full-stack și mobile din spatele Legalia și Emmi, specializat în React Native, backend-uri în timp real și AI aplicat.',
+        'Nichita Griu, co-fondator și CTO Applexium: inginer full-stack și mobile din spatele Legalia și Emmi, React Native, AI aplicat.',
     },
     en: {
-      title: 'Nichita Griu - CTO | Applexium',
+      title: 'Nichita Griu - Co-founder & CTO | Applexium',
       description:
-        'Nichita Griu — Co-founder and CTO of Applexium. Full-stack and mobile engineer behind Legalia and Emmi, specialising in React Native, real-time backends and applied AI.',
+        'Nichita Griu, co-founder and CTO of Applexium: full-stack and mobile engineer behind Legalia and Emmi, React Native, applied AI.',
     },
   },
   'diana-tatar': {
     ro: {
-      title: 'Diana Tatar - CMO | Applexium',
+      title: 'Diana Tatar — Chief Marketing Officer | Applexium',
       description:
-        'Diana Tatar — Chief Marketing Officer la Applexium. Designer grafic și creatoare de conținut AI cu 6 ani de experiență, peste 10 branduri și peste 200 de clienți în branding, social media, editorial și conținut AI.',
+        'Diana Tatar, CMO Applexium: designer grafic și creatoare de conținut AI cu 6 ani de experiență, 10+ branduri și 200+ clienți.',
     },
     en: {
-      title: 'Diana Tatar - CMO | Applexium',
+      title: 'Diana Tatar - Chief Marketing Officer | Applexium',
       description:
-        'Diana Tatar — Chief Marketing Officer at Applexium. Graphic designer and AI content creator with 6 years of experience, 10+ brands and 200+ clients across branding, social media, editorial and AI content.',
+        'Diana Tatar, CMO of Applexium: graphic designer and AI content creator, 6 years of experience, 10+ brands and 200+ clients.',
     },
   },
   projects: {
     ro: {
       title: 'Proiecte și studii de caz | Applexium',
       description:
-        'Studii de caz din instituții publice și programe europene — INJ, EUroBRIDGE UA-MD, CMDA — și celelalte platforme livrate clienților de Applexium.',
+        'Studii de caz din instituții publice și programe europene (INJ, EUroBRIDGE UA-MD, CMDA) și alte platforme livrate de Applexium.',
     },
     en: {
       title: 'Projects and case studies | Applexium',
       description:
-        'Case studies from public institutions and EU programmes — INJ, EUroBRIDGE UA-MD, CMDA — and the other platforms Applexium delivered to clients.',
+        'Case studies from public institutions and EU programmes (INJ, EUroBRIDGE UA-MD, CMDA) and other platforms Applexium delivered.',
     },
   },
   contacts: {
     ro: {
-      title: 'Contactează-ne - Applexium',
+      title: 'Contact: dezvoltare software și consultanță IT | Applexium',
       description:
-        'Contactează Applexium pentru dezvoltare software personalizată, consultanță IT, consultanță pentru startup-uri și soluții de produse digitale în Moldova.',
+        'Contactează Applexium pentru dezvoltare software la comandă, consultanță IT, consultanță pentru startup-uri și produse digitale.',
     },
     en: {
-      title: 'Contact Us - Applexium',
+      title: 'Contact Us: Software Development & IT Consulting | Applexium',
       description:
         'Contact Applexium for custom software development, IT consulting, startup advisory and digital product solutions in Moldova.',
     },
@@ -142,114 +149,121 @@ export const pageMeta: Record<string, Record<Lang, PageMetaEntry>> = {
     ro: {
       title: 'Declarație de Accesibilitate | Applexium',
       description:
-        'Declarația de Accesibilitate pentru applexium.com, conform standardului WCAG 2.1 nivel AA și Directivei UE 2016/2102.',
+        'Declarația de accesibilitate applexium.com: conformitate WCAG 2.1 nivel AA și Directiva UE 2016/2102, cum semnalați probleme.',
     },
     en: {
       title: 'Accessibility Statement | Applexium',
       description:
-        'Accessibility Statement for applexium.com, in line with WCAG 2.1 level AA and EU Directive 2016/2102.',
+        'Accessibility statement for applexium.com: WCAG 2.1 level AA conformance, EU Directive 2016/2102 and how to report issues.',
     },
   },
   'ai-ethics': {
     ro: {
       title: 'Declarație de etică AI | Applexium',
       description:
-        'Declarație privind principiile etice și utilizarea responsabilă a inteligenței artificiale de către Applexium',
+        'Declarația de etică AI a Applexium: principii de IA responsabilă, clasificarea riscurilor după EU AI Act și liniile roșii.',
     },
     en: {
       title: 'AI Ethics Statement | Applexium',
-      description: "Statement on Applexium's ethical principles and responsible use of artificial intelligence",
+      description:
+        "Applexium's AI ethics statement: responsible AI principles, risk classification under the EU AI Act and our red lines.",
     },
   },
   'cookie-policy': {
     ro: {
       title: 'Politica de cookie-uri | Applexium',
       description:
-        'Politica de cookie-uri pentru site-ul applexium.com — ce cookie-uri folosim și cum le poți controla.',
+        'Politica de cookie-uri applexium.com: ce se stochează în browser, ce servicii terțe folosim și cum controlați datele stocate.',
     },
     en: {
-      title: 'Cookie Policy | Applexium',
-      description: 'Cookie Policy for the applexium.com website — what cookies we use and how you can control them.',
+      title: 'Cookie Policy: What We Store and Why | Applexium',
+      description:
+        'Cookie policy for applexium.com: what is stored in your browser, which third-party services we use, how to control the data.',
     },
   },
   esg: {
     ro: {
-      title: 'Declarație ESG | Applexium',
-      description: 'Declarație ESG — angajamentele de mediu, sociale și de guvernanță ale Applexium',
+      title: 'Declarație ESG: mediu, social, guvernanță | Applexium',
+      description:
+        'Declarația ESG a Applexium: angajamentele companiei privind mediul, responsabilitatea socială și guvernanța, așa cum le aplicăm.',
     },
     en: {
-      title: 'ESG Statement | Applexium',
-      description: "ESG Statement — Applexium's environmental, social and governance commitments",
+      title: 'ESG Statement: Environment, Social, Governance | Applexium',
+      description:
+        "Applexium's ESG statement: our commitments on the environment, social responsibility and governance, and how we practise them.",
     },
   },
   'privacy-policy': {
     ro: {
       title: 'Politica de confidențialitate | Applexium',
       description:
-        'Politica de confidențialitate și protecția datelor cu caracter personal pentru applexium.com',
+        'Politica de confidențialitate applexium.com: ce date personale prelucrăm, în ce scop, cât timp le păstrăm și ce drepturi aveți.',
     },
     en: {
-      title: 'Privacy Policy | Applexium',
-      description: 'Privacy policy and personal data protection for applexium.com',
+      title: 'Privacy Policy: Personal Data Protection | Applexium',
+      description:
+        'Privacy policy for applexium.com: what personal data we process, for what purpose, how long we keep it and what rights you have.',
     },
   },
   'terms-and-conditions': {
     ro: {
       title: 'Termeni și condiții | Applexium',
-      description: 'Termenii și condițiile de utilizare ale site-ului applexium.com.',
+      description:
+        'Termenii de utilizare a site-ului applexium.com: proprietate intelectuală, formularul de contact, răspundere, legea aplicabilă.',
     },
     en: {
       title: 'Terms & Conditions | Applexium',
-      description: 'Terms and conditions of use for the applexium.com website.',
+      description:
+        'Terms and conditions for applexium.com: intellectual property, the contact form, limitation of liability and governing law.',
     },
   },
   // 2026-09 audit: case studies (item 2), trust page (item 7), 404 (item 10).
   'case-inj': {
     ro: {
-      title: 'Studiu de caz: Emmi la Institutul Național al Justiției | Applexium',
+      title: 'Emmi la Institutul Național al Justiției | Applexium',
       description:
-        'Cum răspunde Emmi la mii de solicitări ale cursanților și candidaților INJ, în română, rusă și engleză, numai din documentele oficiale ale institutului.',
+        'Cum răspunde Emmi la mii de solicitări ale cursanților și candidaților INJ, în română, rusă și engleză, din documente oficiale.',
     },
     en: {
-      title: 'Case study: Emmi at the National Institute of Justice | Applexium',
+      title: 'Emmi at the National Institute of Justice | Applexium',
       description:
-        "How Emmi answers thousands of enquiries from INJ trainees and candidates in Romanian, Russian and English, using only the institute's official documents.",
+        'How Emmi answers thousands of INJ trainee and candidate enquiries in Romanian, Russian and English, from official documents.',
     },
   },
   'case-eurobridge': {
     ro: {
       title: 'Studiu de caz: platforma EUroBRIDGE UA-MD | Applexium',
       description:
-        'Platforma programului de cooperare transfrontalieră Moldova–Ucraina și agentul Emmi care răspunde solicitanților în română, rusă, engleză și ucraineană.',
+        'Platforma programului transfrontalier Moldova–Ucraina și agentul AI Emmi, care răspunde solicitanților în patru limbi.',
     },
     en: {
       title: 'Case study: the EUroBRIDGE UA-MD platform | Applexium',
       description:
-        'The platform of the Moldova–Ukraine cross-border programme and the Emmi agent that answers applicants in Romanian, Russian, English and Ukrainian.',
+        'The Moldova–Ukraine cross-border cooperation programme platform and the Emmi agent, answering applicants in four languages.',
     },
   },
   'case-cmda': {
     ro: {
       title: 'Studiu de caz: CMDA, site municipal cu agent AI | Applexium',
       description:
-        'Site-ul Centrului Municipal pentru Dezvoltarea Antreprenoriatului din Chișinău și Emmi, care răspunde antreprenorilor în română și rusă din documentele centrului.',
+        'Site-ul CMDA Chișinău și agentul Emmi, care răspunde antreprenorilor în română și rusă din documentele centrului municipal.',
     },
     en: {
-      title: 'Case study: CMDA, a municipal site with an AI agent | Applexium',
+      title: 'Case study: CMDA, a municipal site with AI agent | Applexium',
       description:
-        "The site of Chișinău's Municipal Centre for Entrepreneurship Development and Emmi, answering entrepreneurs in Romanian and Russian from the centre's documents.",
+        "The site of Chișinău's municipal entrepreneurship centre (CMDA) and Emmi, answering entrepreneurs in Romanian and Russian.",
     },
   },
   trust: {
     ro: {
       title: 'Încredere și date: unde stau datele clienților | Applexium',
       description:
-        'Găzduire în UE, izolare pe client, retenție configurabilă, protecție la prompt injection, DPA la cerere: cum tratează Applexium datele din Emmi, Legalia și Precedentia.',
+        'Găzduire în UE, izolare pe client, retenție configurabilă, DPA la cerere: cum tratăm datele din Emmi, Legalia și Precedentia.',
     },
     en: {
       title: "Trust & data: where clients' data lives | Applexium",
       description:
-        'EU hosting, per-client isolation, configurable retention, prompt-injection protection, DPA on request: how Applexium handles the data in Emmi, Legalia and Precedentia.',
+        'EU hosting, per-client isolation, configurable retention, DPA on request: how we handle data in Emmi, Legalia and Precedentia.',
     },
   },
   'not-found': {

@@ -40,13 +40,13 @@ import './projects.css'
  * `SpotlightCard` has no slots for.
  */
 const CASES = [
-  { key: 'dareEu', href: 'https://dare-eu.net/', src: '/dare-eu.webp', plate: 'light' },
-  { key: 'eurobridge', href: 'https://eurobridge-uamd.org/', src: '/eurobridge.webp', plate: 'light' },
-  { key: 'energiq', href: 'https://energiq.md/ro/', src: '/energiq.webp', plate: 'light' },
-  { key: 'penitaDreptului', href: 'https://penitadreptului.md/', src: '/penitadreptului.webp', plate: 'dark' },
-  { key: 'cmda', href: 'https://cmda.md/', src: '/cmda.webp', plate: 'light' },
-  { key: 'startItPlanet', href: 'https://startitplanet.com/#ro', src: '/startitplanet.webp', plate: 'light' },
-  { key: 'enverde', href: 'https://enverde.md/', src: '/enverde.webp', plate: 'light' },
+  { key: 'dareEu', href: 'https://dare-eu.net/', src: '/dare-eu.webp', w: 1483, h: 267, plate: 'light' },
+  { key: 'eurobridge', href: 'https://eurobridge-uamd.org/', src: '/eurobridge.webp', w: 768, h: 158, plate: 'light' },
+  { key: 'energiq', href: 'https://energiq.md/ro/', src: '/energiq.webp', w: 2425, h: 737, plate: 'light' },
+  { key: 'penitaDreptului', href: 'https://penitadreptului.md/', src: '/penitadreptului.webp', w: 442, h: 398, plate: 'dark' },
+  { key: 'cmda', href: 'https://cmda.md/', src: '/cmda.webp', w: 500, h: 500, plate: 'light' },
+  { key: 'startItPlanet', href: 'https://startitplanet.com/#ro', src: '/startitplanet.webp', w: 799, h: 200, plate: 'light' },
+  { key: 'enverde', href: 'https://enverde.md/', src: '/enverde.webp', w: 392, h: 360, plate: 'light' },
 ] as const
 
 function ProjectCard({ item, lang }: { item: (typeof CASES)[number]; lang: Lang }) {
@@ -61,7 +61,7 @@ function ProjectCard({ item, lang }: { item: (typeof CASES)[number]; lang: Lang 
         {/* alt="" — the name is already the card's own visible <h3>, right
             below; repeating it here would double the link's accessible
             name (same call as `home.css`'s `.case__media`). */}
-        <img src={item.src} alt="" loading="lazy" decoding="async" />
+        <img src={item.src} alt="" width={item.w} height={item.h} loading="lazy" decoding="async" />
       </div>
       <div className="project-card__body">
         <h3 className="project-card__name">{t(lang, `projects.cases.${item.key}.name`)}</h3>
@@ -82,7 +82,7 @@ export default function Projects() {
     <>
       <Seo page="projects" lang={lang} jsonLd={[collectionPageJsonLd(lang)]} />
 
-      <Section id="projects" index="01" label={t(lang, 'projects.label')} title={t(lang, 'projects.title')}>
+      <Section id="projects" index="01" label={t(lang, 'projects.label')} title={t(lang, 'projects.title')} titleAs="h1">
         <RevealText>
           <p className="projects-intro">{t(lang, 'projects.intro')}</p>
         </RevealText>
@@ -91,14 +91,14 @@ export default function Projects() {
             context, what was built and, once supplied, results — then the
             other delivered platforms as before. This is what put /projects
             back into the sitemap. */}
-        <h3 className="projects-subhead mono-label">{t(lang, 'projects.casesLabel')}</h3>
+        <h2 className="projects-subhead mono-label">{t(lang, 'projects.casesLabel')}</h2>
         <div className="case-cards">
           {CASE_STUDIES.map((item) => (
             <CaseCard key={item.key} item={item} lang={lang} />
           ))}
         </div>
 
-        <h3 className="projects-subhead mono-label">{t(lang, 'projects.othersLabel')}</h3>
+        <h2 className="projects-subhead mono-label">{t(lang, 'projects.othersLabel')}</h2>
         <div className="projects-grid">
           {CASES.map(item => (
             <ProjectCard key={item.key} item={item} lang={lang} />
