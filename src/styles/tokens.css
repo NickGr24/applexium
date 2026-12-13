@@ -65,6 +65,15 @@
   /* How far the footer's curve rises over the end of the page. */
   --footer-rise: 14vh;
 
+  /* One hundredth of the viewport's height, twice. A phone's browser bars
+     come and go: `--lvh` is the height with them away (what a sticky,
+     full-screen stage must fill, or a strip of the page shows under it once
+     they hide), `--svh` the height with them showing (what the stage's
+     CONTENT must fit, or its foot sits behind the bars). On a desktop the two
+     are the same. Write `calc(100 * var(--lvh))`. */
+  --svh: 1vh;
+  --lvh: 1vh;
+
   /* ------------------------------------------------------------- motion */
   /* The measure unit. Use `calc(N * var(--ch))` wherever you would write
      `Nch`: a real `ch` is the width of the CURRENT font's "0", so it is one
@@ -87,6 +96,13 @@
   --z-grain: 60;
   --z-curtain: 70; /* page transition */
   --z-cursor: 80;
+}
+
+@supports (height: 1svh) {
+  :root {
+    --svh: 1svh;
+    --lvh: 1lvh;
+  }
 }
 
 @media (max-width: 860px) {

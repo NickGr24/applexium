@@ -66,25 +66,33 @@ function ProductMedia({ items, lang }: { items: MediaItem[]; lang: Lang }) {
   )
 }
 
+/**
+ * A product's copy. A window that stands open (server, reduced motion) has
+ * one, complete. An armed window has two that share one layout:
+ *   - `text`, the real one, lies over the wall, so its words read on the
+ *     stone around the opening and on the sky inside it alike;
+ *   - `media`, a silent double under the wall, shows only the screens, so
+ *     the opening crops them the way a window would.
+ */
 function ProductCopy({
   product,
   lang,
-  decorative,
+  part,
   media,
 }: {
   product: ProductKey
   lang: Lang
-  /** The wall copy is a visual double of the one inside the window. */
-  decorative?: boolean
+  part: 'full' | 'text' | 'media'
   media: MediaItem[]
 }) {
   const href = localePath(lang, product)
   const cta = t(lang, 'home.products.cta')
   const name = t(lang, `home.products.${product}.name`)
+  const double = part === 'media'
   return (
-    <div className={`pc ${decorative ? 'pc--wall' : 'pc--sky'}`} aria-hidden={decorative || undefined}>
+    <div className={`pc ${double ? 'pc--under' : 'pc--top'}`} aria-hidden={double || undefined}>
       <p className="label pc__label">{t(lang, `home.products.${product}.label`)}</p>
-      {decorative ? (
+      {double ? (
         <p className="pc__name display-serif">{name}</p>
       ) : (
         <h3 className="pc__name display-serif">
@@ -94,7 +102,7 @@ function ProductCopy({
         </h3>
       )}
       {media.length ? (
-        <div className="pc__media">{decorative ? null : <ProductMedia items={media} lang={lang} />}</div>
+        <div className="pc__media">{part === 'text' ? null : <ProductMedia items={media} lang={lang} />}</div>
       ) : null}
       <p className="pc__line">{t(lang, `home.products.${product}.line`)}</p>
       <ul className="pc__facts">
@@ -102,7 +110,7 @@ function ProductCopy({
           <li key={n}>{t(lang, `home.products.${product}.fact${n}`)}</li>
         ))}
       </ul>
-      <Pill href={href} tabIndex={decorative ? -1 : undefined}>
+      <Pill href={href} tabIndex={double ? -1 : undefined}>
         {cta}
       </Pill>
     </div>
@@ -112,7 +120,12 @@ function ProductCopy({
 /** One window: an arch in the wall that opens, as you scroll, until it IS
  * the wall. --p runs 0..1 across the sticky stage and the stylesheet turns it
  * into how far the arch has opened; without it (server, reduced motion) the
- * window simply stands open, in normal flow. */
+ * window simply stands open, in normal flow.
+ *
+ * Bottom to top: the sky with the product's screens, the wall (stone drawn
+ * around the opening, home.css `.portal__wall`), the copy. The wall is
+ * ordinary boxes over the sky and not a rounded clip of it: on a Samsung
+ * phone the clip left noise in the corners outside the arch (2026-12-13). */
 function Portal({ product, lang }: { product: ProductKey; lang: Lang }) {
   const reduced = useReducedMotion()
   const track = useScrollVar<HTMLElement>('--p', { start: 'top top', end: 'bottom bottom' })
@@ -121,11 +134,19 @@ function Portal({ product, lang }: { product: ProductKey; lang: Lang }) {
   return (
     <article className={`portal portal--${product}${reduced ? '' : ' is-armed'}`} ref={track}>
       <div className="portal__stage" ref={pointer}>
-        {reduced ? null : <ProductCopy product={product} lang={lang} decorative media={media} />}
         <div className="portal__open">
           <ProductSky product={product} />
-          <ProductCopy product={product} lang={lang} media={media} />
+          {reduced ? null : <ProductCopy product={product} lang={lang} part="media" media={media} />}
         </div>
+        {reduced ? null : (
+          <div className="portal__wall" aria-hidden="true">
+            <i className="portal__stone portal__stone--top" />
+            <i className="portal__stone portal__stone--left" />
+            <i className="portal__stone portal__stone--right" />
+            <i className="portal__hole" />
+          </div>
+        )}
+        <ProductCopy product={product} lang={lang} part={reduced ? 'full' : 'text'} media={media} />
       </div>
     </article>
   )

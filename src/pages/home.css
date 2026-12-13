@@ -102,20 +102,16 @@
 }
 
 /* Quietened to one light tone so six different marks read as a row, not a
-   banner; an opaque white plate (EUROBRIDGE) turns black and drops out under
-   the overlay's screen blend. */
+   banner. Every file here has a transparent ground: the strip used to be
+   blended as a group (`mix-blend-mode: screen`) so that one mark's white
+   plate would drop out, and in Safari taking that blended layer off the 3D
+   stage, as the walk begins, cost a 40-65ms frame (measured 2026-12-13). A
+   new mark for this strip needs its plate removed, not a blend mode. */
 .hero__logos img {
   width: auto;
   height: 1.9rem;
   filter: grayscale(1) invert(1) brightness(1.35);
   opacity: 0.86;
-}
-
-/* The marks are blended as a group: the overlay is its own stacking context
-   (the corridor fades it), so a blend mode on an image inside it would only
-   blend against the overlay's empty backdrop. Screen drops black. */
-.hero .cor__overlay {
-  mix-blend-mode: screen;
 }
 
 .hero__logos .is-tall img {
@@ -274,7 +270,12 @@
 /* ------------------------------------------------------------- products
    One window per product. Settled: each window stands open, a full-height
    room in normal flow. Armed: a 250vh track with a sticky stage, and the
-   arch opens across it from a window (--o: 0) to the whole wall (--o: 1). */
+   arch opens across it from a window (--o: 0) to the whole wall (--o: 1).
+
+   The stage is three sheets, bottom to top: the sky with the product's
+   screens (`.portal__open`), the wall (`.portal__wall`: stone drawn around
+   the opening), the copy. See Products.tsx for why the wall is boxes over
+   the sky and not a clip of it. */
 
 .products {
   scroll-margin-top: 2rem;
@@ -291,7 +292,7 @@
   position: relative;
   /* Window insets while closed. */
   --wi: 33vw;
-  --ti: 13vh;
+  --ti: calc(13 * var(--lvh));
   /* How far the arch has opened: 0 a window, 1 the whole wall. */
   --o: clamp(0, calc((var(--p, 1) - 0.05) * 2), 1);
   --c: calc(1 - var(--o));
@@ -314,14 +315,13 @@
 
 .portal__stage {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100 * var(--svh));
   overflow: clip;
 }
 
 .portal__open {
-  position: relative;
-  min-height: inherit;
+  position: absolute;
+  inset: 0;
 }
 
 /* Settled, a window is an arch standing open on the wall: a curved head, and
@@ -338,20 +338,63 @@
   height: 250vh;
 }
 
+/* The stage fills the screen with a phone's browser bars away; the copy is
+   laid out in the part that is visible while they show (tokens.css). */
 .portal.is-armed .portal__stage {
   position: sticky;
   top: 0;
-  height: 100vh;
-  height: 100svh;
+  height: calc(100 * var(--lvh));
   min-height: 0;
 }
 
-.portal.is-armed .portal__open {
+/* The wall. The opening is a box whose head is always a true half circle
+   (its radius follows its width); its shadow fills the two corners between
+   that curve and the box, and three plain blocks carry the stone on to the
+   stage's edges. Everything here is the ground colour, drawn over the sky. */
+.portal__wall {
   position: absolute;
   inset: 0;
-  min-height: 0;
-  /* The radius is always half the opening's width: a true arch throughout. */
-  clip-path: inset(var(--t) var(--s) 0 var(--s) round calc(50vw - var(--s)) calc(50vw - var(--s)) 0 0);
+  overflow: clip;
+  pointer-events: none;
+}
+
+.portal__wall > i {
+  position: absolute;
+}
+
+.portal__hole {
+  /* The farthest point of a corner is 0.414 radii from the curve. */
+  --ring: calc((50vw - var(--s)) * 0.46);
+  top: var(--t);
+  right: var(--s);
+  bottom: calc(-1 * var(--ring));
+  left: var(--s);
+  border-radius: 999vmax 999vmax 0 0;
+  box-shadow: 0 0 0 var(--ring) var(--ground);
+}
+
+.portal__stone {
+  background: var(--ground);
+}
+
+.portal__stone--top {
+  inset: 0 0 auto 0;
+  height: max(0px, var(--t));
+}
+
+.portal__stone--left,
+.portal__stone--right {
+  top: 0;
+  bottom: 0;
+  width: max(0px, var(--s));
+}
+
+.portal__stone--left {
+  left: 0;
+}
+
+.portal__stone--right {
+  right: 0;
 }
 
 /* Emmi's threads run under the copy, in the lower third of the sky. */
@@ -379,13 +422,18 @@
 
 .portal.is-armed .pc {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto 0;
+  height: calc(100 * var(--svh));
   min-height: 0;
 }
 
-/* The wall's double of the copy: seen around the window while it is closed. */
-.pc--wall {
+/* The double under the wall: only its screens are seen. */
+.pc--under {
   pointer-events: none;
+}
+
+.pc--under > :not(.pc__media) {
+  visibility: hidden;
 }
 
 /* What the product is, above its name: the one label on this page that says
@@ -470,10 +518,6 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-}
-
-.pc--wall .pc__media {
-  display: none;
 }
 
 .pm {
@@ -1217,20 +1261,6 @@
     padding-bottom: 1.3rem;
   }
 
-  /* A phone: the bottom 5rem belong to the sound switch and the Emmi FAB,
-     and a first-time visitor also has the cookie notice standing at
-     10.5–15rem. The logos sit above the first band; the headline block rides
-     higher so both calls to action clear the second. */
-  @media (max-width: 640px) {
-    .hero__trust {
-      padding-bottom: 5.3rem;
-    }
-
-    .hero__body {
-      translate: 0 -3.4rem;
-    }
-  }
-
   .hero__logos {
     gap: 0.6rem 1.3rem;
   }
@@ -1245,6 +1275,79 @@
 
   .hero__logos .is-wide img {
     height: 1.65rem;
+  }
+
+  /* A phone. What the browser's bars leave is 550 to 670px on most, and the
+     first screen has to hold, top to bottom: the menu (4rem), the headline
+     block, the client marks, and the 5.3rem that belong to the sound switch
+     and the Emmi button. The published version centred the block on the
+     whole stage and pinned the marks to its foot, and on a 360x585 screen
+     the headline ran under the menu and the second link into the marks.
+
+     Now the block is centred in the room that is actually free and can only
+     overflow downwards, and the marks stand only where they fit under it:
+     `--trust` is the room they take, or nothing on a shorter screen (they
+     come again further down the page). It is a length, not a height media
+     query, so nothing changes when the bars hide. */
+  @media (max-width: 640px) {
+    .hero {
+      --trust: clamp(0px, calc((100 * var(--svh) - 41.4rem) * 999), 6.6rem);
+      /* The second link: gone only where even the headline block is too
+         tall for the screen (under 544px). */
+      --ghost: clamp(0px, calc((100 * var(--svh) - 34rem) * 999), 3rem);
+    }
+
+    .hero .cor__front {
+      justify-content: flex-start;
+      padding: 4.4rem 1.5rem calc(5.3rem + var(--trust));
+    }
+
+    .hero__body {
+      margin-block: auto;
+    }
+
+    .hero__sub {
+      margin-top: 1rem;
+      font-size: clamp(0.9rem, calc(2.7 * var(--svh)), 0.98rem);
+    }
+
+    .hero__cta {
+      margin-top: 1.2rem;
+      gap: 0.7rem 1.4rem;
+    }
+
+    .hero__cta .textlink {
+      max-height: var(--ghost);
+      padding-bottom: min(0.2rem, var(--ghost));
+      overflow: clip;
+    }
+
+    .hero__trust {
+      gap: 0.6rem;
+      padding-bottom: 5.3rem;
+    }
+
+    /* Six marks in two rows from 344px up. */
+    .hero__logos {
+      gap: 0.5rem 1.1rem;
+    }
+
+    .hero__logos img {
+      height: 1.2rem;
+    }
+
+    .hero__logos .is-tall img {
+      height: 1.85rem;
+    }
+
+    .hero__logos .is-wide img {
+      height: 1.45rem;
+    }
+
+    .hero__trust > * {
+      max-height: var(--trust);
+      overflow: clip;
+    }
   }
 
   .manifesto {
@@ -1288,7 +1391,7 @@
 
   .portal {
     --wi: 16vw;
-    --ti: 17vh;
+    --ti: calc(17 * var(--lvh));
   }
 
   .portal.is-armed {
@@ -1297,6 +1400,30 @@
 
   .pc {
     padding: 5.2rem var(--pad) 1.8rem;
+  }
+
+  /* An armed window on a phone has to fit what the bars leave: about 550 to
+     670px on most phones, under the menu (it returns on any scroll up) and
+     over the sound switch and the Emmi button. Lengths, not height media
+     queries, decide what fits, so nothing changes when the bars hide:
+     `--facts` is the room the three facts take, or nothing where the screen
+     is too short for them next to the screens (they are on the product's
+     page); the screens take what is left. */
+  @media (max-width: 640px) {
+    .portal.is-armed .pc {
+      --facts: clamp(0px, calc((100 * var(--svh) - 43.5rem) * 999), 11.6rem);
+      padding: 4.5rem var(--pad) 5.5rem;
+    }
+
+    .portal.is-armed .pc__media {
+      height: clamp(5.4rem, calc(100 * var(--svh) - 27.6rem - var(--facts)), 9.6rem);
+    }
+
+    .portal.is-armed .pc__facts {
+      max-height: var(--facts);
+      margin-bottom: min(1.2rem, var(--facts));
+      overflow: clip;
+    }
   }
 
   .portal:not(.is-armed) .portal__stage {
@@ -1315,20 +1442,20 @@
   .pc__facts {
     grid-template-columns: 1fr;
     max-width: 26rem;
-    gap: 0.7rem;
-    margin-bottom: 1.4rem;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
   }
 
   .pc__facts li {
-    padding-top: 0.6rem;
-    font-size: 0.93rem;
+    padding-top: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.36;
   }
 
   /* On a phone the screens stand in a row between the name and the line. The
-     wall's double carries an empty slot of the same height, so the two names
-     stay registered. */
-  .pc__media,
-  .pc--wall .pc__media {
+     copy over the wall carries an empty slot of the same height, so it and
+     the double under the wall stay registered. */
+  .pc__media {
     position: relative;
     inset: auto;
     z-index: 0;

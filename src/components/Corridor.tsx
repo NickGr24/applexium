@@ -177,12 +177,12 @@ export function Corridor({
         show(o, oo > 0.002)
         o.style.opacity = oo.toFixed(3)
       }
-      // The tilt eases away as the walk ends, so the last frame is flat DOM.
+      // The tilt eases away as the walk ends. The world keeps a rotation
+      // even when it is zero: going from `transform: none` to a rotation
+      // makes Safari lay the whole scene out and rebuild its layers, a
+      // 36-98ms frame at the first move of the pointer (measured 2026-12-13).
       const k = 1 - smooth(0.84, 0.96, s.p)
-      scene.style.transform =
-        k * (Math.abs(s.tx) + Math.abs(s.ty)) < 0.002
-          ? 'none'
-          : `rotateX(${(-s.ty * 1.5 * k).toFixed(3)}deg) rotateY(${(s.tx * 2.2 * k).toFixed(3)}deg)`
+      scene.style.transform = `rotateX(${(-s.ty * 1.5 * k).toFixed(3)}deg) rotateY(${(s.tx * 2.2 * k).toFixed(3)}deg)`
     }
 
     let rest = 0
@@ -217,6 +217,7 @@ export function Corridor({
     // While it plays, nothing that stalls the main thread may start (the
     // sky's WebGL context waits for this; see motion/stage.ts).
     let release: (() => void) | undefined
+    let startFrame = 0
     if (intro && play && !arrived.current) {
       release = holdStage()
       arrival = gsap.fromTo(
@@ -227,11 +228,21 @@ export function Corridor({
           duration: INTRO_SECONDS,
           delay: painted ? 0 : CURTAIN_SECONDS,
           ease: easeOut,
+          paused: true,
           onStart: moving,
           onUpdate: draw,
           onComplete: release,
         },
       )
+      // The move starts once the armed scene has been on screen for a frame.
+      // Arming turns the flat still into real 3D layers, and that first
+      // frame is a long one (48-73ms in Safari, measured 2026-12-13): a
+      // tween already running would spend its fastest stretch inside it and
+      // the camera would start with a jump. The picture does not change
+      // while this waits — the armed scene is drawn where the still was.
+      startFrame = requestAnimationFrame(() => {
+        startFrame = requestAnimationFrame(() => arrival?.play())
+      })
     }
     arrived.current = true
     draw()
@@ -265,6 +276,7 @@ export function Corridor({
 
     return () => {
       st.kill()
+      cancelAnimationFrame(startFrame)
       arrival?.kill()
       release?.()
       io.disconnect()

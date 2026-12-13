@@ -34,7 +34,7 @@
   position: relative;
   --a-w: 62vw;
   --a-top: 6vh;
-  --a-floor: 100vh;
+  --a-floor: calc(100 * var(--lvh));
   /* Eye level, as a fraction of the stage height (the stage is one viewport
      tall, so the still state can also write it as a length). */
   --vp-n: 0.58;
@@ -61,10 +61,14 @@
   --lap: 4px;
 }
 
+/* The stage is as tall as the screen with a phone's browser bars away
+   (tokens.css `--lvh`): it is sticky once armed, and at the height the bars
+   leave, a strip of the page would show under it as soon as they hide. What
+   stands ON the stage (`.cor__plane`, `.cor__overlay`) is laid out in the
+   part that is visible while they show. */
 .cor__stage {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100 * var(--lvh));
   overflow: clip;
   isolation: isolate;
   background: var(--ground);
@@ -74,8 +78,7 @@
 
 .cor__world {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100 * var(--lvh));
   transform-style: preserve-3d;
   transform-origin: 50% var(--vp);
 }
@@ -201,8 +204,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100 * var(--svh));
   padding: 6rem var(--pad) 8.5rem;
   text-align: center;
 }
@@ -213,7 +215,7 @@
 
 .cor__overlay {
   position: absolute;
-  inset: auto 0 0 0;
+  inset: auto 0 calc(100 * var(--lvh) - 100 * var(--svh)) 0;
   pointer-events: none;
 }
 
@@ -256,8 +258,7 @@
 .cor--still .cor__wall {
   /* --back: how far behind its mark the camera stands (the arrival). */
   transform: scale(calc(1 / (var(--frame) + var(--i) * var(--gap) + var(--back, 0))));
-  transform-origin: 50% calc(var(--vp-n) * 100vh - var(--a-top));
-  transform-origin: 50% calc(var(--vp-n) * 100svh - var(--a-top));
+  transform-origin: 50% calc(var(--vp-n) * 100 * var(--lvh) - var(--a-top));
 }
 
 /* The arrival on a hard load. The first paint shows the colonnade from a
@@ -289,8 +290,7 @@
 .cor.is-armed .cor__stage {
   position: sticky;
   top: 0;
-  height: 100vh;
-  height: 100svh;
+  height: calc(100 * var(--lvh));
   min-height: 0;
 }
 
@@ -302,7 +302,8 @@
 
 .cor.is-armed .cor__plane {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto 0;
+  height: calc(100 * var(--svh));
   min-height: 0;
 }
 
