@@ -1,15 +1,4 @@
 {
-  "../../.cache/applexium-build/node_modules/react-dom/client.js": {
-    "file": "assets/client-DdrkZG3M.js",
-    "name": "client",
-    "src": "../../.cache/applexium-build/node_modules/react-dom/client.js",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-CbXtAM7H.js",
-      "_react-GitiQ0dt.js",
-      "_react-dom-BFxyned6.js"
-    ]
-  },
   "_Arch-BO0Sr8gg.js": {
     "file": "assets/Arch-BO0Sr8gg.js",
     "name": "Arch",
@@ -323,7 +312,7 @@
     ]
   },
   "index.html": {
-    "file": "assets/app-C5Lcgw6t.js",
+    "file": "assets/app-C-kwJhZk.js",
     "name": "app",
     "src": "index.html",
     "isEntry": true,
@@ -340,7 +329,7 @@
       "_Pill-BdR6Y7w7.js"
     ],
     "dynamicImports": [
-      "../../.cache/applexium-build/node_modules/react-dom/client.js",
+      "node_modules/react-dom/client.js",
       "src/motion/sound.ts",
       "src/pages/cases/CasePage.tsx",
       "src/pages/Trust.tsx",
@@ -370,7 +359,18 @@
       "src/pages/legal/LegalPage.tsx"
     ],
     "css": [
-      "assets/app-CavjvuL5.css"
+      "assets/app-BIRxuJZO.css"
+    ]
+  },
+  "node_modules/react-dom/client.js": {
+    "file": "assets/client-DdrkZG3M.js",
+    "name": "client",
+    "src": "node_modules/react-dom/client.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-CbXtAM7H.js",
+      "_react-GitiQ0dt.js",
+      "_react-dom-BFxyned6.js"
     ]
   },
   "src/motion/sound.ts": {
@@ -398,7 +398,7 @@
     ]
   },
   "src/pages/Home.tsx": {
-    "file": "assets/Home-ol9z8dtE.js",
+    "file": "assets/Home-E21u9AZ5.js",
     "name": "Home",
     "src": "src/pages/Home.tsx",
     "isDynamicEntry": true,
@@ -427,7 +427,7 @@
       "src/scenes/CircularGalleryCanvas.tsx"
     ],
     "css": [
-      "assets/Home-CYNEBL_r.css"
+      "assets/Home-0AZMlBVQ.css"
     ]
   },
   "src/pages/NotFound.tsx": {

@@ -6,155 +6,155 @@
   "\u0000vite/preload-helper.js": [
     "/assets/stage-BmPkXchc.js"
   ],
-  "../../.cache/applexium-build/node_modules/@remix-run/router/dist/router.js": [
+  "index.html": [],
+  "node_modules/@remix-run/router/dist/router.js": [
     "/assets/pages-Dev1-FIW.js"
   ],
-  "../../.cache/applexium-build/node_modules/gsap/CSSPlugin.js": [
+  "node_modules/gsap/CSSPlugin.js": [
     "/assets/pages-Dev1-FIW.js"
   ],
-  "../../.cache/applexium-build/node_modules/gsap/Observer.js": [
+  "node_modules/gsap/Observer.js": [
     "/assets/pages-Dev1-FIW.js"
   ],
-  "../../.cache/applexium-build/node_modules/gsap/ScrollTrigger.js": [
+  "node_modules/gsap/ScrollTrigger.js": [
     "/assets/pages-Dev1-FIW.js"
   ],
-  "../../.cache/applexium-build/node_modules/gsap/gsap-core.js": [
+  "node_modules/gsap/gsap-core.js": [
     "/assets/pages-Dev1-FIW.js"
   ],
-  "../../.cache/applexium-build/node_modules/gsap/index.js": [
+  "node_modules/gsap/index.js": [
     "/assets/pages-Dev1-FIW.js"
   ],
-  "../../.cache/applexium-build/node_modules/invariant/browser.js": [
+  "node_modules/invariant/browser.js": [
     "/assets/pages-Dev1-FIW.js"
   ],
-  "../../.cache/applexium-build/node_modules/lenis/dist/lenis.mjs": [],
-  "../../.cache/applexium-build/node_modules/ogl/src/core/Camera.js": [
+  "node_modules/lenis/dist/lenis.mjs": [],
+  "node_modules/ogl/src/core/Camera.js": [
     "/assets/CircularGalleryCanvas-DCO8QS0X.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/core/Geometry.js": [
+  "node_modules/ogl/src/core/Geometry.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/core/Mesh.js": [
+  "node_modules/ogl/src/core/Mesh.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/core/Program.js": [
+  "node_modules/ogl/src/core/Program.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/core/Renderer.js": [
+  "node_modules/ogl/src/core/Renderer.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/core/Texture.js": [
+  "node_modules/ogl/src/core/Texture.js": [
     "/assets/CircularGalleryCanvas-DCO8QS0X.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/core/Transform.js": [
+  "node_modules/ogl/src/core/Transform.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/extras/Plane.js": [
+  "node_modules/ogl/src/extras/Plane.js": [
     "/assets/CircularGalleryCanvas-DCO8QS0X.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/extras/Triangle.js": [
+  "node_modules/ogl/src/extras/Triangle.js": [
     "/assets/Triangle-giYUKNDs.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/math/Color.js": [
+  "node_modules/ogl/src/math/Color.js": [
     "/assets/Triangle-giYUKNDs.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/math/Euler.js": [
+  "node_modules/ogl/src/math/Euler.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/math/Mat3.js": [
+  "node_modules/ogl/src/math/Mat3.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/math/Mat4.js": [
+  "node_modules/ogl/src/math/Mat4.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/math/Quat.js": [
+  "node_modules/ogl/src/math/Quat.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/math/Vec3.js": [
+  "node_modules/ogl/src/math/Vec3.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/math/functions/ColorFunc.js": [
+  "node_modules/ogl/src/math/functions/ColorFunc.js": [
     "/assets/Triangle-giYUKNDs.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/math/functions/EulerFunc.js": [
+  "node_modules/ogl/src/math/functions/EulerFunc.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/math/functions/Mat3Func.js": [
+  "node_modules/ogl/src/math/functions/Mat3Func.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/math/functions/Mat4Func.js": [
+  "node_modules/ogl/src/math/functions/Mat4Func.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/math/functions/QuatFunc.js": [
+  "node_modules/ogl/src/math/functions/QuatFunc.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/math/functions/Vec3Func.js": [
+  "node_modules/ogl/src/math/functions/Vec3Func.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/ogl/src/math/functions/Vec4Func.js": [
+  "node_modules/ogl/src/math/functions/Vec4Func.js": [
     "/assets/Mesh-kBcHaTiA.js"
   ],
-  "../../.cache/applexium-build/node_modules/prop-types/factoryWithThrowingShims.js": [
+  "node_modules/prop-types/factoryWithThrowingShims.js": [
     "/assets/pages-Dev1-FIW.js"
   ],
-  "../../.cache/applexium-build/node_modules/prop-types/index.js": [
+  "node_modules/prop-types/index.js": [
     "/assets/pages-Dev1-FIW.js"
   ],
-  "../../.cache/applexium-build/node_modules/prop-types/lib/ReactPropTypesSecret.js": [
+  "node_modules/prop-types/lib/ReactPropTypesSecret.js": [
     "/assets/pages-Dev1-FIW.js"
   ],
-  "../../.cache/applexium-build/node_modules/react-dom/cjs/react-dom-client.production.js": [
+  "node_modules/react-dom/cjs/react-dom-client.production.js": [
     "/assets/client-DdrkZG3M.js"
   ],
-  "../../.cache/applexium-build/node_modules/react-dom/cjs/react-dom.production.js": [
+  "node_modules/react-dom/cjs/react-dom.production.js": [
     "/assets/react-dom-BFxyned6.js"
   ],
-  "../../.cache/applexium-build/node_modules/react-dom/client.js": [
+  "node_modules/react-dom/client.js": [
     "/assets/client-DdrkZG3M.js"
   ],
-  "../../.cache/applexium-build/node_modules/react-dom/index.js": [
+  "node_modules/react-dom/index.js": [
     "/assets/react-dom-BFxyned6.js"
   ],
-  "../../.cache/applexium-build/node_modules/react-fast-compare/index.js": [
+  "node_modules/react-fast-compare/index.js": [
     "/assets/pages-Dev1-FIW.js"
   ],
-  "../../.cache/applexium-build/node_modules/react-router-dom/dist/index.js": [
+  "node_modules/react-router-dom/dist/index.js": [
     "/assets/useMagnetic-B3IoiaFi.js"
   ],
-  "../../.cache/applexium-build/node_modules/react-router/dist/index.js": [
+  "node_modules/react-router/dist/index.js": [
     "/assets/pages-Dev1-FIW.js"
   ],
-  "../../.cache/applexium-build/node_modules/react/cjs/react-jsx-runtime.production.js": [
+  "node_modules/react/cjs/react-jsx-runtime.production.js": [
     "/assets/jsx-runtime-CznXPbDH.js"
   ],
-  "../../.cache/applexium-build/node_modules/react/cjs/react.production.js": [
+  "node_modules/react/cjs/react.production.js": [
     "/assets/react-GitiQ0dt.js"
   ],
-  "../../.cache/applexium-build/node_modules/react/index.js": [
+  "node_modules/react/index.js": [
     "/assets/react-GitiQ0dt.js"
   ],
-  "../../.cache/applexium-build/node_modules/react/jsx-runtime.js": [
+  "node_modules/react/jsx-runtime.js": [
     "/assets/jsx-runtime-CznXPbDH.js"
   ],
-  "../../.cache/applexium-build/node_modules/scheduler/cjs/scheduler.production.js": [
+  "node_modules/scheduler/cjs/scheduler.production.js": [
     "/assets/client-DdrkZG3M.js"
   ],
-  "../../.cache/applexium-build/node_modules/scheduler/index.js": [
+  "node_modules/scheduler/index.js": [
     "/assets/client-DdrkZG3M.js"
   ],
-  "../../.cache/applexium-build/node_modules/shallowequal/index.js": [
+  "node_modules/shallowequal/index.js": [
     "/assets/pages-Dev1-FIW.js"
   ],
-  "../../.cache/applexium-build/node_modules/vite-react-ssg/dist/index.mjs": [],
-  "../../.cache/applexium-build/node_modules/vite-react-ssg/dist/shared/vite-react-ssg.BhGKpaqQ.mjs": [],
-  "../../.cache/applexium-build/node_modules/vite-react-ssg/dist/shared/vite-react-ssg.C1RTs5UA.mjs": [],
-  "../../.cache/applexium-build/node_modules/vite-react-ssg/dist/shared/vite-react-ssg.CoMLbIiW.mjs": [
+  "node_modules/vite-react-ssg/dist/index.mjs": [],
+  "node_modules/vite-react-ssg/dist/shared/vite-react-ssg.BhGKpaqQ.mjs": [],
+  "node_modules/vite-react-ssg/dist/shared/vite-react-ssg.C1RTs5UA.mjs": [],
+  "node_modules/vite-react-ssg/dist/shared/vite-react-ssg.CoMLbIiW.mjs": [
     "/assets/Title-BO59KBvz.js"
   ],
-  "../../.cache/applexium-build/node_modules/vite-react-ssg/node_modules/react-helmet-async/lib/index.module.js": [
+  "node_modules/vite-react-ssg/node_modules/react-helmet-async/lib/index.module.js": [
     "/assets/pages-Dev1-FIW.js"
   ],
-  "index.html": [],
   "public/media/manifest.json": [
     "/assets/media-D0IOeYbK.js"
   ],
@@ -163,8 +163,8 @@
   ],
   "src/components/CookieNotice.tsx": [],
   "src/components/Corridor.tsx": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/components/Cursor.tsx": [],
   "src/components/EmmiWidget.tsx": [],
@@ -194,8 +194,8 @@
     "/assets/Title-BO59KBvz.js"
   ],
   "src/components/corridor.css": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/components/faq.css": [
     "/assets/Faq-oEITjITI.js",
@@ -238,8 +238,8 @@
     "/assets/stage-BmPkXchc.js"
   ],
   "src/motion/useLean.ts": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/motion/useMagnetic.ts": [
     "/assets/useMagnetic-B3IoiaFi.js"
@@ -248,8 +248,8 @@
     "/assets/useMagnetic-B3IoiaFi.js"
   ],
   "src/motion/useNearViewport.ts": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/motion/usePointerVars.ts": [
     "/assets/usePointerVars-BerNCnM6.js"
@@ -265,8 +265,8 @@
     "/assets/Contacts-FAdUCP9s.css"
   ],
   "src/pages/Home.tsx": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/pages/NotFound.tsx": [
     "/assets/NotFound-CQ2ehmEn.js",
@@ -313,52 +313,52 @@
     "/assets/Contacts-FAdUCP9s.css"
   ],
   "src/pages/home.css": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/pages/home/ClientLogos.tsx": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/pages/home/Final.tsx": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/pages/home/Hero.tsx": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/pages/home/Pillars.tsx": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/pages/home/Portfolio.tsx": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/pages/home/Process.tsx": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/pages/home/Products.tsx": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/pages/home/Services.tsx": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/pages/home/Stats.tsx": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/pages/home/TrustRoom.tsx": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/pages/home/plates.ts": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/pages/legal/LegalPage.tsx": [
     "/assets/LegalPage-BstbQqFQ.js",
@@ -502,8 +502,8 @@
   ],
   "src/routes.tsx": [],
   "src/scenes/CircularGalleryBand.tsx": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/scenes/CircularGalleryCanvas.tsx": [
     "/assets/CircularGalleryCanvas-DCO8QS0X.js"
@@ -536,8 +536,8 @@
     "/assets/Title-BO59KBvz.js"
   ],
   "src/site/clients.ts": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/site/company.ts": [
     "/assets/company-vorQ8XPH.js"
@@ -564,8 +564,8 @@
     "/assets/palette-BGXS18GS.js"
   ],
   "src/site/testimonials.ts": [
-    "/assets/Home-ol9z8dtE.js",
-    "/assets/Home-CYNEBL_r.css"
+    "/assets/Home-E21u9AZ5.js",
+    "/assets/Home-0AZMlBVQ.css"
   ],
   "src/styles/components.css": [],
   "src/styles/fonts.css": [],
