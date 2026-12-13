@@ -1,0 +1,1737 @@
+{
+  "legalia": [
+    {
+      "src": "/media/legalia/web-01-onboarding-welcome.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Fresh web-app capture, guest (no account): onboarding welcome screen with language switch and content counters",
+      "alt_ro": "Legalia: ecranul de pornire cu comutatorul de limbă și cifrele platformei — 8.000+ întrebări, 450+ lecții video și audio, 60+ discipline",
+      "alt_en": "Legalia: start screen with the language switch and the platform figures — 8,000+ questions, 450+ video and audio lessons, 60+ disciplines",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/onboarding",
+      "bytes": 34302,
+      "sm": {
+        "src": "/media/legalia/web-01-onboarding-welcome-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 14436
+      }
+    },
+    {
+      "src": "/media/legalia/web-02-onboarding-track.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Fresh web-app capture, guest: onboarding step 2/7, choice of study track (law faculty selected)",
+      "alt_ro": "Legalia: alegerea parcursului — Facultatea de drept, un examen profesional sau explorarea dreptului în ritm propriu",
+      "alt_en": "Legalia: choosing a track — law faculty, a professional exam, or exploring law at your own pace",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/onboarding",
+      "bytes": 53076,
+      "sm": {
+        "src": "/media/legalia/web-02-onboarding-track-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 20234
+      }
+    },
+    {
+      "src": "/media/legalia/web-03-onboarding-year-programme.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Fresh web-app capture, guest: onboarding step 3/7, study year picker with the year II programme (8 disciplines, 111 topics)",
+      "alt_ro": "Legalia: alegerea anului de studiu și programa anului II — 8 discipline, 111 teme cu grile și lista disciplinelor",
+      "alt_en": "Legalia: choosing the study year, with the year II programme — 8 disciplines, 111 quiz topics and the list of disciplines",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/onboarding",
+      "bytes": 65234,
+      "sm": {
+        "src": "/media/legalia/web-03-onboarding-year-programme-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 25012
+      }
+    },
+    {
+      "src": "/media/legalia/web-04-onboarding-daily-goal.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Fresh web-app capture, guest: onboarding step 5/7, daily pace (10 minutes selected)",
+      "alt_ro": "Legalia: alegerea ritmului zilnic — 5, 10 sau 20 de minute pe zi, cu planul actualizat în antet",
+      "alt_en": "Legalia: choosing the daily pace — 5, 10 or 20 minutes a day, with the plan updating in the header",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/onboarding",
+      "bytes": 56104,
+      "sm": {
+        "src": "/media/legalia/web-04-onboarding-daily-goal-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 21312
+      }
+    },
+    {
+      "src": "/media/legalia/web-05-onboarding-plan.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Fresh web-app capture, guest: onboarding step 6/7, generated study plan (8 disciplines, 1,982 questions, 199 days)",
+      "alt_ro": "Legalia: planul de studiu generat — 8 discipline, 1.982 de întrebări, 10 întrebări pe zi, acoperit în 199 de zile",
+      "alt_en": "Legalia: the generated study plan — 8 disciplines, 1,982 questions, 10 questions a day, covered in 199 days",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/onboarding",
+      "bytes": 33940,
+      "sm": {
+        "src": "/media/legalia/web-05-onboarding-plan-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 12844
+      }
+    },
+    {
+      "src": "/media/legalia/web-06-onboarding-exam-choice.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Fresh web-app capture, guest: professional-exam track, step 3/6, exam picker",
+      "alt_ro": "Legalia: alegerea examenului profesional — admiterea la INJ, examenul de avocat sau concursul de notar",
+      "alt_en": "Legalia: choosing the professional exam — INJ admission, the bar exam or the notary competition",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/onboarding",
+      "bytes": 52644,
+      "sm": {
+        "src": "/media/legalia/web-06-onboarding-exam-choice-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 19792
+      }
+    },
+    {
+      "src": "/media/legalia/web-07-free-quizzes-disciplines.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Fresh capture of the public free-quizzes section (static web pages, not the app UI): list of disciplines",
+      "alt_ro": "Legalia: lista disciplinelor cu grile gratuite — drept constituțional, teoria generală a dreptului, drept civil",
+      "alt_en": "Legalia: the list of disciplines with free quizzes — constitutional law, general theory of law, civil law",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/grile/",
+      "bytes": 80010,
+      "sm": {
+        "src": "/media/legalia/web-07-free-quizzes-disciplines-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 30702
+      }
+    },
+    {
+      "src": "/media/legalia/web-08-free-quiz-question-explained.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Fresh capture of a public free-quiz page (static web page, not the app UI): criminal-law question with the correct answer marked and every option explained",
+      "alt_ro": "Legalia: întrebare-grilă de drept penal cu răspunsul corect marcat și explicația fiecărei variante",
+      "alt_en": "Legalia: a criminal-law quiz question with the correct answer marked and each option explained",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/grile/drept-penal-partea-generala/",
+      "bytes": 97100,
+      "sm": {
+        "src": "/media/legalia/web-08-free-quiz-question-explained-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 37746
+      }
+    },
+    {
+      "src": "/media/legalia/app-home.webp",
+      "w": 600,
+      "h": 1298,
+      "kind": "phone",
+      "what": "App screen published by the developer on the legalia.md landing (\"Ecrane reale din aplicație\"; file dated 2026-11-30), downloaded unmodified, native 600px width: home screen, light theme (demo profile name shown)",
+      "alt_ro": "Legalia: ecranul principal cu obiectivul zilei atins, dosarul zilei și statisticile de studiu",
+      "alt_en": "Legalia: home screen with the daily goal reached, the day's file and study statistics",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/landing/home.webp",
+      "bytes": 40460,
+      "sm": {
+        "src": "/media/legalia/app-home-sm.webp",
+        "w": 400,
+        "h": 865,
+        "bytes": 24386
+      }
+    },
+    {
+      "src": "/media/legalia/app-home-dark.webp",
+      "w": 600,
+      "h": 1298,
+      "kind": "phone",
+      "what": "App screen published by the developer on the legalia.md landing (\"Ecrane reale din aplicație\"; file dated 2026-11-30), downloaded unmodified, native 600px width: home screen, dark theme (demo profile name shown)",
+      "alt_ro": "Legalia: ecranul principal în tema întunecată, cu obiectivul zilei atins și statisticile de studiu",
+      "alt_en": "Legalia: home screen in the dark theme, with the daily goal reached and study statistics",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/landing/home-dark.webp",
+      "bytes": 37036,
+      "sm": {
+        "src": "/media/legalia/app-home-dark-sm.webp",
+        "w": 400,
+        "h": 865,
+        "bytes": 23282
+      }
+    },
+    {
+      "src": "/media/legalia/app-roadmap.webp",
+      "w": 600,
+      "h": 1298,
+      "kind": "phone",
+      "what": "App screen published by the developer on the legalia.md landing (\"Ecrane reale din aplicație\"; file dated 2026-11-30), downloaded unmodified, native 600px width: discipline roadmap",
+      "alt_ro": "Legalia: traseul disciplinei Teoria generală a dreptului, cu teme finalizate și teme de reluat",
+      "alt_en": "Legalia: roadmap of the General Theory of Law discipline, with completed topics and topics to retake",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/landing/roadmap.webp",
+      "bytes": 41990,
+      "sm": {
+        "src": "/media/legalia/app-roadmap-sm.webp",
+        "w": 400,
+        "h": 865,
+        "bytes": 24304
+      }
+    },
+    {
+      "src": "/media/legalia/app-quiz-hint.webp",
+      "w": 600,
+      "h": 1298,
+      "kind": "phone",
+      "what": "App screen published by the developer on the legalia.md landing (\"Ecrane reale din aplicație\"; file dated 2026-11-30), downloaded unmodified, native 600px width: quiz question with the hint open",
+      "alt_ro": "Legalia: întrebare de test cu indiciul deschis și patru variante de răspuns",
+      "alt_en": "Legalia: quiz question with the hint open and four answer options",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/landing/quiz-hint.webp",
+      "bytes": 44926,
+      "sm": {
+        "src": "/media/legalia/app-quiz-hint-sm.webp",
+        "w": 400,
+        "h": 865,
+        "bytes": 28938
+      }
+    },
+    {
+      "src": "/media/legalia/app-quiz-feedback.webp",
+      "w": 600,
+      "h": 1298,
+      "kind": "phone",
+      "what": "App screen published by the developer on the legalia.md landing (\"Ecrane reale din aplicație\"; file dated 2026-11-30), downloaded unmodified, native 600px width: quiz answer feedback with explanation",
+      "alt_ro": "Legalia: răspuns greșit la test, cu varianta corectă evidențiată și explicația ei",
+      "alt_en": "Legalia: a wrong quiz answer, with the correct option highlighted and explained",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/landing/quiz-feedback.webp",
+      "bytes": 55114,
+      "sm": {
+        "src": "/media/legalia/app-quiz-feedback-sm.webp",
+        "w": 400,
+        "h": 865,
+        "bytes": 34622
+      }
+    },
+    {
+      "src": "/media/legalia/app-result-perfect.webp",
+      "w": 600,
+      "h": 1298,
+      "kind": "phone",
+      "what": "App screen published by the developer on the legalia.md landing (\"Ecrane reale din aplicație\"; file dated 2026-11-30), downloaded unmodified, native 600px width: quiz result screen",
+      "alt_ro": "Legalia: rezultatul unui quiz — 100%, 10 din 10 răspunsuri corecte, timp și XP câștigat",
+      "alt_en": "Legalia: quiz result — 100%, 10 of 10 correct, time and XP earned",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/landing/result-perfect.webp",
+      "bytes": 40312,
+      "sm": {
+        "src": "/media/legalia/app-result-perfect-sm.webp",
+        "w": 400,
+        "h": 865,
+        "bytes": 24332
+      }
+    },
+    {
+      "src": "/media/legalia/app-podcast.webp",
+      "w": 600,
+      "h": 1298,
+      "kind": "phone",
+      "what": "App screen published by the developer on the legalia.md landing (\"Ecrane reale din aplicație\"; file dated 2026-11-30), downloaded unmodified, native 600px width: lesson podcast player",
+      "alt_ro": "Legalia: playerul de podcast al lecției „Principiile și funcțiile dreptului”",
+      "alt_en": "Legalia: podcast player for the lesson \"Principles and functions of law\"",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/landing/podcast.webp",
+      "bytes": 37522,
+      "sm": {
+        "src": "/media/legalia/app-podcast-sm.webp",
+        "w": 400,
+        "h": 865,
+        "bytes": 21776
+      }
+    },
+    {
+      "src": "/media/legalia/app-streak.webp",
+      "w": 600,
+      "h": 1298,
+      "kind": "phone",
+      "what": "App screen published by the developer on the legalia.md landing (\"Ecrane reale din aplicație\"; file dated 2026-11-30), downloaded unmodified, native 600px width: daily streak screen",
+      "alt_ro": "Legalia: seria zilnică — o zi la rând, obiectivul zilei atins și calendarul lunii",
+      "alt_en": "Legalia: daily streak — one day in a row, the daily goal reached and the month calendar",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/landing/streak.webp",
+      "bytes": 24906,
+      "sm": {
+        "src": "/media/legalia/app-streak-sm.webp",
+        "w": 400,
+        "h": 865,
+        "bytes": 15034
+      }
+    },
+    {
+      "src": "/media/legalia/app-leaderboard-universities.webp",
+      "w": 600,
+      "h": 1298,
+      "kind": "phone",
+      "what": "App screen published by the developer on the legalia.md landing (\"Ecrane reale din aplicație\"; file dated 2026-11-30), downloaded unmodified, native 600px width: university leaderboard",
+      "alt_ro": "Legalia: clasamentul universităților după XP, cu podiumul și locul universității tale",
+      "alt_en": "Legalia: university leaderboard by XP, with the podium and your university's place",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/landing/leaderboard-universities.webp",
+      "bytes": 44770,
+      "sm": {
+        "src": "/media/legalia/app-leaderboard-universities-sm.webp",
+        "w": 400,
+        "h": 865,
+        "bytes": 28446
+      }
+    },
+    {
+      "src": "/media/legalia/store-exam-simulation.webp",
+      "w": 780,
+      "h": 1691,
+      "kind": "phone",
+      "what": "store listing screenshot (App Store, iOS; the device frame and caption are part of the listing image): exam simulation setup",
+      "alt_ro": "Legalia, captură din App Store: simulare de examen la Drept constituțional — bilet de 10 întrebări, 15 minute",
+      "alt_en": "Legalia, App Store screenshot: exam simulation in Constitutional Law — a 10-question ticket, 15 minutes",
+      "capturedAt": "2026-12-12",
+      "source": "https://apps.apple.com/md/app/legalia-grile-de-drept/id6815587488",
+      "bytes": 60606,
+      "sm": {
+        "src": "/media/legalia/store-exam-simulation-sm.webp",
+        "w": 400,
+        "h": 867,
+        "bytes": 20598
+      }
+    },
+    {
+      "src": "/media/legalia/store-programmes.webp",
+      "w": 780,
+      "h": 1691,
+      "kind": "phone",
+      "what": "store listing screenshot (App Store, iOS; the device frame and caption are part of the listing image): programmes list and quick practice",
+      "alt_ro": "Legalia, captură din App Store: programele — Program universitar, Business, Notariat — și practica rapidă",
+      "alt_en": "Legalia, App Store screenshot: the programmes — University programme, Business, Notary — and quick practice",
+      "capturedAt": "2026-12-12",
+      "source": "https://apps.apple.com/md/app/legalia-grile-de-drept/id6815587488",
+      "bytes": 71910,
+      "sm": {
+        "src": "/media/legalia/store-programmes-sm.webp",
+        "w": 400,
+        "h": 867,
+        "bytes": 26628
+      }
+    },
+    {
+      "src": "/media/legalia/demo.mp4",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone-video",
+      "what": "Fresh screen recording of the guest onboarding flow in the web app (welcome, track, year, daily pace, plan); 14 s, muted H.264, 30 fps. Not a quiz flow: quizzes need an account",
+      "alt_ro": "Legalia: înregistrare a parcursului de început — alegerea facultății, a anului de studiu și a ritmului zilnic, până la planul de studiu",
+      "alt_en": "Legalia: recording of the getting-started flow — choosing the faculty track, the study year and the daily pace, up to the study plan",
+      "capturedAt": "2026-12-12",
+      "source": "https://legalia.md/onboarding",
+      "bytes": 723308,
+      "poster": "/media/legalia/demo-poster.webp",
+      "durationSec": 14
+    }
+  ],
+  "precedentia": [
+    {
+      "src": "/media/precedentia/desktop-dark-home.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Home: search entry with example queries and corpus counters (dark theme)",
+      "alt_ro": "Precedentia: pagina principală cu câmpul de căutare, exemple de interogări și numărul de hotărâri pe instanțe, tema întunecată",
+      "alt_en": "Precedentia: home page with the search field, example queries and decision counts per court, dark theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/",
+      "bytes": 74250,
+      "theme": "dark",
+      "sm": {
+        "src": "/media/precedentia/desktop-dark-home-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 23074
+      }
+    },
+    {
+      "src": "/media/precedentia/desktop-dark-results.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Guest keyword search for \"achiziții publice\": court tabs, sort, search-mode line, free-search counter, quick filters, first result (dark theme)",
+      "alt_ro": "Precedentia: rezultatele căutării „achiziții publice” — filele instanțelor, sortarea, filtrele rapide și prima hotărâre, tema întunecată",
+      "alt_en": "Precedentia: search results for \"achiziții publice\" (public procurement) — court tabs, sorting, quick filters and the first decision, dark theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/search/?q=achizi%C8%9Bii%20publice",
+      "bytes": 82482,
+      "theme": "dark",
+      "sm": {
+        "src": "/media/precedentia/desktop-dark-results-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 25818
+      }
+    },
+    {
+      "src": "/media/precedentia/desktop-dark-filters.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Search results with the \"Mai multe filtre\" panel open (outcome, year, article, dates, CSJ panel, CC act type) (dark theme)",
+      "alt_ro": "Precedentia: panoul de filtre al căutării — soluția, anul hotărârii, articolul de lege, intervalul de date, colegiul CSJ, tema întunecată",
+      "alt_en": "Precedentia: the search filter panel — outcome, decision year, article of law, date range, CSJ panel, dark theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/search/?q=achizi%C8%9Bii%20publice",
+      "bytes": 54488,
+      "theme": "dark",
+      "sm": {
+        "src": "/media/precedentia/desktop-dark-filters-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 17686
+      }
+    },
+    {
+      "src": "/media/precedentia/desktop-dark-results-list.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Search results list for \"achiziții publice\": decisions with parties (legal entities), highlighted snippet, cited articles and outcome stamp (dark theme)",
+      "alt_ro": "Precedentia: lista de hotărâri găsite pentru „achiziții publice”, cu fragmentul evidențiat, articolele citate și soluția, tema întunecată",
+      "alt_en": "Precedentia: list of decisions found for \"achiziții publice\", with the highlighted snippet, cited articles and outcome, dark theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/search/?q=achizi%C8%9Bii%20publice",
+      "bytes": 111258,
+      "theme": "dark",
+      "sm": {
+        "src": "/media/precedentia/desktop-dark-results-list-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 33468
+      }
+    },
+    {
+      "src": "/media/precedentia/desktop-dark-decision.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Single decision page (CSJ, case 2rc-122/19): metadata, outcome stamp, print / copy citation / official source actions, full text (dark theme)",
+      "alt_ro": "Precedentia: pagina unei hotărâri a Curții Supreme de Justiție — datele dosarului, soluția, tipărirea și copierea citării, textul integral, tema întunecată",
+      "alt_en": "Precedentia: a Supreme Court of Justice decision page — case details, outcome, print and copy-citation actions, full text, dark theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/search/case/245873/2rc-12219-cu-privire-la-incasarea-datoriei-si-a/",
+      "bytes": 85816,
+      "theme": "dark",
+      "sm": {
+        "src": "/media/precedentia/desktop-dark-decision-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 27624
+      }
+    },
+    {
+      "src": "/media/precedentia/desktop-dark-courts.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Courts index: four courts with decision counts and ECtHR decisions grouped by Convention article (dark theme)",
+      "alt_ro": "Precedentia: instanțele și numărul de hotărâri — CtEDO, Curtea Supremă de Justiție, Curtea Constituțională, ÎCCJ — și CtEDO pe articole, tema întunecată",
+      "alt_en": "Precedentia: the courts and their decision counts — ECtHR, Supreme Court of Justice, Constitutional Court, ÎCCJ — and ECtHR by article, dark theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/jurisprudenta/",
+      "bytes": 47432,
+      "theme": "dark",
+      "sm": {
+        "src": "/media/precedentia/desktop-dark-courts-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 15132
+      }
+    },
+    {
+      "src": "/media/precedentia/desktop-dark-court-cc.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Court page: Constitutional Court, year filter and latest acts (dark theme)",
+      "alt_ro": "Precedentia: pagina Curții Constituționale, cu filtrul pe ani și cele mai recente decizii, tema întunecată",
+      "alt_en": "Precedentia: the Constitutional Court page, with the year filter and the latest decisions, dark theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/jurisprudenta/cc/",
+      "bytes": 53490,
+      "theme": "dark",
+      "sm": {
+        "src": "/media/precedentia/desktop-dark-court-cc-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 16992
+      }
+    },
+    {
+      "src": "/media/precedentia/phone-dark-home.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Home: search entry with example queries and corpus counters (dark theme)",
+      "alt_ro": "Precedentia: pagina principală cu câmpul de căutare, exemple de interogări și numărul de hotărâri pe instanțe, tema întunecată",
+      "alt_en": "Precedentia: home page with the search field, example queries and decision counts per court, dark theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/",
+      "bytes": 83178,
+      "theme": "dark",
+      "sm": {
+        "src": "/media/precedentia/phone-dark-home-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 32234
+      }
+    },
+    {
+      "src": "/media/precedentia/phone-dark-results.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Guest keyword search for \"achiziții publice\": court tabs, sort, search-mode line, free-search counter, quick filters, first result (dark theme)",
+      "alt_ro": "Precedentia: rezultatele căutării „achiziții publice” — filele instanțelor, sortarea, filtrele rapide și prima hotărâre, tema întunecată",
+      "alt_en": "Precedentia: search results for \"achiziții publice\" (public procurement) — court tabs, sorting, quick filters and the first decision, dark theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/search/?q=achizi%C8%9Bii%20publice",
+      "bytes": 58986,
+      "theme": "dark",
+      "sm": {
+        "src": "/media/precedentia/phone-dark-results-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 25538
+      }
+    },
+    {
+      "src": "/media/precedentia/phone-dark-decision.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Single decision page (CSJ, case 2rc-122/19): metadata, outcome stamp, print / copy citation / official source actions, full text (dark theme)",
+      "alt_ro": "Precedentia: pagina unei hotărâri a Curții Supreme de Justiție — datele dosarului, soluția, tipărirea și copierea citării, textul integral, tema întunecată",
+      "alt_en": "Precedentia: a Supreme Court of Justice decision page — case details, outcome, print and copy-citation actions, full text, dark theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/search/case/245873/2rc-12219-cu-privire-la-incasarea-datoriei-si-a/",
+      "bytes": 79080,
+      "theme": "dark",
+      "sm": {
+        "src": "/media/precedentia/phone-dark-decision-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 33790
+      }
+    },
+    {
+      "src": "/media/precedentia/phone-dark-courts.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Courts index: four courts with decision counts and ECtHR decisions grouped by Convention article (dark theme)",
+      "alt_ro": "Precedentia: instanțele și numărul de hotărâri — CtEDO, Curtea Supremă de Justiție, Curtea Constituțională, ÎCCJ — și CtEDO pe articole, tema întunecată",
+      "alt_en": "Precedentia: the courts and their decision counts — ECtHR, Supreme Court of Justice, Constitutional Court, ÎCCJ — and ECtHR by article, dark theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/jurisprudenta/",
+      "bytes": 44392,
+      "theme": "dark",
+      "sm": {
+        "src": "/media/precedentia/phone-dark-courts-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 18392
+      }
+    },
+    {
+      "src": "/media/precedentia/phone-dark-court-cc.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Court page: Constitutional Court, year filter and latest acts (dark theme)",
+      "alt_ro": "Precedentia: pagina Curții Constituționale, cu filtrul pe ani și cele mai recente decizii, tema întunecată",
+      "alt_en": "Precedentia: the Constitutional Court page, with the year filter and the latest decisions, dark theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/jurisprudenta/cc/",
+      "bytes": 55910,
+      "theme": "dark",
+      "sm": {
+        "src": "/media/precedentia/phone-dark-court-cc-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 24996
+      }
+    },
+    {
+      "src": "/media/precedentia/desktop-light-home.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Home: search entry with example queries and corpus counters (light theme)",
+      "alt_ro": "Precedentia: pagina principală cu câmpul de căutare, exemple de interogări și numărul de hotărâri pe instanțe, tema luminoasă",
+      "alt_en": "Precedentia: home page with the search field, example queries and decision counts per court, light theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/",
+      "bytes": 83098,
+      "theme": "light",
+      "sm": {
+        "src": "/media/precedentia/desktop-light-home-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 25780
+      }
+    },
+    {
+      "src": "/media/precedentia/desktop-light-results.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Guest keyword search for \"achiziții publice\": court tabs, sort, search-mode line, free-search counter, quick filters, first result (light theme)",
+      "alt_ro": "Precedentia: rezultatele căutării „achiziții publice” — filele instanțelor, sortarea, filtrele rapide și prima hotărâre, tema luminoasă",
+      "alt_en": "Precedentia: search results for \"achiziții publice\" (public procurement) — court tabs, sorting, quick filters and the first decision, light theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/search/?q=achizi%C8%9Bii%20publice",
+      "bytes": 86732,
+      "theme": "light",
+      "sm": {
+        "src": "/media/precedentia/desktop-light-results-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 27022
+      }
+    },
+    {
+      "src": "/media/precedentia/desktop-light-decision.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Single decision page (CSJ, case 2rc-122/19): metadata, outcome stamp, print / copy citation / official source actions, full text (light theme)",
+      "alt_ro": "Precedentia: pagina unei hotărâri a Curții Supreme de Justiție — datele dosarului, soluția, tipărirea și copierea citării, textul integral, tema luminoasă",
+      "alt_en": "Precedentia: a Supreme Court of Justice decision page — case details, outcome, print and copy-citation actions, full text, light theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/search/case/245873/2rc-12219-cu-privire-la-incasarea-datoriei-si-a/",
+      "bytes": 87714,
+      "theme": "light",
+      "sm": {
+        "src": "/media/precedentia/desktop-light-decision-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 28026
+      }
+    },
+    {
+      "src": "/media/precedentia/desktop-light-courts.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Courts index: four courts with decision counts and ECtHR decisions grouped by Convention article (light theme)",
+      "alt_ro": "Precedentia: instanțele și numărul de hotărâri — CtEDO, Curtea Supremă de Justiție, Curtea Constituțională, ÎCCJ — și CtEDO pe articole, tema luminoasă",
+      "alt_en": "Precedentia: the courts and their decision counts — ECtHR, Supreme Court of Justice, Constitutional Court, ÎCCJ — and ECtHR by article, light theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/jurisprudenta/",
+      "bytes": 50408,
+      "theme": "light",
+      "sm": {
+        "src": "/media/precedentia/desktop-light-courts-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 16506
+      }
+    },
+    {
+      "src": "/media/precedentia/phone-light-home.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Home: search entry with example queries and corpus counters (light theme)",
+      "alt_ro": "Precedentia: pagina principală cu câmpul de căutare, exemple de interogări și numărul de hotărâri pe instanțe, tema luminoasă",
+      "alt_en": "Precedentia: home page with the search field, example queries and decision counts per court, light theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/",
+      "bytes": 92350,
+      "theme": "light",
+      "sm": {
+        "src": "/media/precedentia/phone-light-home-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 36266
+      }
+    },
+    {
+      "src": "/media/precedentia/phone-light-results.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Guest keyword search for \"achiziții publice\": court tabs, sort, search-mode line, free-search counter, quick filters, first result (light theme)",
+      "alt_ro": "Precedentia: rezultatele căutării „achiziții publice” — filele instanțelor, sortarea, filtrele rapide și prima hotărâre, tema luminoasă",
+      "alt_en": "Precedentia: search results for \"achiziții publice\" (public procurement) — court tabs, sorting, quick filters and the first decision, light theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/search/?q=achizi%C8%9Bii%20publice",
+      "bytes": 62548,
+      "theme": "light",
+      "sm": {
+        "src": "/media/precedentia/phone-light-results-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 26808
+      }
+    },
+    {
+      "src": "/media/precedentia/phone-light-results-list.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Search results list for \"achiziții publice\": decisions with parties (legal entities), highlighted snippet, cited articles and outcome stamp (light theme)",
+      "alt_ro": "Precedentia: lista de hotărâri găsite pentru „achiziții publice”, cu fragmentul evidențiat, articolele citate și soluția, tema luminoasă",
+      "alt_en": "Precedentia: list of decisions found for \"achiziții publice\", with the highlighted snippet, cited articles and outcome, light theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/search/?q=achizi%C8%9Bii%20publice",
+      "bytes": 88580,
+      "theme": "light",
+      "sm": {
+        "src": "/media/precedentia/phone-light-results-list-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 38212
+      }
+    },
+    {
+      "src": "/media/precedentia/phone-light-decision.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Single decision page (CSJ, case 2rc-122/19): metadata, outcome stamp, print / copy citation / official source actions, full text (light theme)",
+      "alt_ro": "Precedentia: pagina unei hotărâri a Curții Supreme de Justiție — datele dosarului, soluția, tipărirea și copierea citării, textul integral, tema luminoasă",
+      "alt_en": "Precedentia: a Supreme Court of Justice decision page — case details, outcome, print and copy-citation actions, full text, light theme",
+      "capturedAt": "2026-12-12",
+      "source": "https://precedentia.md/search/case/245873/2rc-12219-cu-privire-la-incasarea-datoriei-si-a/",
+      "bytes": 81042,
+      "theme": "light",
+      "sm": {
+        "src": "/media/precedentia/phone-light-decision-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 34248
+      }
+    }
+  ],
+  "emmi": [
+    {
+      "src": "/media/emmi/desktop-hero.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "emmi-agent.com hero with the illustrative conversation board",
+      "alt_ro": "Emmi: prima secțiune a site-ului — „Niciun client fără răspuns” — cu un exemplu de conversație pe WhatsApp",
+      "alt_en": "Emmi: the site's first section — \"No client left unanswered\" — with a sample WhatsApp conversation",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/",
+      "bytes": 61500,
+      "sm": {
+        "src": "/media/emmi/desktop-hero-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 18904
+      }
+    },
+    {
+      "src": "/media/emmi/phone-hero.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "emmi-agent.com hero with the illustrative conversation board",
+      "alt_ro": "Emmi: prima secțiune a site-ului — „Niciun client fără răspuns” — cu un exemplu de conversație pe WhatsApp",
+      "alt_en": "Emmi: the site's first section — \"No client left unanswered\" — with a sample WhatsApp conversation",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/",
+      "bytes": 75784,
+      "sm": {
+        "src": "/media/emmi/phone-hero-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 30816
+      }
+    },
+    {
+      "src": "/media/emmi/phone-demo.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "emmi-agent.com hero demo board: illustrative WhatsApp conversation ending in a calendar booking",
+      "alt_ro": "Emmi: exemplu de conversație pe WhatsApp în afara programului, încheiată cu o programare în calendar",
+      "alt_en": "Emmi: sample after-hours WhatsApp conversation ending with a calendar booking",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/",
+      "bytes": 59908,
+      "sm": {
+        "src": "/media/emmi/phone-demo-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 24388
+      }
+    },
+    {
+      "src": "/media/emmi/desktop-channels.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "emmi-agent.com \"Ce este Emmi\" section: channels and integrations lists",
+      "alt_ro": "Emmi: canalele — telefon, chat pe site, Instagram, WhatsApp, Telegram, Messenger — și integrările",
+      "alt_en": "Emmi: the channels — phone, site chat, Instagram, WhatsApp, Telegram, Messenger — and the integrations",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/#about",
+      "bytes": 77704,
+      "sm": {
+        "src": "/media/emmi/desktop-channels-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 21814
+      }
+    },
+    {
+      "src": "/media/emmi/phone-channels.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "emmi-agent.com \"Ce este Emmi\" section: channels and integrations lists",
+      "alt_ro": "Emmi: canalele — telefon, chat pe site, Instagram, WhatsApp, Telegram, Messenger — și integrările",
+      "alt_en": "Emmi: the channels — phone, site chat, Instagram, WhatsApp, Telegram, Messenger — and the integrations",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/#about",
+      "bytes": 80590,
+      "sm": {
+        "src": "/media/emmi/phone-channels-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 33232
+      }
+    },
+    {
+      "src": "/media/emmi/desktop-day.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "emmi-agent.com section \"Unde pleacă clienții într-o zi obișnuită\"",
+      "alt_ro": "Emmi: trei momente dintr-o zi în care clienții rămân fără răspuns și ce face Emmi în fiecare",
+      "alt_en": "Emmi: three moments of a day when clients go unanswered, and what Emmi does in each",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/",
+      "bytes": 51240,
+      "sm": {
+        "src": "/media/emmi/desktop-day-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 15006
+      }
+    },
+    {
+      "src": "/media/emmi/desktop-calculator.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "emmi-agent.com lost-clients calculator with default values",
+      "alt_ro": "Emmi: calculatorul „Cât te costă clienții fără răspuns?” cu valorile implicite",
+      "alt_en": "Emmi: the \"What do unanswered clients cost you?\" calculator with its default values",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/#calc",
+      "bytes": 61300,
+      "sm": {
+        "src": "/media/emmi/desktop-calculator-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 18868
+      }
+    },
+    {
+      "src": "/media/emmi/phone-calculator.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "emmi-agent.com lost-clients calculator with default values",
+      "alt_ro": "Emmi: calculatorul „Cât te costă clienții fără răspuns?” cu valorile implicite",
+      "alt_en": "Emmi: the \"What do unanswered clients cost you?\" calculator with its default values",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/#calc",
+      "bytes": 64538,
+      "sm": {
+        "src": "/media/emmi/phone-calculator-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 25774
+      }
+    },
+    {
+      "src": "/media/emmi/phone-calculator-result.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "emmi-agent.com calculator result card with default values",
+      "alt_ro": "Emmi: rezultatul calculatorului — pierderea lunară estimată pentru valorile implicite",
+      "alt_en": "Emmi: the calculator result — estimated monthly loss for the default values",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/#calc",
+      "bytes": 64684,
+      "sm": {
+        "src": "/media/emmi/phone-calculator-result-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 25914
+      }
+    },
+    {
+      "src": "/media/emmi/desktop-features.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "emmi-agent.com section \"Ce face Emmi pentru afacerea ta\"",
+      "alt_ro": "Emmi: ce face pentru afacere — răspunde pe toate canalele, face programări, aduce clienți, lasă controlul la tine",
+      "alt_en": "Emmi: what it does for a business — answers on every channel, books appointments, brings clients, keeps you in control",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/",
+      "bytes": 65056,
+      "sm": {
+        "src": "/media/emmi/desktop-features-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 18822
+      }
+    },
+    {
+      "src": "/media/emmi/desktop-how.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "emmi-agent.com \"how it works\" section, three steps",
+      "alt_ro": "Emmi: cum pornești în trei pași — dai adresa site-ului, conectezi canalele, Emmi răspunde",
+      "alt_en": "Emmi: getting started in three steps — give the site address, connect the channels, Emmi answers",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/#how",
+      "bytes": 42944,
+      "sm": {
+        "src": "/media/emmi/desktop-how-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 12936
+      }
+    },
+    {
+      "src": "/media/emmi/phone-how.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "emmi-agent.com \"how it works\" section, three steps",
+      "alt_ro": "Emmi: cum pornești în trei pași — dai adresa site-ului, conectezi canalele, Emmi răspunde",
+      "alt_en": "Emmi: getting started in three steps — give the site address, connect the channels, Emmi answers",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/#how",
+      "bytes": 61816,
+      "sm": {
+        "src": "/media/emmi/phone-how-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 25206
+      }
+    },
+    {
+      "src": "/media/emmi/desktop-widget-open.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Live widget on emmi-agent.com, panel just opened: processing notice, greeting, suggested questions, call button (no call started)",
+      "alt_ro": "Emmi: widgetul de chat deschis pe site, cu salutul și întrebările sugerate",
+      "alt_en": "Emmi: the chat widget open on the site, with the greeting and suggested questions",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/",
+      "bytes": 71022,
+      "sm": {
+        "src": "/media/emmi/desktop-widget-open-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 21540
+      }
+    },
+    {
+      "src": "/media/emmi/phone-widget-open.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Live widget on emmi-agent.com, panel just opened: processing notice, greeting, suggested questions, call button (no call started)",
+      "alt_ro": "Emmi: widgetul de chat deschis pe site, cu salutul și întrebările sugerate",
+      "alt_en": "Emmi: the chat widget open on the site, with the greeting and suggested questions",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/",
+      "bytes": 47210,
+      "sm": {
+        "src": "/media/emmi/phone-widget-open-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 18316
+      }
+    },
+    {
+      "src": "/media/emmi/desktop-widget-conversation.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Live widget on emmi-agent.com after one question (\"Ce este Emmi?\") answered by the demo agent; the phone capture shows the same conversation restored by the widget on a return visit",
+      "alt_ro": "Emmi: conversație reală în widget — întrebarea „Ce este Emmi?” și răspunsul agentului",
+      "alt_en": "Emmi: a real widget conversation — the question \"Ce este Emmi?\" and the agent's answer",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/",
+      "bytes": 80370,
+      "sm": {
+        "src": "/media/emmi/desktop-widget-conversation-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 23844
+      }
+    },
+    {
+      "src": "/media/emmi/phone-widget-conversation.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Live widget on emmi-agent.com after one question (\"Ce este Emmi?\") answered by the demo agent; the phone capture shows the same conversation restored by the widget on a return visit",
+      "alt_ro": "Emmi: conversație reală în widget — întrebarea „Ce este Emmi?” și răspunsul agentului",
+      "alt_en": "Emmi: a real widget conversation — the question \"Ce este Emmi?\" and the agent's answer",
+      "capturedAt": "2026-12-12",
+      "source": "https://emmi-agent.com/",
+      "bytes": 64124,
+      "sm": {
+        "src": "/media/emmi/phone-widget-conversation-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 25818
+      }
+    },
+    {
+      "src": "/media/emmi/dashboard-widget-studio.webp",
+      "w": 1600,
+      "h": 945,
+      "bytes": 60890,
+      "kind": "desktop",
+      "what": "Emmi dashboard, Widget studio: style presets (Emmi, Harbour, Orchard, Nocturne, Signal, Blossom), brand colour and theme settings, and a live preview of the open chat widget on a mock site page. Unedited view.",
+      "alt_ro": "Panoul Emmi, Studio widget: stiluri predefinite, culoarea brandului și tema, alături de previzualizarea live a chatului deschis pe o pagină de site",
+      "alt_en": "Emmi dashboard, Widget studio: preset styles, brand colour and theme, next to a live preview of the open chat on a site page",
+      "demoData": false,
+      "capturedAt": "2026-12-12",
+      "source": "https://app.emmi-agent.com/",
+      "sm": {
+        "src": "/media/emmi/dashboard-widget-studio-sm.webp",
+        "w": 720,
+        "h": 425,
+        "bytes": 16526
+      }
+    },
+    {
+      "src": "/media/emmi/dashboard-knowledge-list.webp",
+      "w": 1600,
+      "h": 920,
+      "bytes": 45920,
+      "kind": "desktop",
+      "what": "Emmi dashboard, Knowledge page: ingestion form (bottom part) and the list of indexed sources - pages of the company's own website with type, fragment count, status and edit / re-index / delete actions. Frame cropped after the ninth row. Unedited view.",
+      "alt_ro": "Panoul Emmi, pagina Cunoștințe: lista surselor indexate din site-ul companiei, cu tipul, numărul de fragmente, starea și acțiunile de editare, reindexare și ștergere",
+      "alt_en": "Emmi dashboard, Knowledge page: the list of indexed sources from the company's website, with type, fragment count, status and edit, re-index and delete actions",
+      "demoData": false,
+      "capturedAt": "2026-12-12",
+      "source": "https://app.emmi-agent.com/",
+      "sm": {
+        "src": "/media/emmi/dashboard-knowledge-list-sm.webp",
+        "w": 720,
+        "h": 414,
+        "bytes": 11440
+      }
+    },
+    {
+      "src": "/media/emmi/dashboard-channels.webp",
+      "w": 1600,
+      "h": 483,
+      "bytes": 24588,
+      "kind": "desktop",
+      "what": "Emmi dashboard, Channels page, cropped detail (content area only, sidebar and header not in frame): a connected Instagram account answered by the demo agent, and the add-channel card with Instagram, Telegram, WhatsApp and Messenger. Unedited view.",
+      "alt_ro": "Panoul Emmi, pagina Canale: un cont Instagram conectat la agent și cardul de adăugare a unui canal nou: Instagram, Telegram, WhatsApp sau Messenger",
+      "alt_en": "Emmi dashboard, Channels page: an Instagram account connected to the agent and the card for adding a new channel: Instagram, Telegram, WhatsApp or Messenger",
+      "demoData": false,
+      "capturedAt": "2026-12-12",
+      "source": "https://app.emmi-agent.com/",
+      "sm": {
+        "src": "/media/emmi/dashboard-channels-sm.webp",
+        "w": 720,
+        "h": 217,
+        "bytes": 5736
+      }
+    },
+    {
+      "src": "/media/emmi/dashboard-agents.webp",
+      "w": 1600,
+      "h": 945,
+      "bytes": 29984,
+      "kind": "desktop",
+      "what": "Emmi dashboard, Agents page, owner's demo organisation: one active agent card showing its language (Romanian), voice selector and the 'remembers returning visitors' toggle switched on. Unedited view.",
+      "alt_ro": "Panoul Emmi, pagina Agenți: fișa unui agent activ, cu limba, vocea și opțiunea „Își amintește vizitatorii care revin” activată",
+      "alt_en": "Emmi dashboard, Agents page: an active agent card with its language, voice and the 'remembers returning visitors' option switched on",
+      "demoData": false,
+      "capturedAt": "2026-12-12",
+      "source": "https://app.emmi-agent.com/",
+      "sm": {
+        "src": "/media/emmi/dashboard-agents-sm.webp",
+        "w": 720,
+        "h": 425,
+        "bytes": 6780
+      }
+    },
+    {
+      "src": "/media/emmi/dashboard-knowledge.webp",
+      "w": 1600,
+      "h": 842,
+      "bytes": 34112,
+      "kind": "desktop",
+      "what": "Emmi dashboard, Knowledge page (top): website-sync mode selector (Off / Automatic / With approval) and the Text / URL / File ingestion form. Document list not in frame. Unedited view.",
+      "alt_ro": "Panoul Emmi, pagina Cunoștințe: sincronizarea cu site-ul în trei moduri (oprită, automată, cu aprobare) și formularul de adăugare a surselor ca text, URL sau fișier",
+      "alt_en": "Emmi dashboard, Knowledge page: website sync in three modes (off, automatic, with approval) and the form for adding sources as text, URL or file",
+      "demoData": false,
+      "capturedAt": "2026-12-12",
+      "source": "https://app.emmi-agent.com/",
+      "sm": {
+        "src": "/media/emmi/dashboard-knowledge-sm.webp",
+        "w": 720,
+        "h": 379,
+        "bytes": 8936
+      }
+    }
+  ],
+  "dareEu": [
+    {
+      "src": "/media/dareEu/desktop-home.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Home hero (RO)",
+      "alt_ro": "DARE-EU: pagina principală a platformei de comunicare și coordonare transfrontalieră",
+      "alt_en": "DARE-EU: home page of the cross-border communication and coordination platform",
+      "capturedAt": "2026-12-12",
+      "source": "https://dare-eu.net/",
+      "bytes": 60454,
+      "sm": {
+        "src": "/media/dareEu/desktop-home-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 18688
+      }
+    },
+    {
+      "src": "/media/dareEu/desktop-about.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Home, \"Despre proiect\" section with the project budget",
+      "alt_ro": "DARE-EU: secțiunea „Despre proiect”, cu finanțarea Interreg NEXT Bazinul Mării Negre",
+      "alt_en": "DARE-EU: the \"About the project\" section, with the Interreg NEXT Black Sea Basin funding",
+      "capturedAt": "2026-12-12",
+      "source": "https://dare-eu.net/",
+      "bytes": 57494,
+      "sm": {
+        "src": "/media/dareEu/desktop-about-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 16802
+      }
+    },
+    {
+      "src": "/media/dareEu/desktop-support.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "DARE-EU Support document library",
+      "alt_ro": "DARE-EU: biblioteca de documente DARE-EU Support",
+      "alt_en": "DARE-EU: the DARE-EU Support document library",
+      "capturedAt": "2026-12-12",
+      "source": "https://dare-eu.net/",
+      "bytes": 58058,
+      "sm": {
+        "src": "/media/dareEu/desktop-support-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 17130
+      }
+    },
+    {
+      "src": "/media/dareEu/phone-home.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Home page, phone viewport",
+      "alt_ro": "DARE-EU: pagina principală pe telefon",
+      "alt_en": "DARE-EU: home page on a phone",
+      "capturedAt": "2026-12-12",
+      "source": "https://dare-eu.net/",
+      "bytes": 87220,
+      "sm": {
+        "src": "/media/dareEu/phone-home-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 33246
+      }
+    }
+  ],
+  "eurobridge": [
+    {
+      "src": "/media/eurobridge/desktop-home.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Home hero (EN) with the consortium partners and the Eurobridge Helpdesk button",
+      "alt_ro": "EUROBRIDGE UA-MD: pagina principală în engleză, cu partenerii consorțiului și butonul Eurobridge Helpdesk",
+      "alt_en": "EUROBRIDGE UA-MD: home page in English, with the consortium partners and the Eurobridge Helpdesk button",
+      "capturedAt": "2026-12-12",
+      "source": "https://eurobridge-uamd.org/",
+      "bytes": 65052,
+      "sm": {
+        "src": "/media/eurobridge/desktop-home-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 19438
+      }
+    },
+    {
+      "src": "/media/eurobridge/desktop-home-ro.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Home hero (RO)",
+      "alt_ro": "EUROBRIDGE UA-MD: pagina principală în română, cu partenerii consorțiului",
+      "alt_en": "EUROBRIDGE UA-MD: home page in Romanian, with the consortium partners",
+      "capturedAt": "2026-12-12",
+      "source": "https://eurobridge-uamd.org/",
+      "bytes": 68280,
+      "sm": {
+        "src": "/media/eurobridge/desktop-home-ro-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 20040
+      }
+    },
+    {
+      "src": "/media/eurobridge/desktop-programme-access.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Home: Impact Networks call and the applicant / managing-authority access cards",
+      "alt_ro": "EUROBRIDGE UA-MD: apelul Impact Networks și cele două căi de acces — solicitanți și autoritatea de management",
+      "alt_en": "EUROBRIDGE UA-MD: the Impact Networks call and the two access routes — applicants and the managing authority",
+      "capturedAt": "2026-12-12",
+      "source": "https://eurobridge-uamd.org/",
+      "bytes": 78818,
+      "sm": {
+        "src": "/media/eurobridge/desktop-programme-access-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 24428
+      }
+    },
+    {
+      "src": "/media/eurobridge/desktop-about.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "About page with the Emmi launcher",
+      "alt_ro": "EUROBRIDGE UA-MD: pagina „Despre proiect”, cu consorțiul și lansatorul asistentului",
+      "alt_en": "EUROBRIDGE UA-MD: the About page, with the consortium and the assistant launcher",
+      "capturedAt": "2026-12-12",
+      "source": "https://eurobridge-uamd.org/",
+      "bytes": 82952,
+      "sm": {
+        "src": "/media/eurobridge/desktop-about-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 23034
+      }
+    },
+    {
+      "src": "/media/eurobridge/phone-home.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Home page, phone viewport",
+      "alt_ro": "EUROBRIDGE UA-MD: pagina principală pe telefon",
+      "alt_en": "EUROBRIDGE UA-MD: home page on a phone",
+      "capturedAt": "2026-12-12",
+      "source": "https://eurobridge-uamd.org/",
+      "bytes": 82074,
+      "sm": {
+        "src": "/media/eurobridge/phone-home-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 30684
+      }
+    }
+  ],
+  "energiq": [
+    {
+      "src": "/media/energiq/desktop-home.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Home hero",
+      "alt_ro": "EnergiQ: pagina principală — soluții energetice de înaltă precizie",
+      "alt_en": "EnergiQ: home page — high-precision energy solutions",
+      "capturedAt": "2026-12-12",
+      "source": "https://energiq.md/ro/",
+      "bytes": 61904,
+      "sm": {
+        "src": "/media/energiq/desktop-home-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 21846
+      }
+    },
+    {
+      "src": "/media/energiq/desktop-benefits.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Home, benefits section",
+      "alt_ro": "EnergiQ: secțiunea de avantaje — siguranță garantată, confort maxim, economii reale",
+      "alt_en": "EnergiQ: the benefits section — guaranteed safety, maximum comfort, real savings",
+      "capturedAt": "2026-12-12",
+      "source": "https://energiq.md/ro/",
+      "bytes": 39790,
+      "sm": {
+        "src": "/media/energiq/desktop-benefits-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 13106
+      }
+    },
+    {
+      "src": "/media/energiq/desktop-services.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Services page",
+      "alt_ro": "EnergiQ: pagina de servicii — proiectare, instalare și mentenanță, energie regenerabilă",
+      "alt_en": "EnergiQ: the services page — design, installation and maintenance, renewable energy",
+      "capturedAt": "2026-12-12",
+      "source": "https://energiq.md/ro/",
+      "bytes": 102714,
+      "sm": {
+        "src": "/media/energiq/desktop-services-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 28664
+      }
+    },
+    {
+      "src": "/media/energiq/phone-home.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Home page, phone viewport",
+      "alt_ro": "EnergiQ: pagina principală pe telefon",
+      "alt_en": "EnergiQ: home page on a phone",
+      "capturedAt": "2026-12-12",
+      "source": "https://energiq.md/ro/",
+      "bytes": 55432,
+      "sm": {
+        "src": "/media/energiq/phone-home-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 23092
+      }
+    }
+  ],
+  "penitaDreptului": [
+    {
+      "src": "/media/penitaDreptului/desktop-home.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Home hero (video background frame)",
+      "alt_ro": "Penița Dreptului: pagina principală, cu fundal video",
+      "alt_en": "Penița Dreptului: home page, with a video background",
+      "capturedAt": "2026-12-12",
+      "source": "https://penitadreptului.md/",
+      "bytes": 20074,
+      "sm": {
+        "src": "/media/penitaDreptului/desktop-home-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 7362
+      }
+    },
+    {
+      "src": "/media/penitaDreptului/desktop-news.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Home, latest news cards",
+      "alt_ro": "Penița Dreptului: ultimele știri de pe pagina principală",
+      "alt_en": "Penița Dreptului: the latest news on the home page",
+      "capturedAt": "2026-12-12",
+      "source": "https://penitadreptului.md/",
+      "bytes": 105046,
+      "sm": {
+        "src": "/media/penitaDreptului/desktop-news-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 32924
+      }
+    },
+    {
+      "src": "/media/penitaDreptului/desktop-books.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Books catalogue",
+      "alt_ro": "Penița Dreptului: catalogul de cărți, cu monografii la vânzare și lucrări de citit online",
+      "alt_en": "Penița Dreptului: the book catalogue, with monographs for sale and works to read online",
+      "capturedAt": "2026-12-12",
+      "source": "https://penitadreptului.md/",
+      "bytes": 84536,
+      "sm": {
+        "src": "/media/penitaDreptului/desktop-books-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 25834
+      }
+    },
+    {
+      "src": "/media/penitaDreptului/desktop-articles.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Articles list with search and category filter",
+      "alt_ro": "Penița Dreptului: lista de articole, cu căutare și filtru pe categorii",
+      "alt_en": "Penița Dreptului: the article list, with search and a category filter",
+      "capturedAt": "2026-12-12",
+      "source": "https://penitadreptului.md/",
+      "bytes": 56768,
+      "sm": {
+        "src": "/media/penitaDreptului/desktop-articles-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 17680
+      }
+    },
+    {
+      "src": "/media/penitaDreptului/phone-home.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Home page, phone viewport",
+      "alt_ro": "Penița Dreptului: pagina principală pe telefon (fundal video)",
+      "alt_en": "Penița Dreptului: home page on a phone (video background)",
+      "capturedAt": "2026-12-12",
+      "source": "https://penitadreptului.md/",
+      "bytes": 15984,
+      "sm": {
+        "src": "/media/penitaDreptului/phone-home-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 6620
+      }
+    }
+  ],
+  "cmda": [
+    {
+      "src": "/media/cmda/desktop-home.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Home hero with the Emmi launcher",
+      "alt_ro": "CMDA: pagina principală, cu noutățile și instrumentele municipale de suport antreprenorial",
+      "alt_en": "CMDA: home page, with news and the municipal entrepreneurship-support programmes",
+      "capturedAt": "2026-12-12",
+      "source": "https://cmda.md/",
+      "bytes": 106670,
+      "sm": {
+        "src": "/media/cmda/desktop-home-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 32696
+      }
+    },
+    {
+      "src": "/media/cmda/desktop-programmes-results.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Home: programme cards and results figures (CMDA's own results)",
+      "alt_ro": "CMDA: programele municipale și rezultatele obținute",
+      "alt_en": "CMDA: the municipal programmes and the results achieved",
+      "capturedAt": "2026-12-12",
+      "source": "https://cmda.md/",
+      "bytes": 80892,
+      "sm": {
+        "src": "/media/cmda/desktop-programmes-results-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 23326
+      }
+    },
+    {
+      "src": "/media/cmda/desktop-programmes-page.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Programmes and services page",
+      "alt_ro": "CMDA: pagina „Programe și servicii”",
+      "alt_en": "CMDA: the \"Programmes and services\" page",
+      "capturedAt": "2026-12-12",
+      "source": "https://cmda.md/",
+      "bytes": 72498,
+      "sm": {
+        "src": "/media/cmda/desktop-programmes-page-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 22248
+      }
+    },
+    {
+      "src": "/media/cmda/phone-home.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Home page, phone viewport",
+      "alt_ro": "CMDA: pagina principală pe telefon, cu lansatorul asistentului Emmi",
+      "alt_en": "CMDA: home page on a phone, with the Emmi assistant launcher",
+      "capturedAt": "2026-12-12",
+      "source": "https://cmda.md/",
+      "bytes": 74136,
+      "sm": {
+        "src": "/media/cmda/phone-home-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 28782
+      }
+    }
+  ],
+  "startItPlanet": [
+    {
+      "src": "/media/startItPlanet/desktop-home.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Home hero (RO) with the trial-lesson form",
+      "alt_ro": "StartIT Planet: pagina principală — programare și robotică pentru copii, cu formularul pentru lecția de probă",
+      "alt_en": "StartIT Planet: home page — programming and robotics for children, with the trial-lesson form",
+      "capturedAt": "2026-12-12",
+      "source": "https://startitplanet.com/#ro",
+      "bytes": 93238,
+      "sm": {
+        "src": "/media/startItPlanet/desktop-home-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 31082
+      }
+    },
+    {
+      "src": "/media/startItPlanet/desktop-courses.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Courses section (retaken 2026-12-12 at a clean scroll position)",
+      "alt_ro": "StartIT Planet: cursurile pe vârste — Arduino, Scratch, Roblox Studio",
+      "alt_en": "StartIT Planet: courses by age — Arduino, Scratch, Roblox Studio",
+      "capturedAt": "2026-12-12",
+      "source": "https://startitplanet.com/#ro",
+      "bytes": 152798,
+      "sm": {
+        "src": "/media/startItPlanet/desktop-courses-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 45344
+      }
+    },
+    {
+      "src": "/media/startItPlanet/desktop-trial-lesson.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Trial-lesson section (retaken 2026-12-12 at a clean scroll position)",
+      "alt_ro": "StartIT Planet: secțiunea despre lecția de probă gratuită",
+      "alt_en": "StartIT Planet: the free trial-lesson section",
+      "capturedAt": "2026-12-12",
+      "source": "https://startitplanet.com/#ro",
+      "bytes": 94002,
+      "sm": {
+        "src": "/media/startItPlanet/desktop-trial-lesson-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 33062
+      }
+    },
+    {
+      "src": "/media/startItPlanet/phone-home.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Home page, phone viewport",
+      "alt_ro": "StartIT Planet: pagina principală pe telefon, cu formularul pentru lecția de probă",
+      "alt_en": "StartIT Planet: home page on a phone, with the trial-lesson form",
+      "capturedAt": "2026-12-12",
+      "source": "https://startitplanet.com/#ro",
+      "bytes": 78534,
+      "sm": {
+        "src": "/media/startItPlanet/phone-home-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 30504
+      }
+    }
+  ],
+  "enverde": [
+    {
+      "src": "/media/enverde/desktop-home.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Home hero with the site's AI assistant launcher",
+      "alt_ro": "Enverde: pagina principală — defrișarea livezilor bătrâne și tocătură pentru biomasă",
+      "alt_en": "Enverde: home page — clearing old orchards and wood chips for biomass",
+      "capturedAt": "2026-12-12",
+      "source": "https://enverde.md/",
+      "bytes": 61906,
+      "sm": {
+        "src": "/media/enverde/desktop-home-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 21106
+      }
+    },
+    {
+      "src": "/media/enverde/desktop-workflow.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Workflow section, steps 1–2, with the assistant greeting",
+      "alt_ro": "Enverde: fluxul de lucru „De la livadă la tocătură”, pașii 1–2, cu mesajul asistentului AI",
+      "alt_en": "Enverde: the \"From orchard to wood chips\" workflow, steps 1–2, with the AI assistant's greeting",
+      "capturedAt": "2026-12-12",
+      "source": "https://enverde.md/",
+      "bytes": 76976,
+      "sm": {
+        "src": "/media/enverde/desktop-workflow-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 23274
+      }
+    },
+    {
+      "src": "/media/enverde/desktop-workflow-steps.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "Workflow section, steps 4–5, with the assistant greeting",
+      "alt_ro": "Enverde: fluxul de lucru, pașii 4–5 — tocarea biomasei și a rădăcinilor",
+      "alt_en": "Enverde: the workflow, steps 4–5 — chipping biomass and roots",
+      "capturedAt": "2026-12-12",
+      "source": "https://enverde.md/",
+      "bytes": 129202,
+      "sm": {
+        "src": "/media/enverde/desktop-workflow-steps-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 32838
+      }
+    },
+    {
+      "src": "/media/enverde/phone-home.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Home page, phone viewport",
+      "alt_ro": "Enverde: pagina principală pe telefon",
+      "alt_en": "Enverde: home page on a phone",
+      "capturedAt": "2026-12-12",
+      "source": "https://enverde.md/",
+      "bytes": 71786,
+      "sm": {
+        "src": "/media/enverde/phone-home-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 29266
+      }
+    }
+  ],
+  "inj": [
+    {
+      "src": "/media/inj/desktop-home.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "inj.md home with the Emmi launcher and greeting",
+      "alt_ro": "Institutul Național al Justiției: pagina principală a inj.md, cu asistentul Emmi în colțul din dreapta jos",
+      "alt_en": "Institutul Național al Justiției: the inj.md home page, with the Emmi assistant in the bottom-right corner",
+      "capturedAt": "2026-12-12",
+      "source": "https://www.inj.md/",
+      "bytes": 99270,
+      "sm": {
+        "src": "/media/inj/desktop-home-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 32670
+      }
+    },
+    {
+      "src": "/media/inj/desktop-news.webp",
+      "w": 1600,
+      "h": 1000,
+      "kind": "desktop",
+      "what": "inj.md home below the fold: events list, with the Emmi launcher and greeting",
+      "alt_ro": "Institutul Național al Justiției: lista de evenimente de pe pagina principală, cu asistentul Emmi",
+      "alt_en": "Institutul Național al Justiției: the events list on the home page, with the Emmi assistant",
+      "capturedAt": "2026-12-12",
+      "source": "https://www.inj.md/",
+      "bytes": 123846,
+      "sm": {
+        "src": "/media/inj/desktop-news-sm.webp",
+        "w": 720,
+        "h": 450,
+        "bytes": 35496
+      }
+    },
+    {
+      "src": "/media/inj/phone-home.webp",
+      "w": 780,
+      "h": 1688,
+      "kind": "phone",
+      "what": "Home page, phone viewport",
+      "alt_ro": "Institutul Național al Justiției: pagina principală pe telefon, cu salutul asistentului Emmi",
+      "alt_en": "Institutul Național al Justiției: home page on a phone, with the Emmi assistant's greeting",
+      "capturedAt": "2026-12-12",
+      "source": "https://www.inj.md/",
+      "bytes": 84958,
+      "sm": {
+        "src": "/media/inj/phone-home-sm.webp",
+        "w": 400,
+        "h": 866,
+        "bytes": 33404
+      }
+    }
+  ]
+}
