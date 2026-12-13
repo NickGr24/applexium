@@ -4,6 +4,7 @@ import './styles/tokens.css'
 import './styles/fonts.css'
 import './styles/global.css'
 import './styles/components.css'
+// Pre-Colonadă vocabulary for the pages not restyled yet — see the file.
 
 // dist собран flat (emmi.html, en.html, ...), так что старые проиндексированные
 // ссылки вроде /projects.html продолжают работать — GitHub Pages отдаёт их из

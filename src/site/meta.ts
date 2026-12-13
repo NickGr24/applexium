@@ -27,50 +27,50 @@ export type PageMetaEntry = { title: string; description: string }
 export const pageMeta: Record<string, Record<Lang, PageMetaEntry>> = {
   home: {
     ro: {
-      title: 'Produse digitale, servicii IT și consultanță | Applexium',
+      title: 'Tehnologie pentru instituții și afaceri | Applexium',
       description:
-        'Applexium creează produse digitale sigure, servicii IT și consultanță: platforme, agenți AI, aplicații mobile și legal-tech.',
+        'Applexium, companie IT din Chișinău: platforme web și mobile, agenți AI și produse SaaS, cu partea juridică inclusă.',
     },
     en: {
-      title: 'Digital Products, IT Services & Consulting | Applexium',
+      title: 'Technology for Institutions and Businesses | Applexium',
       description:
-        'Applexium builds secure digital products and provides IT services and consulting: platforms, AI agents, mobile apps, legal-tech.',
+        'Applexium, a Chișinău software company: web and mobile platforms, AI agents and SaaS products, with the legal side included.',
     },
   },
   emmi: {
     ro: {
-      title: 'Emmi — AI conversațional multi-canal | Applexium',
+      title: 'Emmi, agent AI pentru telefon, site și mesagerie | Applexium',
       description:
-        'Emmi, agentul AI de la Applexium: răspunde 24/7 la apeluri, chat web, Instagram, WhatsApp, Telegram, din documentele tale.',
+        'Emmi, agentul AI Applexium: răspunde 24/7 la telefon, pe site, Instagram, WhatsApp, Telegram și Messenger, din documentele tale.',
     },
     en: {
-      title: 'Emmi — Multi-Channel Conversational AI | Applexium',
+      title: 'Emmi, an AI agent for phone, web and messaging | Applexium',
       description:
-        'Emmi, the AI agent by Applexium: answers calls, web chat, Instagram, WhatsApp and Telegram 24/7, from your own documents.',
+        'Emmi, Applexium’s AI agent: answers 24/7 by phone, web chat, Instagram, WhatsApp, Telegram and Messenger, from your documents.',
     },
   },
   legalia: {
     ro: {
-      title: 'Legalia - Platformă de educație juridică | Applexium',
+      title: 'Legalia, aplicație de educație juridică | Applexium',
       description:
-        'Legalia este o platformă de educație juridică pentru Moldova: cursuri structurate și teste interactive care explică legislația.',
+        'Legalia, aplicația de educație juridică pentru Moldova: peste 640 de subiecte, peste 12.000 de întrebări și cinci programe.',
     },
     en: {
-      title: 'Legalia - Legal Learning Platform | Applexium',
+      title: 'Legalia, a legal education app | Applexium',
       description:
-        'Legalia is a legal education platform for Moldova: structured courses and interactive quizzes that help you understand the law.',
+        'Legalia, the legal education app for Moldova: over 640 study topics, over 12,000 test questions and five programmes.',
     },
   },
   precedentia: {
     ro: {
-      title: 'Precedentia — Motor de căutare juridică cu AI | Applexium',
+      title: 'Precedentia, căutare în jurisprudență cu AI | Applexium',
       description:
-        'Precedentia: căutare juridică cu AI în 275.000+ hotărâri din Moldova și România — CSJ, Curtea Constituțională, CEDO, ÎCCJ.',
+        'Precedentia: peste 475.000 de hotărâri indexate din Moldova și de la CtEDO, cu ÎCCJ (România) la cerere și căutare semantică.',
     },
     en: {
-      title: 'Precedentia - AI Legal Search Engine | Applexium',
+      title: 'Precedentia, AI case-law search | Applexium',
       description:
-        'Precedentia: AI legal search across 275,000+ Moldovan and Romanian decisions, with keyword, semantic and AI-assistant search.',
+        'Precedentia: over 475,000 indexed decisions from Moldova and the ECtHR, Romania’s High Court on request, with semantic search.',
     },
   },
   team: {
@@ -222,24 +222,24 @@ export const pageMeta: Record<string, Record<Lang, PageMetaEntry>> = {
     ro: {
       title: 'Emmi la Institutul Național al Justiției | Applexium',
       description:
-        'Cum răspunde Emmi la mii de solicitări ale cursanților și candidaților INJ, în română, rusă și engleză, din documente oficiale.',
+        'Cum răspunde Emmi cursanților și candidaților INJ în română, rusă și engleză, din documentele oficiale ale institutului.',
     },
     en: {
       title: 'Emmi at the National Institute of Justice | Applexium',
       description:
-        'How Emmi answers thousands of INJ trainee and candidate enquiries in Romanian, Russian and English, from official documents.',
+        "How Emmi answers INJ trainees and candidates in Romanian, Russian and English, from the institute's official documents.",
     },
   },
   'case-eurobridge': {
     ro: {
       title: 'Studiu de caz: platforma EUroBRIDGE UA-MD | Applexium',
       description:
-        'Platforma programului transfrontalier Moldova–Ucraina și agentul AI Emmi, care răspunde solicitanților în patru limbi.',
+        'Platforma programului transfrontalier Moldova–Ucraina și Eurobridge Helpdesk, agentul Emmi care răspunde în trei limbi.',
     },
     en: {
       title: 'Case study: the EUroBRIDGE UA-MD platform | Applexium',
       description:
-        'The Moldova–Ukraine cross-border cooperation programme platform and the Emmi agent, answering applicants in four languages.',
+        'The Moldova–Ukraine cross-border programme platform and the Eurobridge Helpdesk, an Emmi agent answering in three languages.',
     },
   },
   'case-cmda': {
@@ -258,12 +258,12 @@ export const pageMeta: Record<string, Record<Lang, PageMetaEntry>> = {
     ro: {
       title: 'Încredere și date: unde stau datele clienților | Applexium',
       description:
-        'Găzduire în UE, izolare pe client, retenție configurabilă, DPA la cerere: cum tratăm datele din Emmi, Legalia și Precedentia.',
+        'Izolare pe client, răspunsuri numai din documentele clientului, export și ștergere la cerere, DPA: cum tratează Emmi datele.',
     },
     en: {
       title: "Trust & data: where clients' data lives | Applexium",
       description:
-        'EU hosting, per-client isolation, configurable retention, DPA on request: how we handle data in Emmi, Legalia and Precedentia.',
+        "Per-client isolation, answers only from the client's documents, export and deletion on request, DPA: how Emmi handles data.",
     },
   },
   'not-found': {

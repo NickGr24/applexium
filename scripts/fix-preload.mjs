@@ -30,17 +30,21 @@
 //     `routes.tsx`, so only the first render's tracking mark fires), *all
 //     twelve* content chunks get modulepreloaded — ~153KB raw for one
 //     visible paragraph's worth of legal text.
-//   - Each `src/scenes/*Background.tsx` wrapper (`AuroraBackground`,
-//     `ThreadsBackground`, `BeamsRBBackground`, `GalaxyRBBackground` — see
-//     Task 16b, which replaced the original example here,
-//     `SceneCanvas.tsx`/`SceneCanvasInner.tsx`, with a verbatim React Bits
-//     port per product) has one `lazy(() => import('./XCanvas'))` for its
-//     actual WebGL mount, gated behind an IntersectionObserver that never
-//     fires during SSR (so it never renders server-side on any page), but
-//     the wrapper itself is always statically imported (and thus
-//     SSR-touched) by every page that uses it, so its one dynamicImport
-//     target — `ogl` or three/@react-three/* — got modulepreloaded
-//     unconditionally.
+//   - Each scene wrapper in `src/scenes/` (`IridescenceBackground`,
+//     `ThreadsBackground`, `GalaxyRBBackground`, `CircularGalleryBand`) has
+//     one `lazy(() => import('./XCanvas'))` for its actual WebGL mount,
+//     gated (through `SceneSlot`) behind `load` + idle and an
+//     IntersectionObserver that never fires during SSR, so it never renders
+//     server-side on any page — but the wrapper itself is always statically
+//     imported (and thus SSR-touched) by every page that uses it, so its one
+//     dynamicImport target (an `ogl` scene) got modulepreloaded
+//     unconditionally. The same goes for `SoundToggle`'s `import()` of the
+//     ambience synth (`src/motion/sound.ts`), which must not load before the
+//     visitor presses the switch. Adding a new `React.lazy()` / `import()`
+//     boundary of this kind needs NO entry in this file (static imports are
+//     the only edges walked) — but do add its chunk name to verify-dist's
+//     "never modulepreloaded" list. A new ROUTE module does need a line in
+//     `ENTRY_FOR_ID` below.
 //   - The *language that renders second* for a given route id gets the
 //     opposite bug, on BOTH the JS and CSS side: since `componentFor[id]`
 //     in `routes.tsx` is one shared `React.lazy()` instance reused for both

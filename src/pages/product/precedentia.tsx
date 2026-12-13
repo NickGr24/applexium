@@ -1,242 +1,183 @@
-import type { ReactNode } from 'react'
-import { Faq } from '../../components/Faq'
-import { MagneticButton } from '../../components/MagneticButton'
-import { MonoLabel } from '../../components/MonoLabel'
+import type { CSSProperties } from 'react'
+import { Arch } from '../../components/Arch'
+import { Pill } from '../../components/Pill'
 import { RevealText } from '../../components/RevealText'
-import { Section } from '../../components/Section'
+import { Room } from '../../components/Room'
 import { Seo } from '../../components/Seo'
-import { SplitHeading } from '../../components/SplitHeading'
-import { SpotlightCard } from '../../components/SpotlightCard'
-import { StatCount } from '../../components/StatCount'
-import { localePath, t, useLang, type Lang } from '../../i18n'
+import { Title } from '../../components/Title'
+import { type Lang, localePath, t, useLang } from '../../i18n'
+import { useMedia } from '../../motion/useMedia'
+import { useReducedMotion } from '../../motion/useReducedMotion'
+import { useScrollVar } from '../../motion/useScrollVar'
 import { GalaxyRBBackground } from '../../scenes/GalaxyRBBackground'
-import { faqItems } from '../../site/faq'
 import { faqPageJsonLd, softwareApplicationJsonLd } from '../../site/jsonld'
-import { ProductPage } from './ProductPage'
+import { FaqRoom, Figures, Niche, Plate, ProductFinal, ProductHero } from './ProductPage'
+import { shot } from './shots'
 import './precedentia.css'
 
-// Precedentia's own palette (`_legacy/precedentia.html`'s `--pr-brand`) —
-// the page's single "local accent", per ProductPage's `accent` prop.
-const ACCENT = '#09E1AC'
-
-// Precedentia's own live search app — a separate deployment, not part of
-// this repo, so its CTA opens in a new tab rather than navigating away from
-// the marketing site (ported verbatim from `_legacy/precedentia.html`).
+/** The product itself: a separate deployment, opened in a new tab. */
 const APP_URL = 'https://precedentia.md'
 
-const ICON_BASE = {
-  width: 24,
-  height: 24,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.5,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-  'aria-hidden': true,
-} as const
+/* Dark-theme captures only: they sit on the night wall. Each moment has a
+   desktop capture for wide screens and a phone capture for narrow ones; CSS
+   shows one of the two, and the hidden one is never fetched (lazy). */
+const HOME = { wide: shot('precedentia', 'desktop-dark-home'), phone: shot('precedentia', 'phone-dark-home') }
+const STEPS = [
+  HOME,
+  { wide: shot('precedentia', 'desktop-dark-results'), phone: shot('precedentia', 'phone-dark-results') },
+  { wide: shot('precedentia', 'desktop-dark-decision'), phone: shot('precedentia', 'phone-dark-decision') },
+]
+const COURTS = { wide: shot('precedentia', 'desktop-dark-courts'), phone: shot('precedentia', 'phone-dark-courts') }
 
-/** Generic outline glyphs, not brand marks — same rationale as
- * `home/icons.tsx` and Legalia's own module icons: Font Awesome (the legacy
- * site's icon source) isn't loaded in this build. */
-function SearchIcon() {
+/** The wide layout: where the search is told on a sticky stage. */
+const WIDE = '(min-width: 861px)'
+
+type Vars = CSSProperties & Record<`--${string}`, number>
+
+/**
+ * Search, results, decision — told by the scroll. Settled (server, reduced
+ * motion, narrow screens) it is three steps in normal flow, each with its
+ * capture. Armed, on a wide screen, the room becomes a tall track with a
+ * sticky stage (CSS sticky, never a GSAP pin): the steps hand over in place
+ * and each capture rises over the one before it (--p, 0..1 across the track).
+ */
+function Search({ lang }: { lang: Lang }) {
+  const reduced = useReducedMotion()
+  const wide = useMedia(WIDE)
+  const track = useScrollVar<HTMLDivElement>('--p', { start: 'top top', end: 'bottom bottom' })
   return (
-    <svg {...ICON_BASE}>
-      <circle cx="10.5" cy="10.5" r="6.5" />
-      <path d="m20 20-4.8-4.8" />
-    </svg>
-  )
-}
-
-function BubbleIcon() {
-  return (
-    <svg {...ICON_BASE}>
-      <path d="M4 12a8 8 0 1 1 3.2 6.4L4 20l1.3-3.6A8 8 0 0 1 4 12Z" />
-    </svg>
-  )
-}
-
-function RobotIcon() {
-  return (
-    <svg {...ICON_BASE}>
-      <rect x="5" y="8" width="14" height="10" rx="3" />
-      <circle cx="9.5" cy="13" r="1.1" fill="currentColor" stroke="none" />
-      <circle cx="14.5" cy="13" r="1.1" fill="currentColor" stroke="none" />
-      <path d="M12 8V5M9 5h6" />
-    </svg>
-  )
-}
-
-function FilterIcon() {
-  return (
-    <svg {...ICON_BASE}>
-      <path d="M4 5h16l-6 7.5V18l-4 2v-7.5Z" />
-    </svg>
-  )
-}
-
-function SyncIcon() {
-  return (
-    <svg {...ICON_BASE}>
-      <path d="M4 12a8 8 0 0 1 13.7-5.7L20 8" />
-      <path d="M20 4v4h-4" />
-      <path d="M20 12a8 8 0 0 1-13.7 5.7L4 16" />
-      <path d="M4 20v-4h4" />
-    </svg>
-  )
-}
-
-function AttachIcon() {
-  return (
-    <svg {...ICON_BASE}>
-      <path d="M8 12.5V7a4 4 0 0 1 8 0v9a2.5 2.5 0 0 1-5 0V8.5" />
-    </svg>
-  )
-}
-
-const FEATURE_KEYS = ['keyword', 'semantic', 'assistant', 'filters', 'sync', 'attach'] as const
-const FEATURE_ICONS: Record<(typeof FEATURE_KEYS)[number], ReactNode> = {
-  keyword: <SearchIcon />,
-  semantic: <BubbleIcon />,
-  assistant: <RobotIcon />,
-  filters: <FilterIcon />,
-  sync: <SyncIcon />,
-  attach: <AttachIcon />,
-}
-
-/** "Concept & mission" — what the product actually does, ported from the
- * legacy `.pr-about` section's three paragraphs. */
-function About({ lang }: { lang: Lang }) {
-  return (
-    <Section index="02" label={t(lang, 'precedentia.about.label')} title={t(lang, 'precedentia.about.title')}>
-      <RevealText>
-        <div className="precedentia-about__text">
-          <p>{t(lang, 'precedentia.about.text1')}</p>
-          <p>{t(lang, 'precedentia.about.text2')}</p>
-          <p>{t(lang, 'precedentia.about.text3')}</p>
-        </div>
-      </RevealText>
-    </Section>
-  )
-}
-
-function Facts({ lang }: { lang: Lang }) {
-  return (
-    <Section index="03" label={t(lang, 'precedentia.facts.label')} title={t(lang, 'precedentia.facts.title')}>
-      <div className="stat-grid">
-        <StatCount
-          value={275}
-          suffix={t(lang, 'precedentia.facts.decisions.suffix')}
-          label={t(lang, 'precedentia.facts.decisions.label')}
-        />
-        <StatCount value={4} label={t(lang, 'precedentia.facts.sources.label')} />
-        <StatCount value={3} label={t(lang, 'precedentia.facts.modes.label')} />
-      </div>
-    </Section>
-  )
-}
-
-function Features({ lang }: { lang: Lang }) {
-  return (
-    <Section
-      id="features"
-      index="04"
-      label={t(lang, 'precedentia.features.label')}
-      title={t(lang, 'precedentia.features.title')}
-    >
-      <div className="spotlight-grid">
-        {FEATURE_KEYS.map(key => (
-          <SpotlightCard
-            key={key}
-            icon={FEATURE_ICONS[key]}
-            title={t(lang, `precedentia.features.${key}.title`)}
-            text={t(lang, `precedentia.features.${key}.text`)}
-          />
-        ))}
-      </div>
-    </Section>
-  )
-}
-
-function Questions({ lang }: { lang: Lang }) {
-  return (
-    <Section id="intrebari" index="05" label={t(lang, 'precedentia.faq.label')} title={t(lang, 'precedentia.faq.title')}>
-      <Faq items={faqItems(lang, 'precedentia')} />
-    </Section>
-  )
-}
-
-function FinalCta({ lang }: { lang: Lang }) {
-  return (
-    <section className="product-final">
-      <div className="product-final__inner container">
-        <MonoLabel index="06">{t(lang, 'precedentia.final.label')}</MonoLabel>
-        <SplitHeading as="h2" className="product-final__title">
-          {t(lang, 'precedentia.final.title')}
-        </SplitHeading>
-        <RevealText>
-          <p className="product-final__text">{t(lang, 'precedentia.final.text')}</p>
-        </RevealText>
-        <div className="product-final__ctas">
-          <MagneticButton variant="primary" href={APP_URL} target="_blank" rel="noopener noreferrer">
-            {t(lang, 'precedentia.final.cta1')}
-          </MagneticButton>
-          <MagneticButton variant="ghost" href={localePath(lang, 'contacts')}>
-            {t(lang, 'precedentia.final.cta2')}
-          </MagneticButton>
+    <section id="cautare" className={`pr-seq${!reduced && wide ? ' is-armed' : ''}`} aria-labelledby="cautare-title">
+      <div className="pr-seq__track" ref={track}>
+        <div className="pr-seq__stage">
+          <div className="wrap pr-seq__in">
+            <Title id="cautare-title" text={t(lang, 'precedentia.search.title')} mode="slide" />
+            <ol className="pr-seq__steps" style={{ '--n': STEPS.length } as Vars}>
+              {STEPS.map((step, i) => (
+                <li className="pr-step" key={step.wide.src} style={{ '--i': i } as Vars}>
+                  <div className="pr-step__copy">
+                    <span className="pr-step__n display-serif" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="h3">{t(lang, `precedentia.search.steps.${i}.title`)}</h3>
+                    <p>{t(lang, `precedentia.search.steps.${i}.text`)}</p>
+                  </div>
+                  <Plate item={step.wide} lang={lang} sizes="60vw" className="pr-step__shot pr-wide" />
+                  <Niche product="precedentia" item={step.phone} lang={lang} sizes="44vw" className="pr-step__niche pr-narrow" />
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
+/** The AI assistant: two things it does, said large. There is no capture of
+ * it (it sits behind a login), so the room shows none. */
+function Assistant({ lang }: { lang: Lang }) {
+  return (
+    <Room
+      className="pr-ai"
+      variant="field"
+      title={t(lang, 'precedentia.assistant.title')}
+      mode="fall"
+      decor={<Arch className="pr-ai__arch" />}
+    >
+      <RevealText as="ul" className="pr-ai__list" stagger={0.12}>
+        {[0, 1].map((i) => (
+          <li key={i}>
+            <h3 className="h3">{t(lang, `precedentia.assistant.items.${i}.title`)}</h3>
+            <p>{t(lang, `precedentia.assistant.items.${i}.text`)}</p>
+          </li>
+        ))}
+      </RevealText>
+    </Room>
+  )
+}
+
+/** Where the decisions come from, and how many. Figures verified on
+ * 2026-12-12: 475,468 indexed in total, 241,906 of them ÎCCJ (Romania),
+ * which a search includes only on request. */
+function Sources({ lang }: { lang: Lang }) {
+  const shotRef = useScrollVar<HTMLDivElement>('--p', { start: 'top 95%', end: 'top 35%' })
+  return (
+    <Room className="pr-src" title={t(lang, 'precedentia.sources.title')} mode="rise">
+      <div className="pr-src__grid">
+        <RevealText className="pr-src__copy" stagger={0.1}>
+          <p className="lead">{t(lang, 'precedentia.sources.text')}</p>
+          <p className="lead">{t(lang, 'precedentia.sources.sync')}</p>
+        </RevealText>
+        <div className="pr-src__shot" ref={shotRef}>
+          <Plate item={COURTS.wide} lang={lang} sizes="52vw" className="pr-wide" />
+          <Niche product="precedentia" item={COURTS.phone} lang={lang} sizes="44vw" className="pr-narrow" />
+        </div>
+      </div>
+      <Figures
+        items={[
+          { value: 3, label: t(lang, 'precedentia.facts.modes.label') },
+          { value: 4, label: t(lang, 'precedentia.facts.sources.label') },
+          {
+            value: 475,
+            suffix: t(lang, 'precedentia.facts.decisions.suffix'),
+            label: t(lang, 'precedentia.facts.decisions.label'),
+          },
+        ]}
+      />
+      <p className="pp-note">{t(lang, 'precedentia.sources.note')}</p>
+    </Room>
+  )
+}
+
 export default function Precedentia() {
   const lang = useLang()
+  const open = t(lang, 'precedentia.hero.cta1')
 
   return (
     <>
-      <Seo page="precedentia" lang={lang} jsonLd={[softwareApplicationJsonLd('precedentia', lang), faqPageJsonLd(lang, 'precedentia')]} />
+      <Seo
+        page="precedentia"
+        lang={lang}
+        jsonLd={[softwareApplicationJsonLd('precedentia', lang), faqPageJsonLd(lang, 'precedentia')]}
+      />
 
-      <ProductPage
-        background={
-          <GalaxyRBBackground
-            className="scene-canvas"
-            poster={<div className="scene-poster scene-poster--galaxy" aria-hidden="true" />}
-          />
-        }
-        accent={ACCENT}
-        hero={{
-          logo: (
-            <img
-              src="/precedentia-icon.svg"
-              alt="Precedentia"
-              className="product-hero__logo precedentia-hero-logo"
-            />
-          ),
-          label: t(lang, 'precedentia.hero.label'),
-          title: t(lang, 'precedentia.hero.title'),
-          sub: t(lang, 'precedentia.hero.sub'),
-          ctas: (
-            <>
-              <MagneticButton variant="primary" href={APP_URL} target="_blank" rel="noopener noreferrer">
-                {t(lang, 'precedentia.hero.cta1')}
-              </MagneticButton>
-              <MagneticButton variant="ghost" href="#features">
-                {t(lang, 'precedentia.hero.cta2')}
-              </MagneticButton>
-            </>
-          ),
-        }}
-        chapters={
+      <ProductHero
+        className="pr-hero"
+        name={t(lang, 'precedentia.hero.name')}
+        line={t(lang, 'precedentia.hero.line')}
+        sky={<GalaxyRBBackground className="pp-hero__sky" poster={<div className="sky sky--precedentia" />} />}
+        actions={
           <>
-            <About lang={lang} />
-            <Facts lang={lang} />
-            <Features lang={lang} />
-            <Questions lang={lang} />
-            <FinalCta lang={lang} />
+            <Pill href={APP_URL} target="_blank" rel="noopener noreferrer">
+              {open}
+            </Pill>
+            <a className="textlink" href="#cautare">
+              {t(lang, 'precedentia.hero.cta2')}
+            </a>
           </>
         }
-      />
+      >
+        <Plate item={HOME.wide} lang={lang} sizes="54vw" className="pr-hero__screen pr-wide" />
+        <Plate item={HOME.phone} lang={lang} sizes="64vw" className="pr-hero__screen pr-narrow" />
+      </ProductHero>
+
+      <Search lang={lang} />
+      <Assistant lang={lang} />
+      <Sources lang={lang} />
+      <FaqRoom page="precedentia" lang={lang} />
+
+      <ProductFinal
+        sky={<GalaxyRBBackground poster={<div className="sky sky--precedentia" />} />}
+        title={t(lang, 'precedentia.final.title')}
+        text={t(lang, 'precedentia.final.text')}
+      >
+        <Pill href={APP_URL} target="_blank" rel="noopener noreferrer">
+          {open}
+        </Pill>
+        <Pill href={localePath(lang, 'contacts')} tone="line">
+          {t(lang, 'precedentia.final.cta2')}
+        </Pill>
+      </ProductFinal>
     </>
   )
 }

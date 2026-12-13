@@ -1,110 +1,130 @@
-import { useRef } from 'react'
-import { CaseCard } from '../components/CaseCard'
+import { Link } from 'react-router-dom'
+import { ArrowSwap, Pill } from '../components/Pill'
 import { RevealText } from '../components/RevealText'
-import { Section } from '../components/Section'
 import { Seo } from '../components/Seo'
-import { t, useLang, type Lang } from '../i18n'
-import { useSpotlightPointer } from '../motion/useSpotlightPointer'
-import { CASES as CASE_STUDIES } from '../site/cases'
+import { Title } from '../components/Title'
+import { type Lang, localePath, t, useLang } from '../i18n'
+import { usePointerVars } from '../motion/usePointerVars'
+import { type CaseKey, caseByKey, caseSlug } from '../site/cases'
 import { collectionPageJsonLd } from '../site/jsonld'
-import './cases.css'
+import { Outro } from './cases/Outro'
+import { domainOf, SITE_SKY, type SiteKey, SiteWindow, siteShots } from './cases/SiteWindow'
 import './projects.css'
 
 /**
- * Real client engagements, ported from `_legacy/index.html`'s
- * `.portfolio-grid` (the site's actual case studies) rather than
- * `_legacy/projects.html`'s own body copy — that page showcases three
- * fictional AI products ("QuantumLeap AI", "NexusFlow Suite", "FusionAuth")
- * that don't exist. Only `projects.html`'s `<title>`/meta and CollectionPage
- * JSON-LD are reused verbatim (via `Seo`/`collectionPageJsonLd`), since those
- * describe the page itself, not the fake products under it.
+ * The delivered work, in walking order. `key` indexes both the copy
+ * (`projects.cases.<key>.*`) and the captures (`public/media/manifest.json`
+ * through `siteShots`). A project that has a case study (site/cases.ts)
+ * leads to it and takes its link from there; the others carry their own.
  *
- * `dareEu`/`eurobridge`/`energiq` mirror the copy already used for Home's 3
- * featured cases (`home.portfolio.*`); the next three complete the same
- * six-card set from the legacy homepage's portfolio grid, and `enverde`
- * (enverde.md, live 2026-09-19) is the first card added since. Jurista has
- * no card and, since 2026-09-19, no chip in Home's client marquee either:
- * it's Mircea Ursu's own business-law practice, not an Applexium delivery
- * (it stays where it belongs, in his profile's `EXPERIENCE` list).
- *
- * `plate` picks the logo's chip colour, same split as Home's `CLIENTS`
- * marquee: Penița Dreptului's mark is white artwork that needs a dark chip
- * to stay legible, unlike the rest.
- *
- * Each card carries the site's spotlight-card hover language (radial
- * gradient tracking the pointer + a border that lights up on hover, see
- * `projects.css`'s `.project-card`) via `useSpotlightPointer` directly,
- * rather than wrapping in `SpotlightCard` itself — that component renders a
- * fixed icon/title/text `<div>`, but a whole project card has to stay an
- * `<a>` (it's the link target) and needs an image + tag pill + CTA arrow
- * `SpotlightCard` has no slots for.
+ * The order opens on a full platform and keeps the three Emmi case studies
+ * apart, so the page does not read as one product's client list.
  */
-const CASES = [
-  { key: 'dareEu', href: 'https://dare-eu.net/', src: '/dare-eu.webp', w: 1483, h: 267, plate: 'light' },
-  { key: 'eurobridge', href: 'https://eurobridge-uamd.org/', src: '/eurobridge.webp', w: 768, h: 158, plate: 'light' },
-  { key: 'energiq', href: 'https://energiq.md/ro/', src: '/energiq.webp', w: 2425, h: 737, plate: 'light' },
-  { key: 'penitaDreptului', href: 'https://penitadreptului.md/', src: '/penitadreptului.webp', w: 442, h: 398, plate: 'dark' },
-  { key: 'cmda', href: 'https://cmda.md/', src: '/cmda.webp', w: 500, h: 500, plate: 'light' },
-  { key: 'startItPlanet', href: 'https://startitplanet.com/#ro', src: '/startitplanet.webp', w: 799, h: 200, plate: 'light' },
-  { key: 'enverde', href: 'https://enverde.md/', src: '/enverde.webp', w: 392, h: 360, plate: 'light' },
-] as const
+const PROJECTS: { key: SiteKey; href?: string }[] = [
+  { key: 'eurobridge' },
+  { key: 'dareEu', href: 'https://dare-eu.net/' },
+  { key: 'cmda' },
+  { key: 'enverde', href: 'https://enverde.md/' },
+  { key: 'inj' },
+  { key: 'energiq', href: 'https://energiq.md/ro/' },
+  { key: 'penitaDreptului', href: 'https://penitadreptului.md/' },
+  { key: 'startItPlanet', href: 'https://startitplanet.com/#ro' },
+]
 
-function ProjectCard({ item, lang }: { item: (typeof CASES)[number]; lang: Lang }) {
-  const mediaClass =
-    item.plate === 'dark' ? 'project-card__media photo-hover project-card__media--dark' : 'project-card__media photo-hover'
-  const ref = useRef<HTMLAnchorElement>(null)
-  useSpotlightPointer(ref)
+/**
+ * One project: its real site in an arched window and, beside it, the name,
+ * one factual line, the sector and the links. The text comes first in the
+ * document (heading, then links); the window is a second, pointer-only way
+ * to the same place, kept out of the tab order.
+ */
+function Bay({ item, lang, first }: { item: (typeof PROJECTS)[number]; lang: Lang; first: boolean }) {
+  const study = caseByKey(item.key)
+  const href = study?.href ?? item.href!
+  const casePath = study ? localePath(lang, caseSlug(item.key as CaseKey)) : null
+  const { desktop, phone } = siteShots(item.key, lang)
+  const k = `projects.cases.${item.key}`
+  const titleId = `proiect-${item.key}`
+  const view = <SiteWindow desktop={desktop[0]} phone={phone} lang={lang} sky={SITE_SKY[item.key]} eager={first} />
 
   return (
-    <a ref={ref} className="project-card" href={item.href} target="_blank" rel="noopener noreferrer">
-      <div className={mediaClass}>
-        {/* alt="" — the name is already the card's own visible <h3>, right
-            below; repeating it here would double the link's accessible
-            name (same call as `home.css`'s `.case__media`). */}
-        <img src={item.src} alt="" width={item.w} height={item.h} loading="lazy" decoding="async" />
-      </div>
-      <div className="project-card__body">
-        <h3 className="project-card__name">{t(lang, `projects.cases.${item.key}.name`)}</h3>
-        <p className="project-card__text">{t(lang, `projects.cases.${item.key}.text`)}</p>
-        <span className="project-card__tag mono-label">{t(lang, `projects.cases.${item.key}.tag`)}</span>
-      </div>
-      <span className="project-card__cta" aria-hidden="true">
-        {t(lang, 'projects.viewProject')} →
-      </span>
-    </a>
+    <li className="bay">
+      <RevealText className="bay__text" stagger={0.08}>
+        <h2 className="bay__name" id={titleId}>
+          {t(lang, `${k}.name`)}
+        </h2>
+        <p className="bay__line">{t(lang, `${k}.text`)}</p>
+        <p className="bay__tag label label--quiet">{t(lang, `${k}.tag`)}</p>
+        <div className="bay__links">
+          {casePath ? (
+            <Pill tone="line" href={casePath}>
+              {t(lang, 'projects.caseLink')}
+              <span className="sr-only">: {t(lang, `${k}.name`)}</span>
+            </Pill>
+          ) : null}
+          <a className="textlink" href={href} target="_blank" rel="noopener noreferrer">
+            {domainOf(href)}
+            <span className="sr-only">, {t(lang, 'projects.newTab')}</span>
+            <ArrowSwap />
+          </a>
+        </div>
+      </RevealText>
+
+      {casePath ? (
+        <Link className="bay__window" to={casePath} tabIndex={-1} data-cursor={t(lang, 'projects.caseLink')}>
+          {view}
+        </Link>
+      ) : (
+        <a
+          className="bay__window"
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={-1}
+          data-cursor={t(lang, 'projects.cursorSite')}
+        >
+          {view}
+        </a>
+      )}
+    </li>
   )
 }
 
+/**
+ * /projects: a wall of arched windows you walk past, each one open on a
+ * client's real site. It is a plain ordered list throughout: with script
+ * off, under reduced motion and on a keyboard every project is a heading, a
+ * line and its links, in order; motion only adds the depth between wall,
+ * capture and phone as each window passes.
+ *
+ * The first window stands beside the page title, so the first viewport is
+ * already the gallery.
+ */
 export default function Projects() {
   const lang = useLang()
+  const walk = usePointerVars<HTMLOListElement>()
 
   return (
     <>
       <Seo page="projects" lang={lang} jsonLd={[collectionPageJsonLd(lang)]} />
 
-      <Section id="projects" index="01" label={t(lang, 'projects.label')} title={t(lang, 'projects.title')} titleAs="h1">
-        <RevealText>
-          <p className="projects-intro">{t(lang, 'projects.intro')}</p>
-        </RevealText>
+      <header className="pj-head wrap">
+        <Title as="h1" className="pj-head__title" text={t(lang, 'projects.title')} mode="chars" />
+        <p className="lead pj-head__intro">{t(lang, 'projects.intro')}</p>
+      </header>
 
-        {/* Case studies first (2026-09 audit, item 2) — the pages with
-            context, what was built and, once supplied, results — then the
-            other delivered platforms as before. This is what put /projects
-            back into the sitemap. */}
-        <h2 className="projects-subhead mono-label">{t(lang, 'projects.casesLabel')}</h2>
-        <div className="case-cards">
-          {CASE_STUDIES.map((item) => (
-            <CaseCard key={item.key} item={item} lang={lang} />
-          ))}
-        </div>
+      <ol className="walk wrap" ref={walk}>
+        {PROJECTS.map((item, i) => (
+          <Bay key={item.key} item={item} lang={lang} first={i === 0} />
+        ))}
+      </ol>
 
-        <h2 className="projects-subhead mono-label">{t(lang, 'projects.othersLabel')}</h2>
-        <div className="projects-grid">
-          {CASES.map(item => (
-            <ProjectCard key={item.key} item={item} lang={lang} />
-          ))}
-        </div>
-      </Section>
+      <Outro
+        id="proiecte-final"
+        title={t(lang, 'projects.outro.title')}
+        text={t(lang, 'projects.outro.text')}
+        button={t(lang, 'projects.outro.button')}
+        href={localePath(lang, 'contacts')}
+      />
     </>
   )
 }

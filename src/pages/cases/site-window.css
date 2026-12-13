@@ -1,0 +1,98 @@
+/* <SiteWindow> (src/pages/cases/SiteWindow.tsx): a client's real site seen
+   through an arched window. Shared by /projects and the case pages.
+
+   Geometry. The box is 100 wide by 108 tall; the arch's curve takes the top
+   50. A plate 78 wide may rise to 23% of the height before its corners
+   would meet the curve, which is where the desktop capture stands. The
+   phone capture stands in front of the wall, on the same floor, past the
+   right jamb.
+
+   Settled by default: --p (scroll pass, 0..1) falls back to the middle of
+   the pass and --mx (pointer) to 0, so without script the plates rest. */
+
+.sw {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 100 / 108;
+}
+
+.sw__arch {
+  position: absolute;
+  inset: 0;
+}
+
+.sw__plate {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  border-radius: clamp(0.35rem, 0.7vw, 0.7rem);
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ink) 16%, transparent),
+    0 1.6rem 3rem -1.4rem var(--vignette);
+}
+
+.sw__plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* Inside the opening: further away, so it moves less. */
+.sw__plate--desk {
+  left: 11%;
+  top: 23%;
+  width: 78%;
+  aspect-ratio: 16 / 10;
+  translate: calc(var(--mx, 0) * -5px) calc((var(--p, 0.5) - 0.5) * -20%);
+}
+
+/* In front of the wall: nearer, so it moves more. */
+.sw__plate--phone {
+  right: -4%;
+  bottom: 0;
+  z-index: 2;
+  width: 27%;
+  aspect-ratio: 9 / 17;
+  border-radius: clamp(0.6rem, 1.2vw, 1.2rem);
+  translate: calc(var(--mx, 0) * -14px) calc((var(--p, 0.5) - 0.5) * -26%);
+}
+
+/* A window with the desktop capture alone is lower: nothing stands in
+   front, so the plate sits nearer the floor. */
+.sw--solo {
+  aspect-ratio: 100 / 86;
+}
+
+.sw--solo .sw__plate--desk {
+  top: 29%;
+}
+
+@media (max-width: 860px) {
+  /* On a phone the capture has to stay readable: the plate takes more of
+     the opening and starts lower, clear of the curve. */
+  .sw {
+    aspect-ratio: 100 / 112;
+  }
+
+  .sw__plate--desk {
+    left: 7%;
+    top: 27%;
+    width: 86%;
+  }
+
+  .sw__plate--phone {
+    right: -2%;
+    width: 31%;
+  }
+
+  .sw--solo {
+    aspect-ratio: 100 / 92;
+  }
+
+  .sw--solo .sw__plate--desk {
+    top: 30%;
+  }
+}

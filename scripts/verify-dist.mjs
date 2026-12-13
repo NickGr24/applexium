@@ -130,22 +130,38 @@ for (const p of pages) {
     if (/id=["']voiceagent-widget-root["']/.test(html))
       fail(`${file}: unexpected "voiceagent-widget-root" in SSR output (widget only ever attaches client-side)`)
 
-    // Task 22 regression guards for scripts/fix-preload.mjs, updated by
-    // Task 16b when the three.js reinterpretations (SceneCanvasInner and
-    // every *Scene.tsx it mounted — ConvergenceScene/BeamsScene/GalaxyScene)
-    // were replaced by verbatim React Bits ports, each lazy-loaded through
-    // its own *Canvas chunk (OGL: AuroraCanvas/ThreadsCanvas/GalaxyRBCanvas;
-    // R3F: BeamsRBCanvas, which owns its own <Canvas> instead of going
-    // through a shared SceneCanvasInner — see BeamsRBCanvas.tsx's own doc
-    // comment). None of these must ever be modulepreloaded — each is
-    // mounted lazily, well after LCP, by its own *Background wrapper's
-    // IntersectionObserver, never during SSR. A modulepreload here means the
-    // over-broad vite-react-ssg preload collection this script works around
-    // (see its own header comment) has regressed.
-    const preloadHrefs = [...html.matchAll(/<link rel="modulepreload"[^>]*href="([^"]+)"/g)].map((m) => m[1])
-    for (const heavy of ['AuroraCanvas-', 'ThreadsCanvas-', 'BeamsRBCanvas-', 'GalaxyRBCanvas-']) {
+    // Regression guard for scripts/fix-preload.mjs. Every WebGL scene is a
+    // `*Canvas` chunk (all OGL since the 2026-12 redesign: Iridescence,
+    // Threads, GalaxyRB and the bending CircularGallery; the three.js Beams
+    // scene and the Aurora hero are gone) mounted lazily by its `*Background`
+    // / `*Band` wrapper — after `load` + idle, near the viewport, never
+    // during SSR. The ambience synth (`sound`) is lazier still: it is only
+    // imported when the visitor presses the sound switch. None of these must
+    // ever be modulepreloaded; a modulepreload here means the over-broad
+    // vite-react-ssg preload collection that script works around (see its
+    // header comment) has regressed.
+    //
+    // Since scripts/defer-entry.mjs (2026-12-13) a page paints first and
+    // loads the app second: its preloads are written as
+    // `rel="modulepreload-after-paint"` and its entry as an inert
+    // `<script data-entry data-src>`, both turned live by a small activator
+    // after the first frame. "What this page preloads" is therefore read
+    // from that markup — and a LIVE modulepreload or module entry left in
+    // the HTML is itself a failure: it would be fetched before the first
+    // paint again and Lighthouse would charge it to FCP and LCP.
+    if (/<link rel="modulepreload"/.test(html))
+      fail(`${file}: a live <link rel="modulepreload"> (scripts/defer-entry.mjs should have deferred it past the first paint)`)
+    if (/<script type="module"[^>]*\ssrc=/.test(html))
+      fail(`${file}: a live <script type="module" src> (scripts/defer-entry.mjs should have deferred it past the first paint)`)
+    if ((html.match(/<script type="text\/plain" data-entry data-src="\/assets\/[^"]+\.js"><\/script>/g) ?? []).length !== 1)
+      fail(`${file}: expected exactly one deferred app entry (<script data-entry data-src>)`)
+    if ((html.match(/<script data-entry-activator>/g) ?? []).length !== 1)
+      fail(`${file}: expected exactly one entry activator script`)
+    const preloadHrefs = [...html.matchAll(/<link rel="modulepreload-after-paint"[^>]*href="([^"]+)"/g)].map((m) => m[1])
+    if (preloadHrefs.length === 0) fail(`${file}: no deferred modulepreloads at all — the page's own chunks would load in a waterfall`)
+    for (const heavy of ['IridescenceCanvas-', 'ThreadsCanvas-', 'GalaxyRBCanvas-', 'CircularGalleryCanvas-', 'sound-']) {
       if (preloadHrefs.some((h) => h.includes(`/${heavy}`)))
-        fail(`${file}: modulepreloads a lazy scene chunk (${heavy}*) — should only load after intersection`)
+        fail(`${file}: modulepreloads a lazy chunk (${heavy}*) — it should only load on demand`)
     }
 
     if (legalIds.has(p.id)) {

@@ -17,7 +17,8 @@ import { acknowledgeNotice, noticeAcknowledged } from '../site/consent'
  *
  * Client-only (mounted after hydration, so no SSR markup and no hydration
  * mismatch) and `position: fixed` — it never shifts layout (CLS 0). Sits
- * left of the Emmi FAB in the bottom-right corner rather than on top of it.
+ * left of the Emmi FAB in the bottom-right corner rather than on top of it,
+ * and on a phone above the sound switch (bottom left) — see layout.css.
  * Non-modal: it doesn't steal focus; Escape dismisses it like the button.
  */
 export function CookieNotice() {
@@ -52,8 +53,7 @@ export function CookieNotice() {
           aria-labelledby="cookie-notice-title"
           aria-describedby="cookie-notice-text"
         >
-          <p id="cookie-notice-title" className="cookie-notice__label mono-label">
-            <span aria-hidden="true">{'// '}</span>
+          <p id="cookie-notice-title" className="cookie-notice__label label">
             {t(lang, 'cookieNotice.title')}
           </p>
           <p id="cookie-notice-text" className="cookie-notice__text">

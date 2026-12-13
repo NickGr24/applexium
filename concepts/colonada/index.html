@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+  FORK A1 · COLONADĂ — direction contract (seed a6dad3dc, direction pinned by the owner)
+
+  THESIS: the page is a walk forward through a colonnade. Scroll is a camera
+  dolly along Z, not a page moving up; every section is a room you arrive in.
+  OWN-WORLD: Atrium's wall, grain, true arches, pills with a ↘ arrow, Boska
+  italic + Switzer in one sentence. Pearl wall and graphite ink; colour lives
+  only inside the windows. All colour comes from the live palette.
+  STORY: a company that builds digital products and carries their legal side;
+  three own products of equal weight; delivered work; a consultation.
+  FIRST VIEWPORT: you stand inside the first arch of a receding enfilade; the
+  headline hangs in the air between two walls; the far doorway is sky.
+  FORM: (1) CSS-3D colonnade fly-through, hero → manifesto, and again into the
+  final room; (2) product portals that open from window to room, Legalia's
+  with its real screens at depth; (3) React Bits CircularGallery (OGL) bending
+  band of the seven delivered projects, plates drawn to canvas at runtime.
+-->
+<html lang="ro" data-scheme="dark" data-palette="noapte">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0b1230" />
+    <title>Applexium — concept A1 · Colonadă</title>
+    <link rel="icon" href="/favicon.ico" />
+    <!-- Prototype only: the winning concept self-hosts and subsets its faces
+         (scripts/fetch-fonts.sh), as the live site does. -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=boska@200,201,300,301,400,401&f[]=switzer@400,500,600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

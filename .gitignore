@@ -11,3 +11,10 @@ screenshots/
 # iCloud Drive never syncs or evicts *.nosync folders; node_modules is a symlink to it
 node_modules.nosync
 .wrangler
+
+# Internal fact-check of products and client sites (raw captures, open questions).
+# Kept locally, not published: this repository is public.
+concepts/research/
+
+# Logs written by local MCP servers
+mcp-server*.log

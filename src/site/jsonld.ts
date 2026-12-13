@@ -158,10 +158,13 @@ const softwareApplicationSource: Record<
     /** 'page' = follows the visited page's language (matches legacy ro/en split); a fixed array = independent of page language (e.g. Emmi's spoken languages). */
     inLanguage: 'page' | string[]
     /**
-     * Capabilities an answer engine can quote, each one stated verbatim on the
-     * product page itself — structured data may only restate visible content.
+     * Capabilities an answer engine can quote, per page language, each one
+     * stated on the product page itself — structured data may only restate
+     * visible content. Figures are the verified ones of 2026-12-12 (rounded
+     * down, as the pages print them); see concepts/research/REPORT.md
+     * (local, gitignored).
      */
-    featureList: string[]
+    featureList: Record<Lang, string[]>
     /** The product's own domain, where it has one distinct from this site. */
     sameAs?: string[]
   }
@@ -169,19 +172,29 @@ const softwareApplicationSource: Record<
   emmi: {
     name: 'Emmi',
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web, Telephony, Instagram, WhatsApp, Telegram',
+    operatingSystem: 'Web, Telephony, Instagram, WhatsApp, Telegram, Messenger',
     description: {
-      ro: 'Emmi este un AI conversațional multi-canal care răspunde la apeluri telefonice, chat web și mesaje pe Instagram, WhatsApp și Telegram în română și rusă, bazat pe propriile tale documente, disponibil 24/7.',
-      en: 'Emmi is a multi-channel conversational AI that answers phone calls, web chat and messages on Instagram, WhatsApp and Telegram in Romanian and Russian, grounded in your own documents, available 24/7.',
+      ro: 'Emmi este un agent AI care răspunde clienților la telefon, în chatul site-ului și pe Instagram, WhatsApp, Telegram și Messenger, 24/7, numai din documentele organizației.',
+      en: 'Emmi is an AI agent that answers customers on the phone, in website chat and on Instagram, WhatsApp, Telegram and Messenger, 24/7, only from the organisation’s own documents.',
     },
-    inLanguage: ['ro', 'ru'],
-    featureList: [
-      'Cinci canale: telefon, widget web, Instagram, WhatsApp și Telegram',
-      'Timp de răspuns la voce sub o secundă',
-      'Română și rusă la voce; engleză și ucraineană în chat',
-      'Răspunde pe baza documentelor încărcate de client',
-      'Disponibil 24/7',
-    ],
+    // Voice: Romanian, Russian, English. Chat: Ukrainian as well.
+    inLanguage: ['ro', 'ru', 'en', 'uk'],
+    featureList: {
+      ro: [
+        'Canale: telefon, widget pe site, Instagram, WhatsApp, Telegram și Messenger',
+        'La telefon răspunde în română, rusă și engleză; în chat, și în ucraineană',
+        'Răspunde numai din documentele încărcate de client',
+        'Răspunde 24/7',
+        'Predă conversația echipei când nu are răspunsul',
+      ],
+      en: [
+        'Channels: phone, website widget, Instagram, WhatsApp, Telegram and Messenger',
+        'Answers on the phone in Romanian, Russian and English; in chat, in Ukrainian as well',
+        'Answers only from the documents the client uploads',
+        'Answers 24/7',
+        'Hands the conversation to the team when it does not have the answer',
+      ],
+    },
     // The product's own site (account sign-up and dashboard), which links
     // back to applexium.com and brands itself "Emmi de la Applexium".
     sameAs: ['https://emmi-agent.com/'],
@@ -189,37 +202,63 @@ const softwareApplicationSource: Record<
   legalia: {
     name: 'Legalia',
     applicationCategory: 'EducationalApplication',
-    operatingSystem: 'Web, Android',
-    sameAs: ['https://legalia.md/', 'https://play.google.com/store/apps/details?id=legalia.md'],
+    operatingSystem: 'Web, Android, iOS',
+    sameAs: [
+      'https://legalia.md/',
+      'https://play.google.com/store/apps/details?id=legalia.md',
+      'https://apps.apple.com/md/app/legalia-grile-de-drept/id6815587488',
+    ],
     description: {
-      ro: 'O platformă de educație juridică creată pentru Moldova, care ajută utilizatorii să înțeleagă legislația prin cursuri structurate și teste interactive.',
-      en: 'A legal education platform built for Moldova, helping users understand legislation through structured courses and interactive quizzes.',
+      ro: 'Legalia este o aplicație de educație juridică pentru Moldova, pe web, Android și iOS: dreptul se învață pe subiecte, cu lecții video, podcasturi și teste care explică răspunsul corect.',
+      en: 'Legalia is a legal education app for Moldova, on the web, Android and iOS: law is learned topic by topic, with video lessons, podcasts and tests that explain the correct answer.',
     },
     inLanguage: 'page',
-    featureList: [
-      '105 discipline juridice',
-      '924 de subiecte de studiu',
-      'Traseu ghidat pas cu pas pe fiecare disciplină',
-      'Podcast, lecție video și hartă mentală pentru aproape fiecare subiect',
-      'Teste interactive cu feedback care explică răspunsul corect',
-    ],
+    featureList: {
+      ro: [
+        'Peste 60 de discipline juridice',
+        'Peste 640 de subiecte de studiu',
+        'Peste 12.000 de întrebări de test',
+        'Cinci programe: INJ, Avocatură, Curricula, Business și Notariat',
+        'Traseu ghidat pas cu pas pe fiecare disciplină',
+        'Podcast, lecție video și hartă mentală pentru aproape nouă din zece subiecte',
+        'Teste cu feedback care explică răspunsul corect',
+      ],
+      en: [
+        'Over 60 legal disciplines',
+        'Over 640 study topics',
+        'Over 12,000 test questions',
+        'Five programmes: INJ, Bar, Curricula, Business and Notary',
+        'A guided, step-by-step path through each discipline',
+        'Podcast, video lesson and mind map for nearly nine topics in ten',
+        'Tests with feedback that explains the correct answer',
+      ],
+    },
   },
   precedentia: {
     name: 'Precedentia',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
     description: {
-      ro: 'Motor de căutare juridică bazat pe AI pentru jurisprudența Moldovei și României — acoperind Curtea Supremă de Justiție, Curtea Constituțională, CEDO și ÎCCJ, cu căutare după cuvinte-cheie, căutare semantică și asistent juridic AI.',
-      en: "AI-powered legal search engine for Moldovan and Romanian case law — covering the Supreme Court of Justice, the Constitutional Court, the ECHR and Romania's High Court of Cassation and Justice, with keyword search, semantic search and an AI legal assistant.",
+      ro: 'Precedentia este o platformă de căutare în jurisprudență: hotărârile Curții Supreme de Justiție și ale Curții Constituționale din Republica Moldova și ale CtEDO, cu deciziile ÎCCJ (România) la cerere, căutare după cuvinte-cheie, căutare semantică și asistent juridic AI.',
+      en: 'Precedentia is a case-law search platform: decisions of Moldova’s Supreme Court of Justice and Constitutional Court and of the ECtHR, with Romania’s High Court (ÎCCJ) on request, keyword search, semantic search and an AI legal assistant.',
     },
     inLanguage: 'page',
-    featureList: [
-      'Peste 275.000 de hotărâri din Moldova și România',
-      'Patru instanțe: CSJ, Curtea Constituțională, CEDO și ÎCCJ',
-      'Căutare full-text după cuvinte-cheie',
-      'Căutare semantică în limbaj natural',
-      'Asistent juridic AI',
-    ],
+    featureList: {
+      ro: [
+        'Peste 475.000 de hotărâri indexate',
+        'Patru instanțe: Curtea Supremă de Justiție, Curtea Constituțională, CtEDO și, la cerere, ÎCCJ (România)',
+        'Căutare după cuvinte-cheie',
+        'Căutare semantică, în propriile cuvinte',
+        'Asistent juridic AI care răspunde cu citate din hotărâri',
+      ],
+      en: [
+        'Over 475,000 indexed decisions',
+        'Four courts: Moldova’s Supreme Court of Justice and Constitutional Court, the ECtHR and, on request, Romania’s High Court (ÎCCJ)',
+        'Keyword search',
+        'Semantic search, in your own words',
+        'An AI legal assistant that answers with quotes from decisions',
+      ],
+    },
     sameAs: ['https://precedentia.md/'],
   },
 }
@@ -237,7 +276,7 @@ export function softwareApplicationJsonLd(id: SoftwareAppId, lang: Lang) {
     description: src.description[lang],
     url,
     inLanguage: src.inLanguage === 'page' ? lang : src.inLanguage,
-    featureList: src.featureList,
+    featureList: src.featureList[lang],
     ...(src.sameAs ? { sameAs: src.sameAs } : {}),
     provider: { '@id': ORG_ID },
     publisher: orgRef(),
@@ -252,7 +291,7 @@ const personSource: Record<
     name: string
     givenName: string
     familyName: string
-    jobTitle: string
+    jobTitle: Record<Lang, string>
     image: string
     email?: string
     sameAs?: string[]
@@ -263,7 +302,7 @@ const personSource: Record<
     name: 'Mircea Ursu',
     givenName: 'Mircea',
     familyName: 'Ursu',
-    jobTitle: 'Co-fondator și CEO',
+    jobTitle: { ro: 'Co-fondator și CEO', en: 'Co-Founder & CEO' },
     image: `${SITE_ORIGIN}/team/mirceaursu.webp`,
     sameAs: [
       'https://www.linkedin.com/in/mirceaursu/',
@@ -276,7 +315,7 @@ const personSource: Record<
     name: 'Nichita Griu',
     givenName: 'Nichita',
     familyName: 'Griu',
-    jobTitle: 'Co-fondator și CTO',
+    jobTitle: { ro: 'Co-fondator și CTO', en: 'Co-Founder & CTO' },
     image: `${SITE_ORIGIN}/team/nikitagriu.webp`,
     email: 'nichitagriu@applexium.com',
   },
@@ -284,7 +323,7 @@ const personSource: Record<
     name: 'Diana Tatar',
     givenName: 'Diana',
     familyName: 'Tatar',
-    jobTitle: 'Chief Marketing Officer',
+    jobTitle: { ro: 'Chief Marketing Officer', en: 'Chief Marketing Officer' },
     image: `${SITE_ORIGIN}/team/dianatatar.webp`,
     email: 'designerdianatatar30@gmail.com',
   },
@@ -307,7 +346,7 @@ export function personJsonLd(id: PersonId, lang: Lang) {
         name: src.name,
         givenName: src.givenName,
         familyName: src.familyName,
-        jobTitle: src.jobTitle,
+        jobTitle: src.jobTitle[lang],
         image: src.image,
         url,
         ...(src.email ? { email: src.email } : {}),

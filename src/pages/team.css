@@ -1,88 +1,206 @@
-/* Team page — a single Section (the header chrome + intro) framing a grid
-   of card-links, one per profile. Ported from `_legacy/team.html`'s
-   `.team-cards`, minus the AOS stagger (Section/RevealText already animate
-   this page's entrance) and the shader-hover the rest of the redesign
-   dropped in favour of `.photo-hover` (see components.css). */
+/* The team page: an arcade of three. The arches and their portraits are
+   profile/portrait.css; this file is only the room around them.
 
-.team-intro {
-  max-width: 56ch;
-  margin-bottom: 3rem;
-  color: var(--ink-dim);
-  font-size: 1.05rem;
-  line-height: 1.6;
+   Settled by default: --p (scroll, 0 at the top) and --mx (pointer) are
+   written by script and fall back to 0, the still arcade. */
+
+.team {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(6.5rem, 15vh, 8.5rem) clamp(3rem, 9vh, 6rem);
+  /* Light from the arcade on the wall around it. */
+  background:
+    radial-gradient(64% 58% at 66% 42%, color-mix(in oklab, var(--light) 9%, transparent), transparent 72%),
+    var(--ground);
 }
 
-.team-grid {
+.team__in {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  grid-template-columns: minmax(13rem, 2fr) 8fr;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: start;
 }
 
-.team-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  color: inherit;
-  text-decoration: none;
-  border-radius: 16px;
+/* The label on the wall: it leaves a little faster than the arcade. */
+.team__head {
+  translate: 0 calc(var(--p, 0) * -5vh);
 }
 
-/* The whole card is the link target (per Task 17 brief) — color/width come
-   from global.css's default :focus-visible ring; this large, irregular
-   content box just needs more offset and a slightly rounder radius than
-   the 3px default hugs. */
-.team-card:focus-visible {
-  outline-offset: 6px;
-  border-radius: 18px;
-}
-
-.team-card__photo {
-  aspect-ratio: 3 / 4;
-}
-
-.team-card__name {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
+.team__title {
+  font-size: clamp(2rem, 3.5vw, 3.6rem);
   font-weight: 500;
-  color: var(--ink);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
 }
 
-.team-card__text {
-  color: var(--ink-dim);
-  font-size: 0.92rem;
-  line-height: 1.6;
+.team__intro {
+  max-width: calc(24 * var(--ch));
+  margin-top: 1.4rem;
+  color: var(--ink-3);
+  text-wrap: pretty;
 }
 
-.team-card__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: auto;
-  padding-top: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  color: var(--brand-cyan);
-  transition: gap 0.3s var(--ease-out);
+.team__arcade {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+  /* Never taller than the screen can show with the names under it. */
+  max-width: calc((100svh - 23rem) * 0.6 * 3 + 6rem);
+  /* A full-width item: an auto margin alone would shrink it to its content. */
+  width: 100%;
+  margin-left: auto;
 }
 
-.team-card:hover .team-card__cta,
-.team-card:focus-visible .team-card__cta {
-  gap: 0.75rem;
+/* Three depths: each bay leaves at its own speed as the page scrolls. */
+.bay {
+  translate: 0 calc(var(--p, 0) * var(--rate, 0vh));
 }
 
-@media (max-width: 900px) {
-  .team-grid {
-    grid-template-columns: repeat(2, 1fr);
+.bay--0 {
+  --side: 1;
+  --rate: -7vh;
+}
+
+.bay--1 {
+  --rate: 3vh;
+}
+
+.bay--2 {
+  --side: -1;
+  --rate: -2.5vh;
+}
+
+.bay__link {
+  display: block;
+  transition: opacity 0.7s var(--ease);
+}
+
+.bay__link:focus-visible {
+  outline-offset: 8px;
+  border-radius: 8px;
+}
+
+/* Looking at one person lets the other two step back a little. */
+@media (hover: hover) {
+  .team__arcade:has(.bay__link:hover) .bay__link:not(:hover) {
+    opacity: 0.58;
   }
 }
 
-@media (max-width: 620px) {
-  .team-grid {
+/* The floor line the three stand on, and what is written under each. */
+.bay__plinth {
+  display: block;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.bay__name {
+  font-size: var(--t-h3);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.bay__role {
+  display: block;
+  margin-top: 0.35rem;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.bay__text {
+  display: block;
+  max-width: calc(30 * var(--ch));
+  margin-top: 0.7rem;
+  font-size: var(--t-small);
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.bay__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+
+/* Between a phone and a wide screen the label goes above the arcade. */
+@media (max-width: 1100px) {
+  .team__in {
     grid-template-columns: 1fr;
   }
 
-  .team-card__photo {
-    aspect-ratio: 4 / 3;
+  .team__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem 3rem;
+  }
+
+  .team__intro {
+    max-width: calc(34 * var(--ch));
+    margin-top: 0;
+  }
+
+  .team__arcade {
+    margin-inline: auto;
+  }
+}
+
+/* A phone meets them one after another, left and right of the walk. */
+@media (max-width: 860px) {
+  .team {
+    padding-top: 5.75rem;
+  }
+
+  .team__head {
+    display: block;
+    translate: none;
+  }
+
+  .team__title {
+    font-size: clamp(2rem, 9vw, 2.9rem);
+  }
+
+  .team__intro {
+    margin-top: 0.9rem;
+  }
+
+  .team__arcade {
+    display: block;
+    max-width: none;
+  }
+
+  .bay {
+    width: min(76%, 20rem);
+    translate: none;
+    --jamb: 0.7rem;
+  }
+
+  .bay .portrait {
+    --jamb: 0.7rem;
+  }
+
+  .bay + .bay {
+    margin-top: 3.25rem;
+  }
+
+  .bay--1 {
+    margin-left: auto;
+    --side: -1;
+  }
+
+  .bay--2 {
+    --side: 1;
+  }
+
+  .bay__cta {
+    padding-block: 0.6rem;
+    margin-top: 0.4rem;
   }
 }

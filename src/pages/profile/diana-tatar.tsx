@@ -1,15 +1,15 @@
-import { RevealText } from '../../components/RevealText'
-import { Section } from '../../components/Section'
+import { Arch } from '../../components/Arch'
+import { ArrowSwap } from '../../components/Pill'
+import { Reveal } from '../../components/RevealText'
+import { Room } from '../../components/Room'
 import { Seo } from '../../components/Seo'
-import { SpotlightCard } from '../../components/SpotlightCard'
-import { localePath, t, useLang } from '../../i18n'
+import { t, useLang } from '../../i18n'
 import { personJsonLd } from '../../site/jsonld'
 import { Profile } from './Profile'
 import './diana-tatar.css'
 
-/** Selected work, ported from `_legacy/diana-tatar.html`'s `.dt-work-card`
- * list — same five projects, same order. All five link out to Diana's own
- * portfolio site (`dianatatar.com`), unchanged from the legacy hrefs. */
+/** Selected work: five projects, each linking out to its page on Diana's own
+ * portfolio site (`dianatatar.com`). */
 const WORK = [
   { key: 'decoratii', href: 'https://dianatatar.com/proiect.html?slug=decoratii' },
   { key: 'ooNutrition', href: 'https://dianatatar.com/proiect.html?slug=oo-nutrition' },
@@ -22,6 +22,12 @@ const SERVICES = ['branding', 'social', 'editorial', 'campaigns', 'aiContent'] a
 
 const BRAND_COUNT = 7
 
+/**
+ * Diana Tatar. Three rooms after the bio: what she does (five lines read
+ * down a hairline, where there used to be five identical cards), selected
+ * work (five links out to her portfolio) and the names she has worked with,
+ * set as one line of text in the wall's second tone.
+ */
 export default function DianaTatar() {
   const lang = useLang()
 
@@ -30,89 +36,60 @@ export default function DianaTatar() {
       <Seo page="diana-tatar" lang={lang} jsonLd={[personJsonLd('diana-tatar', lang)]} />
 
       <Profile
-        photo="/team/dianatatar.webp"
-        status={t(lang, 'profiles.diana.hero.status')}
-        name="Diana Tatar"
+        slug="diana-tatar"
+        lang={lang}
         role={t(lang, 'profiles.diana.hero.role')}
         location={t(lang, 'profiles.diana.hero.location')}
-        // The legacy stats band (6+ / 10+ / 200+) doubles as this page's
-        // mono-facts row — no separate hero facts needed on top of it.
         facts={[
           { value: 6, suffix: '+', label: t(lang, 'profiles.diana.facts.experience') },
           { value: 10, suffix: '+', label: t(lang, 'profiles.diana.facts.brands') },
           { value: 200, suffix: '+', label: t(lang, 'profiles.diana.facts.clients') },
         ]}
-        bio={
-          <>
-            <RevealText>
-              <p className="profile-bio">{t(lang, 'profiles.diana.hero.bio.p1')}</p>
-            </RevealText>
-            <RevealText>
-              <p className="profile-bio">{t(lang, 'profiles.diana.hero.bio.p2')}</p>
-            </RevealText>
-          </>
-        }
+        bio={[t(lang, 'profiles.diana.hero.bio.p1'), t(lang, 'profiles.diana.hero.bio.p2')]}
         links={[
           { label: t(lang, 'profile.email'), href: 'mailto:designerdianatatar30@gmail.com' },
           { label: t(lang, 'profile.website'), href: 'https://dianatatar.com', external: true },
         ]}
-        backHref={localePath(lang, 'team')}
-        backLabel={t(lang, 'profile.back')}
-        sections={
-          <>
-            <Section
-              index="02"
-              label={t(lang, 'profiles.diana.services.label')}
-              title={t(lang, 'profiles.diana.services.title')}
-            >
-              <div className="spotlight-grid">
-                {SERVICES.map(key => (
-                  <SpotlightCard
-                    key={key}
-                    title={t(lang, `profiles.diana.services.${key}.title`)}
-                    text={t(lang, `profiles.diana.services.${key}.text`)}
-                  />
-                ))}
-              </div>
-            </Section>
+      >
+        <Room className="does" variant="split" title={t(lang, 'profiles.diana.services.title')} mode="chars">
+          <Reveal as="ul" className="does__list rows" stagger={0.07}>
+            {SERVICES.map((key) => (
+              <li key={key} className="does__row">
+                <h3 className="does__title">{t(lang, `profiles.diana.services.${key}.title`)}</h3>
+                <p className="does__text">{t(lang, `profiles.diana.services.${key}.text`)}</p>
+              </li>
+            ))}
+          </Reveal>
+        </Room>
 
-            <Section
-              index="03"
-              label={t(lang, 'profiles.diana.work.label')}
-              title={t(lang, 'profiles.diana.work.title')}
-            >
-              <div className="work-list">
-                {WORK.map((item, i) => (
-                  <a key={item.key} className="work-item" href={item.href} target="_blank" rel="noopener noreferrer">
-                    <span className="work-item__num mono-label">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="work-item__body">
-                      <span className="work-item__title">{t(lang, `profiles.diana.work.${item.key}.title`)}</span>
-                      <span className="work-item__cat mono-label">{t(lang, `profiles.diana.work.${item.key}.cat`)}</span>
-                    </span>
-                    <span className="work-item__arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </Section>
+        <Room className="work" title={t(lang, 'profiles.diana.work.title')} mode="fall">
+          <Reveal as="ul" className="work__list rows" stagger={0.07}>
+            {WORK.map((item) => (
+              <li key={item.key}>
+                <a className="work__row" href={item.href} target="_blank" rel="noopener noreferrer">
+                  <span className="work__title">{t(lang, `profiles.diana.work.${item.key}.title`)}</span>
+                  <span className="work__cat">{t(lang, `profiles.diana.work.${item.key}.cat`)}</span>
+                  <ArrowSwap />
+                </a>
+              </li>
+            ))}
+          </Reveal>
+        </Room>
 
-            <Section
-              index="04"
-              label={t(lang, 'profiles.diana.brands.label')}
-              title={t(lang, 'profiles.diana.brands.title')}
-            >
-              <div className="chip-row">
-                {Array.from({ length: BRAND_COUNT }, (_, i) => i + 1).map(n => (
-                  <span key={n} className="chip">
-                    {t(lang, `profiles.diana.brands.item${n}`)}
-                  </span>
-                ))}
-              </div>
-            </Section>
-          </>
-        }
-      />
+        <Room
+          className="with"
+          variant="field"
+          title={t(lang, 'profiles.diana.brands.title')}
+          mode="slide"
+          decor={<Arch className="with__arch" />}
+        >
+          <Reveal as="ul" className="with__names marks" stagger={0.05} y={16}>
+            {Array.from({ length: BRAND_COUNT }, (_, i) => i + 1).map((n) => (
+              <li key={n}>{t(lang, `profiles.diana.brands.item${n}`)}</li>
+            ))}
+          </Reveal>
+        </Room>
+      </Profile>
     </>
   )
 }

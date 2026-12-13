@@ -1,45 +1,20 @@
 import { Color, Mesh, Program, Renderer, Triangle } from 'ogl'
 import { useEffect, useRef } from 'react'
+import { GALAXY } from '../site/palette'
 
-/* Precedentia's background: a straight port of React Bits' `Galaxy`
- * (`reactbits get_component Galaxy`, Backgrounds category) — same
- * "ready-made component" directive as `AuroraCanvas.tsx`/`ThreadsCanvas.tsx`.
- * The `RB` suffix on this file (and `GalaxyRBBackground.tsx`) exists only to
- * avoid colliding with the old `GalaxyScene.tsx`/`galaxyCamera.ts` (a
- * three.js reinterpretation of this same React Bits source) while both
- * existed side by side during this migration; the old pair is deleted in
- * this same change.
- *
- * The vertex/fragment shaders and every bit of the render loop's math
- * (`Hash21`, `tri`/`tris`/`trisn`, `hsv2rgb`, the `Star()` cross-flare,
- * `StarLayer()`'s 3x3 hashed grid, the four-layer depth loop in `main()`)
- * are byte-for-byte from `reactbits get_component_demo Galaxy`.
+/* React Bits — Backgrounds/Galaxy (OGL), a verbatim port: the shaders and
+ * every bit of the render loop's math are the original. (The `RB` suffix is
+ * historical: it once kept this file apart from a three.js reinterpretation.)
  *
  * What changed from the original:
  *  - TypeScript types.
- *  - `hueShift`/`saturation` defaults recolored to Precedentia's brand:
- *    `#09E1AC` sits at hue ≈165° in HSV, and `uHueShift` is what the
- *    shader's own `StarLayer()` adds to each star's procedural hue before
- *    `hsv2rgb` — a recolor, not a shader edit, same as Aurora's
- *    `colorStops`/Threads' `color`. `saturation` (stock default `0`, which
- *    zeroes out `hueShift`'s effect entirely — see the shader's own
- *    `sat = ... * uSaturation` term) is raised just enough to read as a
- *    mint tint on white stars rather than either flat white (`0`) or a
- *    fully saturated green field (`1`) — "мятно-белые" per the brief, not
- *    "ярко-зелёные". `glowIntensity` nudged up slightly for a brighter
- *    core, matching the old `GalaxyScene`'s bright-core read.
- *  - `dpr` is now a prop instead of left at OGL's `Renderer` default (no
- *    `dpr` key in the stock component) — `GalaxyRBBackground` sets this
- *    from `graphicsTier()`, same as `AuroraCanvas`/`ThreadsCanvas`.
- *  - `paused` is additive, same fix and same reasoning as
- *    `AuroraCanvas`/`ThreadsCanvas`'s own `paused` prop: the rAF chain
- *    stops rescheduling itself entirely while paused instead of merely
- *    skipping the render call, and a second effect restarts it once
- *    `paused` flips back to false without tearing down the WebGL context.
- *  - Cleanup: added the same `ctn.contains(gl.canvas)` guard before
- *    `removeChild` that `ThreadsCanvas`'s original already had (React
- *    Bits' `Galaxy` doesn't) and `AuroraCanvas`'s fix round added —
- *    matches the fix this task was told to mirror.
+ *  - defaults come from the palette (site/palette.ts `GALAXY`): colourless
+ *    stars, slow, no pointer interaction — the slot ignores the pointer.
+ *  - `dpr` is a prop (OGL's default is 1).
+ *  - `paused` is additive: the rAF chain stops rescheduling itself while
+ *    paused and a second effect restarts it without rebuilding the context
+ *    (pinned by tests/scenes.test.tsx).
+ *  - cleanup guards `removeChild` and releases the context.
  */
 
 const VERT = `
@@ -215,8 +190,7 @@ export interface GalaxyRBCanvasProps {
   rotation?: [number, number]
   starSpeed?: number
   density?: number
-  /** Degrees added to each star's procedural hue. `#09E1AC` (Precedentia's
-   * brand) sits at ≈165°. */
+  /** Degrees added to each star's procedural hue (no effect at saturation 0). */
   hueShift?: number
   disableAnimation?: boolean
   speed?: number
@@ -241,9 +215,6 @@ export interface GalaxyRBCanvasProps {
   paused?: boolean
 }
 
-const PRECEDENTIA_HUE_SHIFT = 165
-const PRECEDENTIA_SATURATION = 0.5
-
 // Module-level defaults on purpose: both arrays sit in the main effect's
 // dependency list below (ported verbatim from React Bits), so an inline
 // `= [0.5, 0.5]` default would be a *new* array on every render and re-run
@@ -259,17 +230,17 @@ export function GalaxyRBCanvas({
   focal = DEFAULT_FOCAL,
   rotation = DEFAULT_ROTATION,
   starSpeed = 0.5,
-  density = 1,
-  hueShift = PRECEDENTIA_HUE_SHIFT,
+  density = GALAXY.density,
+  hueShift = GALAXY.hueShift,
   disableAnimation = false,
-  speed = 1.0,
-  mouseInteraction = true,
-  glowIntensity = 0.35,
-  saturation = PRECEDENTIA_SATURATION,
-  mouseRepulsion = true,
+  speed = GALAXY.speed,
+  mouseInteraction = false,
+  glowIntensity = GALAXY.glowIntensity,
+  saturation = GALAXY.saturation,
+  mouseRepulsion = false,
   repulsionStrength = 2,
-  twinkleIntensity = 0.3,
-  rotationSpeed = 0.1,
+  twinkleIntensity = GALAXY.twinkleIntensity,
+  rotationSpeed = GALAXY.rotationSpeed,
   autoCenterRepulsion = 0,
   transparent = true,
   dpr,

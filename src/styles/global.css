@@ -1,3 +1,9 @@
+/* Reset, base elements, focus, selection, the grain. Colour, type and
+   spacing values come from tokens.css; shared pieces live in components.css.
+
+   The element resets below are wrapped in :where() so they weigh nothing:
+   any class rule on a page wins without having to out-specify the reset. */
+
 *,
 *::before,
 *::after {
@@ -9,70 +15,73 @@
 }
 
 html {
+  /* Both here and on body, on purpose. Overflow set on body alone is handed
+     to the viewport and body itself clips nothing; a phone then widens its
+     layout viewport to whatever sticks out sideways and shows the page
+     zoomed out. What sticks out is ordinary: a title's words waiting in
+     their start state (scaled up, or a line-width to the left) further down
+     the page. Measured 2026-12-13: home at 360px laid out 369px wide,
+     Legalia at 412px 425px wide. With html carrying the viewport's value,
+     body's `clip` is real. `clip`, never `hidden`: it makes no scroll
+     container, so every sticky stage keeps working. */
+  overflow-x: clip;
   color-scheme: dark;
+  background: var(--ground);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
   min-height: 100vh;
-  line-height: 1.5;
+  overflow-x: clip;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 var(--t-body) / 1.5 var(--sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-img,
-picture,
-video,
-canvas,
-svg {
+:where(img, picture, video, canvas, svg) {
   display: block;
   max-width: 100%;
 }
 
-input,
-button,
-textarea,
-select {
+:where(input, button, textarea, select) {
   font: inherit;
 }
 
-/* `<button>` keeps native OS theming (macOS/WebKit in particular) until
-   `appearance` is reset — including a platform focus ring that renders
-   outside the CSS box model, so it ignores `outline: none` entirely and
-   would otherwise survive the focus-ring rule below untouched. Every
-   `.magnetic-btn`/`.nav__toggle`/etc. already repaints its own background
-   and border, so losing the native look costs nothing here. */
-button {
+:where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* `appearance` matters on WebKit: a native button keeps a platform focus
+   ring outside the box model that `outline` cannot remove. */
+:where(button) {
   appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* A list that carries a class is a component, not prose: no bullets. Bare
+   lists (legal text) keep theirs. */
+:where(ul, ol)[class] {
+  padding: 0;
+  list-style: none;
 }
 
 ::selection {
-  background: var(--brand-blue);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
-/* ---------- Focus ring (site-wide) ----------
-   One focus treatment for every interactive element, defined once so no
-   page or component has to reinvent it: nothing shows on a plain `:focus`
-   (covers mouse clicks, and WebKit's older habit of ringing on click too),
-   and a single brand-cyan ring shows only on `:focus-visible` (real
-   keyboard navigation). Before this rule the browser's own default outline
-   (a pale blue-white "auto" ring, unrelated to the brand palette) was the
-   only focus indicator most buttons and links had — it doesn't match the
-   site's rounded-pill language, so on a `.magnetic-btn`/`.lang-btn` it sat
-   as a mismatched extra frame right on top of the pill's own border/glow,
-   and in this codebase's own Chromium build it was confirmed to still
-   render after a plain mouse click on a `<button>` (no `:focus-visible`
-   gating existed anywhere to prevent that).
-   Outline needs no border-radius of its own — modern browsers already clip
-   `outline` to whatever border-radius the focused element itself carries,
-   so a 999px pill gets a pill-shaped ring for free.
-   Components with unusually large or irregular focus targets (whole-card
-   links) may still override `outline-offset` — see team.css, projects.css,
-   and profile/diana-tatar.css's `.work-item` / profile/nichita-griu.css's
-   `.product-card` — but never the color or width, which stay owned here. */
+/* One focus treatment, owned here: nothing on a plain :focus (mouse), a ring
+   in the accent on :focus-visible (keyboard). Components may change
+   `outline-offset` or, on a light surface, the ring colour — never remove
+   the ring. */
 a,
 button,
 [tabindex] {
@@ -80,15 +89,13 @@ button,
   outline: none;
 }
 
-a:focus-visible,
-button:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid var(--brand-cyan);
+:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
+  border-radius: 4px;
 }
 
-/* Text for assistive tech only (link context a sighted visitor gets from
-   the surrounding layout). */
+/* Text for assistive tech only. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -101,85 +108,55 @@ button:focus-visible,
   border: 0;
 }
 
-.container {
-  width: var(--container);
+/* The page measure. */
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
   margin-inline: auto;
+  padding-inline: var(--pad);
 }
 
-.mono-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-}
-
-/* Grain overlay — SVG feTurbulence data-URI, zero network weight. */
+/* Film grain and vignette: ONE static fixed layer, no blend mode, no
+   animation (a blended or moving full-viewport layer is re-composited over
+   every frame of every scroll). The noise sets each grain's tone around
+   mid-grey at one low alpha, so it never thresholds into dots and never
+   shifts the palette underneath; drawn at half size to stay fine. */
 body::after {
   content: '';
   position: fixed;
-  /* Oversized so the `grain` translate (up to ±25% of the element) never
-     exposes an edge: 200% × 200% is the smallest size that covers a 25%
-     shift on every side. It used to be 300% × 300% (inset: -100%), i.e. a
-     composited layer nine viewports large — 2.25× more GPU memory than
-     this for no visual difference. */
-  inset: -50%;
+  inset: 0;
+  z-index: var(--z-grain);
   pointer-events: none;
-  z-index: 9999;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
-  opacity: 0.05;
-  animation: grain 8s steps(10) infinite;
+  background:
+    radial-gradient(125% 95% at 50% 42%, transparent 58%, var(--vignette) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.2 0 0 0 -.6 2.2 0 0 0 -.6 2.2 0 0 0 -.6 0 0 0 0 .14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+      0 0 / 128px 128px;
 }
 
-@keyframes grain {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  10% {
-    transform: translate(-5%, -10%);
-  }
-  20% {
-    transform: translate(-15%, 5%);
-  }
-  30% {
-    transform: translate(7%, -25%);
-  }
-  40% {
-    transform: translate(-5%, 25%);
-  }
-  50% {
-    transform: translate(-15%, 10%);
-  }
-  60% {
-    transform: translate(15%, 0%);
-  }
-  70% {
-    transform: translate(0%, 15%);
-  }
-  80% {
-    /* Capped at 25% like every other step: the overlay's oversize margin
-       (see `inset` on body::after) only covers shifts up to a quarter of
-       its own size. */
-    transform: translate(3%, 25%);
-  }
-  90% {
-    transform: translate(-10%, 10%);
-  }
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Settled state: nothing eases, nothing drifts. Scroll-driven scenes are
+   never armed under this preference (see useReducedMotion), so this only has
+   to quiet CSS transitions and keyframes. */
 @media (prefers-reduced-motion: reduce) {
-  body::after {
-    animation: none;
-  }
-}
-
-/* Touch devices skip the grain entirely: at 5% opacity it is barely
-   perceptible on a phone, but as a fixed, animated, full-screen layer it is
-   alpha-blended over every frame of every scroll — measurable jank on
-   low-end Android for no visible gain. */
-@media (pointer: coarse) {
-  body::after {
-    display: none;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
   }
 }

@@ -1,0 +1,100 @@
+/* 404 — one viewport: a tall doorway onto the sky, one sentence, the ways
+   back. The doorway stands on the floor behind the footer's rising curve. */
+
+.nf {
+  display: grid;
+  min-height: calc(100svh - var(--footer-rise));
+}
+
+.nf__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(2rem, 7vw, 8rem);
+  padding-top: clamp(5.5rem, 12vh, 7.5rem);
+}
+
+.nf__body {
+  align-self: end;
+  padding-bottom: clamp(3.5rem, 13vh, 8rem);
+}
+
+.nf__title {
+  max-width: 8em;
+  font-size: var(--t-hero);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.nf__text {
+  max-width: calc(30 * var(--ch));
+  margin-top: 1.7rem;
+}
+
+.nf__ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem 2.2rem;
+  margin-top: 2.4rem;
+}
+
+.nf__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.8rem;
+}
+
+/* Each link is a 44px target; its underline stays close to the word. */
+.nf__links .textlink {
+  min-height: 2.75rem;
+  padding-bottom: 0;
+  background-position: 0 calc(100% - 0.6rem);
+}
+
+.nf__links a.textlink:hover {
+  background-position: 100% calc(100% - 0.6rem);
+}
+
+/* The doorway: a true arch, taller than it is wide. */
+.nf__arch {
+  align-self: stretch;
+  width: min(31vw, 50svh);
+  min-height: 26rem;
+  margin: 0 clamp(0rem, 6vw, 7rem) calc(-1 * var(--footer-rise)) 0;
+}
+
+@media (max-width: 860px) {
+  /* The sentence first; the doorway stands on the floor under it, to the
+     right, clear of the links. */
+  .nf__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-top: 6.75rem;
+  }
+
+  .nf__body {
+    align-self: start;
+    padding: 0 0 2.2rem;
+  }
+
+  .nf__title {
+    font-size: clamp(2.4rem, 11vw, 3.5rem);
+  }
+
+  .nf__text {
+    margin-top: 1.3rem;
+  }
+
+  .nf__ways {
+    margin-top: 1.7rem;
+  }
+
+  .nf__arch {
+    justify-self: end;
+    width: 56vw;
+    min-height: 13rem;
+    margin: 0 0 calc(-1 * var(--footer-rise));
+  }
+}

@@ -1,26 +1,283 @@
-/* Precedentia product page — chapters below the shared ProductPage hero.
-   Layout primitives (Section, SpotlightCard, RevealText, .spotlight-grid,
-   .stat-grid) come from styles/*.css and product.css; this file only
-   carries what's specific to Precedentia's own content. */
+/* Precedentia — the page's own layout. Shared product pieces (.pp-*) are in
+   product.css; the system's primitives in styles/components.css. */
 
-/* `public/precedentia-icon.svg` is already brand green (`--pr-brand`), not
-   a monochrome export like Legalia's wordmark — no invert needed. The base
-   `.product-hero__logo` box-shadow is a plain rectangle sized to the image's
-   own box, which reads oddly behind a mark this small and non-rectangular;
-   swapping it for a `drop-shadow` (follows the SVG's actual alpha, not its
-   bounding box) in the page's own accent keeps the mark legible on the
-   GalaxyScene backdrop without a boxy halo around it. */
-.precedentia-hero-logo {
-  box-shadow: none;
-  filter: drop-shadow(0 0 14px rgb(var(--page-accent-rgb) / 0.55));
+/* A moment has two captures, desktop and phone; the layout picks one. The
+   other is lazy and, being `display: none`, is never fetched. */
+.pr-narrow {
+  display: none;
 }
 
-.precedentia-about__text {
+/* ------------------------------------------------------------------ hero
+   Centred under the stars: the name, the sentence, and the search page
+   itself rising from behind the sill. The hero runs past the first screen so
+   the capture can be read; it grows to full size as it comes up (--p). */
+
+.pr-hero::before {
+  display: none;
+}
+
+.pr-hero .pp-hero__in {
+  align-content: start;
+  justify-items: center;
+  padding-top: 7.5rem;
+  padding-bottom: 13vh;
+  text-align: center;
+}
+
+.pr-hero .pp-hero__copy {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
-  max-width: 68ch;
-  color: rgb(237 237 242 / 0.82);
-  font-size: clamp(1rem, 1.1vw, 1.1rem);
-  line-height: 1.65;
+  align-items: center;
+  justify-content: center;
+  /* The first screen shows a fixed slice of the capture (16vw of it), so the
+     name stays the largest thing on it whatever the viewport's height. */
+  min-height: calc(100vh - 7.5rem - 16vw);
+  min-height: calc(100svh - 7.5rem - 16vw);
+}
+
+.pr-hero .pp-hero__line {
+  max-width: calc(40 * var(--ch));
+}
+
+.pr-hero .pp-hero__actions {
+  justify-content: center;
+}
+
+.pr-hero .pp-hero__media {
+  width: min(54vw, 62rem);
+}
+
+.pr-hero__screen {
+  transform-origin: 50% 0;
+  scale: calc(0.93 + min(var(--p, 1), 0.45) * 0.1556);
+}
+
+/* ---------------------------------------------------------------- search
+   Settled: three steps in normal flow, copy beside capture. */
+
+.pr-seq {
+  padding-block: var(--room-y) var(--room-y-end);
+}
+
+.pr-seq__steps {
+  display: grid;
+  gap: clamp(4rem, 12vh, 8rem);
+  margin-top: var(--gap-y);
+}
+
+.pr-step {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.pr-step__n {
+  display: block;
+  margin-bottom: 1.1rem;
+  font-size: clamp(2.6rem, 4.4vw, 4.2rem);
+  line-height: 1;
+}
+
+.pr-step__copy p {
+  max-width: calc(40 * var(--ch));
+  margin-top: 0.9rem;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* Armed, on a wide screen: a tall track with a sticky stage. --p runs 0..1
+   across the track; --x is how far into its own turn a step is (0..1 while
+   it is the one on stage). A step's copy fades in and out; its capture
+   rises over the one before it and stays until it is covered in turn. */
+@media (min-width: 861px) {
+  .pr-seq.is-armed {
+    padding-block: 0;
+  }
+
+  .pr-seq.is-armed .pr-seq__track {
+    height: 320vh;
+  }
+
+  .pr-seq.is-armed .pr-seq__stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  .pr-seq.is-armed .pr-seq__in {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+    padding-block: 6.5rem 2.5rem;
+  }
+
+  .pr-seq.is-armed .h2 {
+    max-width: none;
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+  }
+
+  .pr-seq.is-armed .pr-seq__steps {
+    position: relative;
+    display: block;
+    margin-top: clamp(1.5rem, 5vh, 3.5rem);
+  }
+
+  .pr-seq.is-armed .pr-step {
+    position: absolute;
+    inset: 0;
+    --x: calc(var(--p, 0) * var(--n) - var(--i));
+    --in: clamp(0, calc(var(--x) * 5 + 1), 1);
+    --out: clamp(0, calc((1 - var(--x)) * 5), 1);
+  }
+
+  .pr-seq.is-armed .pr-step:first-child {
+    --in: 1;
+  }
+
+  .pr-seq.is-armed .pr-step:last-child {
+    --out: 1;
+  }
+
+  .pr-seq.is-armed .pr-step__copy {
+    opacity: calc(var(--in) * var(--out));
+    translate: 0 calc((1 - var(--in)) * 2.2rem - (1 - var(--out)) * 2.2rem);
+  }
+
+  .pr-seq.is-armed .pr-step__shot {
+    justify-self: end;
+    /* Never taller than the stage has room for (a capture is 16 by 10). */
+    width: min(100%, calc((100vh - 21rem) * 1.6));
+    transform-origin: 50% 100%;
+    opacity: var(--in);
+    translate: 0 calc((1 - var(--in)) * 10vh);
+    scale: calc(1 - (1 - var(--out)) * 0.05);
+  }
+}
+
+/* -------------------------------------------------------------- assistant
+   Two statements, the second a step lower, on the second wall tone. */
+
+.pr-ai__arch {
+  right: 7vw;
+  top: 14%;
+  z-index: -1;
+  width: 15vw;
+  height: 100%;
+  opacity: 0.8;
+}
+
+.pr-ai__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 7rem);
+  max-width: 74rem;
+  padding-bottom: clamp(2rem, 6vh, 4.5rem);
+}
+
+.pr-ai__list li {
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.pr-ai__list li:nth-child(2) {
+  position: relative;
+  top: clamp(2rem, 6vh, 4.5rem);
+}
+
+.pr-ai__list p {
+  max-width: calc(38 * var(--ch));
+  margin-top: 0.8rem;
+  font-size: var(--t-lead);
+  line-height: 1.45;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------- sources */
+
+.pr-src__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: center;
+  margin-bottom: clamp(3.5rem, 11vh, 7.5rem);
+}
+
+.pr-src__copy {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.pr-src__shot .pp-plate {
+  translate: 0 calc((1 - var(--p, 1)) * 6vh);
+}
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 860px) {
+  .pr-wide {
+    display: none;
+  }
+
+  .pr-narrow {
+    display: block;
+  }
+
+  .pr-hero .pp-hero__in {
+    padding-top: 5.5rem;
+    padding-bottom: 9vh;
+  }
+
+  .pr-hero .pp-hero__name {
+    font-size: 19.5vw;
+  }
+
+  .pr-hero .pp-hero__copy {
+    min-height: calc(100vh - 5.5rem - 4rem);
+    min-height: calc(100svh - 5.5rem - 4rem);
+  }
+
+  .pr-hero .pp-hero__media {
+    width: 64vw;
+  }
+
+  .pr-seq__steps {
+    gap: 4.5rem;
+  }
+
+  .pr-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .pr-step__niche,
+  .pr-src__shot .pp-niche {
+    width: 78%;
+    margin-inline: auto;
+  }
+
+  .pr-step__niche {
+    --on: 1;
+  }
+
+  .pr-ai__arch {
+    right: -6vw;
+    width: 34vw;
+  }
+
+  .pr-ai__list {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 0;
+  }
+
+  .pr-ai__list li:nth-child(2) {
+    top: 0;
+  }
+
+  .pr-src__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

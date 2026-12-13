@@ -1,194 +1,509 @@
-/* Motion-primitive library — SplitHeading, RevealText, MonoLabel,
-   MagneticButton, StatCount. Shared by every page; each product page's own
-   inline <style> block may further override these via its --xx-* tokens. */
+/* The shared pieces of the Noapte system — the classes behind the
+   primitives in src/components/ and src/scenes/. A page builds from these
+   and adds only its own layout in its own stylesheet.
 
-/* ---------- MagneticButton ---------- */
+   Conventions
+   - Short block names, BEM-ish children: .pill / .pill__in / .pill--line.
+   - SETTLED BY DEFAULT. Every rule here describes the finished, still,
+     in-flow state: that is what the server renders and what a visitor with
+     JavaScript off or reduced motion keeps. Motion is armed from React after
+     hydration by adding `.is-armed` (or by GSAP setting a start state), and
+     scroll/pointer effects read custom properties whose fallback is the
+     settled value: var(--p, 1), var(--mx, 0).
+   - No colour literals: tokens only. White/black appear only with alpha. */
 
-.magnetic-btn {
-  position: relative;
+/* ------------------------------------------------------------------ type */
+
+/* Type has ONE voice: Switzer. A sentence never changes face or style part
+   way through, and no phrase ends in an italic or serif word.
+
+   The serif (Boska ExtraLight Italic, the only Boska style shipped) is a
+   display face for WHOLE standalone elements only: a product's name set
+   giant, and large numerals (figures, step numbers). Never a word inside a
+   heading, a paragraph or a label. */
+.display-serif {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 200;
+  letter-spacing: -0.03em;
+}
+
+/* A small label over a group: sentence case, normal tracking. Use one only
+   when it says something the heading next to it does not. */
+.label {
+  font-size: var(--t-small);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.label--quiet {
+  color: var(--ink-2);
+}
+
+/* Section title (also the default class of <Title>). */
+.h2 {
+  font-size: var(--t-h2);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  max-width: 15em;
+  text-wrap: balance;
+}
+
+/* Item title. */
+.h3 {
+  font-size: var(--t-h3);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* Intro paragraph under a title. */
+.lead {
+  max-width: calc(54 * var(--ch));
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* <Title>: every word is its own mask. The mask is a clip-path with
+   negative insets rather than `overflow`, so it leaves the baseline alone
+   and has room for comma-below diacritics (ș ț). */
+.lw {
+  display: inline-block;
+  clip-path: inset(-0.12em -0.2em -0.24em -0.14em);
+}
+
+.lw__i,
+.lc {
+  display: inline-block;
+}
+
+.lc {
+  transform-origin: 0 100%;
+}
+
+.lettering.is-open .lw {
+  clip-path: none;
+}
+
+/* -------------------------------------------------------------- controls */
+
+.arrow {
+  flex: none;
+}
+
+/* The arrow answers the hover: it leaves along its own diagonal and a second
+   one arrives behind it. Works inside any link or button, and on anything
+   marked `.is-active`. */
+.swap {
+  display: inline-grid;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  overflow: hidden;
+}
+
+.swap .arrow {
+  grid-area: 1 / 1;
+  transition: translate 0.7s var(--ease);
+}
+
+.swap .arrow:last-child {
+  translate: -120% -120%;
+}
+
+:is(a, button):hover .swap .arrow:first-child,
+.is-active .swap .arrow:first-child {
+  translate: 120% 120%;
+}
+
+:is(a, button):hover .swap .arrow:last-child,
+.is-active .swap .arrow:last-child {
+  translate: 0 0;
+}
+
+.pill {
+  display: inline-flex;
+  padding: 0.95rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition:
+    background-color 0.5s var(--ease),
+    color 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+
+.pill__in {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.9rem 2rem;
-  border-radius: 999px;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
+  gap: 0.7rem;
+}
+
+/* ink: the primary action, a light pill on the wall or on a sky. */
+.pill--ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pill--ink:hover {
+  background: var(--ink-soft);
+}
+
+/* light: for a pale surface, where the ink pill would vanish. */
+.pill--light {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.pill--light:hover {
+  background: color-mix(in oklab, var(--paper) 60%, white);
+}
+
+/* line: the secondary action. */
+.pill--line {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.pill--line:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pill--ink:focus-visible,
+.pill--light:focus-visible {
+  outline-offset: 4px;
+}
+
+/* An underlined inline action; the line retracts on hover. */
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.2rem;
   font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-  will-change: transform;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.6s var(--ease);
 }
 
-.magnetic-btn__label {
-  position: relative;
-  z-index: 1;
+a.textlink:hover {
+  background-size: 0 1px;
+  background-position: 100% 100%;
 }
 
-.magnetic-btn--primary {
-  color: var(--ink);
-  background: var(--glow-cta);
-  border: 1px solid transparent;
-  box-shadow: 0 0 40px rgb(36 94 254 / 0.35);
-  transition: box-shadow 0.3s var(--ease-out);
+/* ----------------------------------------------------------------- skies
+   Posters for the WebGL slots: the whole visual on the server, under reduced
+   motion, without WebGL2, and until the first frame. Use as
+   <div className="sky sky--legalia" /> — also as a plain coloured ground. */
+
+.sky {
+  position: absolute;
+  inset: 0;
 }
 
-.magnetic-btn--primary:hover {
-  box-shadow: 0 0 56px rgb(36 94 254 / 0.5);
+.sky--air {
+  background: var(--sky-air);
 }
 
-.magnetic-btn--ghost {
-  color: var(--ink);
-  background: transparent;
-  border: 1px solid var(--ink-dim);
-  transition:
-    background-color 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out);
+.sky--legalia {
+  background: var(--sky-legalia);
 }
 
-.magnetic-btn--ghost:hover {
-  background: rgba(237, 237, 242, 0.08);
-  border-color: var(--ink);
+.sky--precedentia {
+  background: var(--sky-precedentia);
 }
 
-/* ---------- StatCount ---------- */
-
-.stat-count {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+.sky--emmi {
+  background: var(--sky-emmi);
 }
 
-.stat-count__value {
-  font-family: var(--font-mono);
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-  font-weight: 500;
-  color: var(--ink);
-  line-height: 1;
+.sky--sun {
+  background: var(--sky-sun);
 }
 
-.stat-count__label {
-  color: var(--ink-dim);
+/* Poster-first WebGL slot (src/scenes/SceneSlot.tsx). Fills its positioned
+   parent; a page only sizes the box it sits in. */
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .magnetic-btn {
-    transition: none;
+.scene__poster,
+.scene__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Every *Canvas root: the live scene fades in over its poster instead of
+   popping. No reduced-motion gate needed — no canvas ever mounts then. */
+.scene-canvas__layer {
+  width: 100%;
+  height: 100%;
+  animation: scene-in 1.2s var(--ease) both;
+}
+
+.scene-canvas__layer canvas {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
   }
 }
 
-/* ---------- Section ---------- */
-
-.section {
-  padding-block: 6rem;
-  /* Clears the fixed .nav bar on an anchor jump (e.g. Nav's "servicii" link,
-   * `#servicii` from another page) so the section header doesn't land
-   * hidden underneath it — same fix, same value as legal.css's h2 rule for
-   * the TOC's own anchor jumps. */
-  scroll-margin-top: 6rem;
-  /* Skips layout/paint for this section's subtree while it's far off-screen
-   * — cheaper initial render on every page that uses <Section>. Safe with
-   * respect to the one `pin:` ScrollTrigger in this codebase
-   * (ProductShowcase's `.showcase`, home.css): every `.section` on the home
-   * page renders *after* `.showcase` in document order, and that pin's
-   * start/end are computed from its own trigger (itself, `top top` /
-   * `bottom bottom`) — nothing measures a `.section`'s position to place
-   * it. Do not add `content-visibility` to anything that sits *before* a
-   * pinned trigger without re-checking that same reasoning; content-
-   * visibility:auto's own off-screen size approximation could throw off a
-   * pin's start position if the pin's trigger measurement depends on that
-   * earlier element's real layout height. `auto 700px` is a rough guess for
-   * the very first (never-yet-rendered) estimate only — the `auto` keyword
-   * has the browser remember the section's real height after it first
-   * renders for real, so this number only matters before that. */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 700px;
+/* Galaxy writes dim glow with a high alpha, which darkens anything lighter
+   than black behind it; screened over its poster the stars can only add
+   light to the dusk. */
+.scene--screen .scene__canvas {
+  mix-blend-mode: screen;
 }
 
-.section__header {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+/* ------------------------------------------------------------------ arch
+   The true arch (radius = half the width) is the only container shape. */
+
+/* A quiet niche holding a little light, for the wall of a room. Position and
+   size it from the page: .arch is absolute. */
+.arch {
+  position: absolute;
+  display: block;
+  border-radius: 999vmax 999vmax 0 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--light) 30%, transparent) 0%,
+    color-mix(in oklab, var(--light) 13%, transparent) 42%,
+    transparent 100%
+  );
+  /* The wall's thickness: shade on the left jamb, light on the right. */
+  box-shadow:
+    inset 1.4vw 0 0 0 color-mix(in oklab, var(--shade) 70%, transparent),
+    inset -2px 0 0 0 color-mix(in oklab, var(--lit) 80%, transparent);
 }
 
-.section__line {
-  flex: 1;
-  height: 0;
-  border-top: 1px solid rgb(139 147 167 / 0.25);
-  transform-origin: left;
-}
-
-.section__title {
-  margin-bottom: 2rem;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 500;
-  color: var(--ink);
-}
-
-/* ---------- SpotlightCard ---------- */
-
-.spotlight-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
-}
-
-.spotlight-card {
+/* An arch-shaped window with something behind it (a sky, an image). */
+.arch-window {
   position: relative;
+  display: block;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 999vmax 999vmax 0 0;
+}
+
+.arch-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0.9rem 0.45rem 0 0 color-mix(in oklab, var(--shade) 70%, transparent),
+    inset -0.4rem 0.2rem 0 0 var(--lit);
+}
+
+/* The wall closes behind you as a curve, not a straight seam: a rise in the
+   next room's colour that overlaps the last stretch of the stage before it.
+   Only shown once the stage above is armed (it would cover in-flow content
+   otherwise). */
+.sill {
+  display: none;
+  position: relative;
+  z-index: 2;
+  height: 18vh;
+  margin-top: -18vh;
+  background: var(--sill, var(--ground));
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
+}
+
+.sill.is-armed {
+  display: block;
+}
+
+.sill--tall {
+  height: 20vh;
+  margin-top: -20vh;
+}
+
+/* ------------------------------------------------------------------ room
+   A section is a room: <Room> gives it the measure, the vertical rhythm and
+   the title conventions. Modifiers: --field (a band of the second wall tone),
+   --split (title left and sticky, content right). */
+
+.room {
+  position: relative;
+  padding-block: var(--room-y) var(--room-y-end);
+  scroll-margin-top: 5rem;
+}
+
+.room__label {
+  margin-bottom: 1.2rem;
+  color: var(--ink-2);
+}
+
+.room__intro {
+  margin-top: 1.6rem;
+}
+
+.room__body {
+  margin-top: var(--gap-y);
+}
+
+.room--center .room__head {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 2rem;
-  background:
-    radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgb(36 94 254 / 0.14), transparent 65%),
-    var(--bg-raise);
-  border: 1px solid rgb(139 147 167 / 0.15);
-  transition: border-color 0.3s;
+  align-items: center;
+  text-align: center;
 }
 
-.spotlight-card:hover {
-  border-color: rgb(31 205 255 / 0.4);
+.room--field {
+  isolation: isolate;
+  overflow: clip;
+  --field: color-mix(in oklab, var(--haze) 62%, var(--ground));
+  background: linear-gradient(180deg, var(--ground) 0%, var(--field) 22%, var(--field) 78%, var(--ground) 100%);
 }
 
-.spotlight-card__icon {
+.room--split > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.room--split .room__head {
+  position: sticky;
+  top: 6.5rem;
+}
+
+.room--split .room__body {
+  margin-top: 0;
+}
+
+/* A hairline list: rows separated by 1px lines, first and last closed. */
+.rows > * {
+  border-top: 1px solid var(--line);
+}
+
+.rows > *:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* ------------------------------------------------------------- room hero
+   A page's opening: one tall arch in the wall, a sky behind it, the title
+   hanging in the opening. <RoomHero> in src/components/RoomHero.tsx. */
+
+.room-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: min(100svh, 62rem);
+  overflow: clip;
+  background: var(--ground);
+  /* The opening. */
+  --a-w: min(62vw, 70rem);
+  --a-top: 6vh;
+}
+
+.room-hero__arch {
+  position: absolute;
+  left: calc(50% - var(--a-w) / 2);
+  top: var(--a-top);
+  bottom: 0;
+  z-index: -1;
+  width: var(--a-w);
+  overflow: hidden;
+  border-radius: 999vmax 999vmax 0 0;
+}
+
+/* The wall's thickness inside the opening, as on the colonnade's walls. */
+.room-hero__arch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(124deg, color-mix(in oklab, black 26%, transparent) 0%, transparent 40%);
+  box-shadow:
+    inset 1.15vw 0.6vw 0 0 var(--shade),
+    inset -1.15vw 0.6vw 0 0 var(--lit);
+}
+
+.room-hero__body {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  font-size: 1.25rem;
-  color: var(--brand-cyan);
+  padding: 7.5rem var(--pad) 5rem;
+  text-align: center;
 }
 
-.spotlight-card__title {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
+.room-hero__title {
+  max-width: 14em;
+  margin-top: 1.4rem;
+  font-size: var(--t-hero);
   font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.room-hero__intro {
+  margin-top: 1.8rem;
+}
+
+.room-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem 1.8rem;
+  margin-top: 2.1rem;
+}
+
+.room-hero__media {
+  width: 100%;
+  margin-top: clamp(2.5rem, 7vh, 4.5rem);
+}
+
+/* ----------------------------------------------------------------- stats */
+
+/* <StatCount>: a figure in the display serif over its hairline label. */
+.stat-count {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-count__value {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 200;
+  font-size: clamp(3.4rem, 8vw, 7rem);
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  white-space: nowrap;
+}
+
+.stat-count__label {
+  max-width: calc(22 * var(--ch));
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
   color: var(--ink);
 }
 
-.spotlight-card__text {
-  color: var(--ink-dim);
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
-/* ---------- Photo hover ----------
-   Calm replacement for the shader-distortion hover this codebase used to
-   run on faces (team/portfolio photography) — retired per explicit product
-   decision: warping a person's face on hover reads as a bug, not a flourish.
-   Wrap a photo in `.photo-hover`, give the img element inside no extra class:
-   overflow-hidden + rounded corners on the wrapper, a plain scale + brightness
-   lift on the image, pointer-only so touch never gets a stuck hover state. */
+/* ----------------------------------------------------------- photo hover
+   The only treatment a photograph of a person gets: a slow scale inside its
+   frame, pointer devices only. No shader, no distortion — an owner decision. */
 
 .photo-hover {
   position: relative;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 999vmax 999vmax 0 0;
 }
 
 .photo-hover img {
@@ -196,98 +511,69 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition:
-    transform 0.5s var(--ease-out),
-    filter 0.5s var(--ease-out);
+  transition: scale 1.2s var(--ease);
 }
 
 @media (hover: hover) {
   .photo-hover:hover img {
-    transform: scale(1.05);
-    filter: brightness(1.08);
+    scale: 1.05;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .photo-hover img {
-    transition: none;
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 860px) {
+  .sill {
+    height: 12vh;
+    margin-top: -12vh;
+  }
+
+  .arch {
+    box-shadow:
+      inset 3vw 0 0 0 color-mix(in oklab, var(--shade) 70%, transparent),
+      inset -2px 0 0 0 color-mix(in oklab, var(--lit) 80%, transparent);
+  }
+
+  .room--split > .wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .room--split .room__head {
+    position: static;
+  }
+
+  .room-hero {
+    --a-w: 86vw;
+    --a-top: 5.5rem;
+  }
+
+  .room-hero__arch::after {
+    box-shadow:
+      inset 2.4vw 1.2vw 0 0 var(--shade),
+      inset -2.4vw 1.2vw 0 0 var(--lit);
+  }
+
+  .room-hero__body {
+    padding: 8.5rem 1.5rem 4rem;
+  }
+
+  .room-hero__title {
+    font-size: clamp(1.9rem, 8.6vw, 2.9rem);
   }
 }
 
-/* ---------- Scenes ----------
-   `.scene-canvas` fills whatever box the page positions for it — SceneCanvas
-   sets `position: relative` inline, so sizing is all a page can hand it.
-   The `.scene-poster--*` gradients are each scene's still fallback: what the
-   'static' tier shows, what sits under a Canvas until its first frame paints,
-   and the backdrop the scene itself renders against. */
+/* --------------------------------------------------------------- gallery
+   The bending band (src/scenes/CircularGalleryBand.tsx). Give it a height
+   from the page. Drag it; the page's scroll pushes it too. */
 
-.scene-canvas,
-.scene-poster {
-  width: 100%;
-  height: 100%;
+.gallery-band {
+  position: relative;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
 }
 
-/* Every *Canvas's own root element: the live scene fades in over its poster
-   instead of popping. Covers the gap between "chunk resolved" and "first
-   WebGL frame painted", and it is what lets ProductShowcase swap a slide
-   from poster to canvas mid-scroll without a visible cut. No reduced-motion
-   gate is needed: under prefers-reduced-motion no canvas ever mounts. */
-.scene-canvas__layer {
-  animation: scene-fade-in 0.7s var(--ease-out) both;
-}
-
-@keyframes scene-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* AuroraBackground's poster: the 'static' tier's only frame, and what sits
-   under the OGL canvas until it paints. Echoes the aurora shader's own
-   shape — the fragment shader's `uv.y` term makes the glow brightest near
-   the top of the frame and fade to nothing near the bottom — in the same
-   deep/blue/cyan ramp as `AuroraCanvas`'s `BRAND_COLOR_STOPS`. */
-.scene-poster--hero {
-  background:
-    radial-gradient(120% 65% at 22% -6%, rgba(31, 205, 255, 0.4), transparent 58%),
-    radial-gradient(110% 60% at 78% 4%, rgba(36, 94, 254, 0.4), transparent 62%),
-    linear-gradient(180deg, rgba(28, 24, 144, 0.32) 0%, rgba(10, 15, 29, 0.4) 40%, #04060d 78%);
-}
-
-/* ConvergenceScene's poster: the exact background the legacy Emmi hero
-   painted behind #emmi-stage (`_legacy/emmi.html`) — Emmi's own vivid/soft/
-   light cyan palette over its near-black, not the blue hero poster
-   above (`.scene-poster--hero`). */
-.scene-poster--convergence {
-  background:
-    radial-gradient(ellipse 900px 700px at 10% 20%, rgba(8, 145, 178, 0.35), transparent 70%),
-    radial-gradient(ellipse 700px 800px at 80% 50%, rgba(103, 232, 249, 0.2), transparent 70%),
-    radial-gradient(ellipse 800px 600px at 50% 85%, rgba(6, 182, 212, 0.25), transparent 70%),
-    #09001b;
-}
-
-/* BeamsScene's poster: Legalia's palette (`_legacy/legalia.html`'s
-   `--lg-*`) as a row of soft vertical glows over the shared dark base, a
-   flat stand-in for the columns the real scene renders. */
-.scene-poster--beams {
-  background:
-    linear-gradient(180deg, rgba(89, 30, 243, 0.32), transparent 55%),
-    radial-gradient(ellipse 260px 900px at 20% 55%, rgba(135, 82, 250, 0.4), transparent 70%),
-    radial-gradient(ellipse 260px 900px at 50% 45%, rgba(205, 131, 255, 0.35), transparent 70%),
-    radial-gradient(ellipse 260px 900px at 80% 60%, rgba(89, 30, 243, 0.4), transparent 70%),
-    #04060d;
-}
-
-/* GalaxyScene's poster: Precedentia's palette (`_legacy/precedentia.html`'s
-   `--pr-*`) as a bright core fading through brand green into the indigo
-   accent, echoing the real scene's core-to-rim particle gradient. */
-.scene-poster--galaxy {
-  background:
-    radial-gradient(ellipse 420px 340px at 50% 45%, rgba(224, 255, 233, 0.45), transparent 60%),
-    radial-gradient(ellipse 800px 620px at 50% 50%, rgba(9, 225, 172, 0.28), transparent 70%),
-    radial-gradient(ellipse 1000px 800px at 50% 55%, rgba(61, 57, 204, 0.3), transparent 75%),
-    #04060d;
+.gallery-band .gallery-canvas {
+  animation-duration: 1.4s;
 }

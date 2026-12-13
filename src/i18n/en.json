@@ -26,7 +26,37 @@
     "operatedBy": "Operated by"
   },
   "legal": {
-    "toc": "On this page"
+    "toc": "Contents",
+    "version": {
+      "v1": "Version 1.0 · April 2026",
+      "v2": "Version 2.0 · October 2026"
+    },
+    "pages": {
+      "accessibility": {
+        "title": "Accessibility Statement",
+        "subtitle": "Reference standard: WCAG 2.1 level AA"
+      },
+      "ai-ethics": {
+        "title": "AI Ethics Statement",
+        "subtitle": "Ethical principles and the responsible use of AI"
+      },
+      "cookie-policy": {
+        "title": "Cookie Policy",
+        "subtitle": "Information on the use of cookies"
+      },
+      "esg": {
+        "title": "ESG Statement",
+        "subtitle": "Environmental, social, governance"
+      },
+      "privacy-policy": {
+        "title": "Privacy Policy",
+        "subtitle": "Personal data protection"
+      },
+      "terms-and-conditions": {
+        "title": "Terms & Conditions",
+        "subtitle": "Terms of use of the applexium.com website"
+      }
+    }
   },
   "cta": {
     "consult": "Schedule a Consultation",
@@ -34,50 +64,50 @@
   },
   "home": {
     "hero": {
-      "line1": "The AI agent already at work",
-      "line2": "in Moldova's public institutions.",
-      "line3": "And the lawyers who keep it compliant.",
-      "sub": "Applexium is a Chișinău-based software company building platforms, AI agents and SaaS products for institutions and businesses — delivered together with the legal and regulatory side: GDPR, the AI Act, compliance by design.",
+      "line1": "Technology for institutions",
+      "line2": "and businesses.",
+      "line3": "Legal side included.",
+      "sub": "Applexium is a software company based in Chișinău. We build web and mobile platforms, AI agents and SaaS products for public institutions and companies, together with the legal and regulatory work they call for.",
       "primary": "Schedule a Consultation",
-      "ghost": "Explore Services",
-      "scroll": "Scroll",
+      "ghost": "See what we have built",
       "trusted": "Trusted by"
     },
     "manifesto": {
-      "label": "MANIFESTO",
-      "text": "End-to-end IT development and regulatory advisory for digital products — from the platforms we build for ourselves to the systems we build for institutions and business."
+      "statement": "We write code and read law.",
+      "text": "The same team designs the platform, builds it and keeps it compliant, from architecture to the maintenance that follows launch."
     },
     "products": {
-      "label": "PRODUCTS",
       "cta": "Explore Product",
       "emmi": {
-        "label": "MULTI-CHANNEL CONVERSATIONAL AI",
+        "label": "Multi-channel conversational AI",
         "name": "Emmi",
-        "fact1": "Five channels: phone, website, Instagram, WhatsApp and Telegram",
-        "fact2": "Replies in under a second, 24/7, learning from your own documents",
-        "fact3": "Romanian and Russian, spoken natively, no accent"
+        "fact1": "Six channels: phone, website, Instagram, WhatsApp, Telegram and Messenger",
+        "fact2": "Answers 24/7, only from your documents",
+        "fact3": "Voice in Romanian, Russian and English; chat in Ukrainian too",
+        "line": "An AI agent that answers your customers on the phone, on your website and in messaging apps, only from your own documents."
       },
       "legalia": {
-        "label": "LEGAL EDUCATION PLATFORM",
+        "label": "Legal education platform",
         "name": "Legalia",
-        "fact1": "924 study topics across 105 legal disciplines",
-        "fact2": "11,154 quiz questions, with feedback that explains why",
-        "fact3": "Four full programs, on iOS and Android"
+        "fact1": "Over 640 study topics across more than 60 legal disciplines",
+        "fact2": "Over 12,000 test questions, with feedback that explains why",
+        "fact3": "Five programmes: INJ, Bar, Curricula, Business and Notary",
+        "line": "The app where law is learned topic by topic, with video lessons, podcasts and tests that explain why."
       },
       "precedentia": {
-        "label": "LEGAL SEARCH PLATFORM",
+        "label": "Legal search platform",
         "name": "Precedentia",
-        "fact1": "Over 275,000 decisions from Moldova and Romania",
-        "fact2": "Four courts: Supreme Court, Constitutional Court, ECHR and Romania's High Court",
-        "fact3": "AI search, in your own words"
-      }
+        "fact1": "Over 475,000 indexed decisions",
+        "fact2": "Four sources: Moldova’s Supreme Court and Constitutional Court, the ECtHR and, on request, Romania’s High Court",
+        "fact3": "Three ways to search: keyword, semantic and AI assistant",
+        "line": "Moldovan and ECtHR case law in one place, searchable in your own words."
+      },
+      "title": "Our products"
     },
     "services": {
-      "label": "SERVICES",
-      "title": "Our services & expertise",
       "web": {
         "title": "Web & mobile development",
-        "text": "Responsive, high-performance websites and apps — native and cross-platform, for iOS, Android and the web."
+        "text": "Responsive, high-performance websites and apps, native and cross-platform, for iOS, Android and the web."
       },
       "ai": {
         "title": "AI tools & conversational agents",
@@ -97,31 +127,17 @@
       },
       "advisory": {
         "title": "Legal & regulatory advisory",
-        "text": "Strategic guidance for digital products — from concept through launch, scaling and ESG reporting."
-      }
+        "text": "Strategic guidance for digital products, from concept through launch, scaling and ESG reporting."
+      },
+      "title": "What we build to order"
     },
     "portfolio": {
-      "label": "PORTFOLIO",
-      "title": "Client projects & implementations",
       "clients": "Clients and partners",
       "all": "See all projects",
-      "dareEu": {
-        "name": "DARE-EU",
-        "text": "Cross-border emergency response coordination platform"
-      },
-      "eurobridge": {
-        "name": "EUROBRIDGE UA MD",
-        "text": "Cross-border grant programme between Moldova and Ukraine"
-      },
-      "energiq": {
-        "name": "EnergiQ",
-        "text": "Energy solutions & services platform"
-      },
-      "caseCta": "Read the case study"
+      "caseCta": "Read the case study",
+      "title": "Delivered projects"
     },
     "stats": {
-      "label": "NUMBERS",
-      "title": "Our work, in numbers",
       "products": {
         "label": "own products in production"
       },
@@ -136,19 +152,18 @@
       "questions": {
         "suffix": ",000+",
         "label": "quiz questions in Legalia"
-      }
+      },
+      "title": "Our work, in numbers"
     },
     "faq": {
-      "label": "QUESTIONS",
-      "title": "What people ask most",
       "items": [
         {
           "q": "What does Applexium do?",
-          "a": "Applexium builds digital products and delivers them together with the legal work they require. In practice we do four things. We develop websites and web and mobile apps, native and cross-platform, for iOS, Android and the web. We deploy conversational AI agents — first of all Emmi, the AI agent by Applexium, which answers on the phone, on your website, and on Instagram, WhatsApp and Telegram from the client's own documents. We build SaaS and EdTech platforms such as Legalia (105 legal disciplines) and Precedentia (over 275,000 court decisions), plus the API integrations and maintenance after launch. And we provide legal and regulatory consulting: GDPR, AI Act, DORA and NIS2 compliance is handled from the architecture stage. We work with public institutions — the National Institute of Justice, CMDA, EU-funded cross-border cooperation programmes — and with private companies, in Romanian, English and Russian. The legal entity is SCALELAW SOLUTIONS SRL, IDNO 1025600064372, Chișinău."
+          "a": "Applexium builds digital products and delivers them together with the legal work they require. In practice we do four things. We develop websites and web and mobile apps, native and cross-platform, for iOS, Android and the web. We deploy conversational AI agents, first of all Emmi, the AI agent by Applexium, which answers on the phone, on your website, and on Instagram, WhatsApp, Telegram and Messenger from the client's own documents. We build SaaS and EdTech platforms such as Legalia (more than 60 legal disciplines) and Precedentia (over 475,000 indexed decisions), plus the API integrations and maintenance after launch. And we provide legal and regulatory consulting: GDPR, AI Act, DORA and NIS2 compliance is handled from the architecture stage. We work with public institutions (the National Institute of Justice, CMDA, EU-funded cross-border cooperation programmes) and with private companies, in Romanian, English and Russian. The legal entity is SCALELAW SOLUTIONS SRL, IDNO 1025600064372, Chișinău."
         },
         {
           "q": "Which products does Applexium own?",
-          "a": "Three: Emmi, the AI agent by Applexium, which answers on the phone, on your website, and on Instagram, WhatsApp and Telegram; Legalia, a legal-education platform with 105 disciplines and 924 study topics; and Precedentia, a case-law search engine for Moldova and Romania."
+          "a": "Three: Emmi, the AI agent by Applexium, which answers on the phone, on your website, and on Instagram, WhatsApp, Telegram and Messenger; Legalia, a legal-education platform with more than 60 disciplines and over 640 study topics; and Precedentia, a search engine across more than 475,000 decisions: Moldova’s Supreme Court and Constitutional Court, the ECtHR and, on request, Romania’s High Court."
         },
         {
           "q": "Who have you built platforms for?",
@@ -156,7 +171,7 @@
         },
         {
           "q": "Do you provide legal consulting as well as development?",
-          "a": "Yes. Applexium pairs software development with legal and regulatory consulting, and compliance is handled from the design stage rather than bolted on at the end."
+          "a": "Yes. Applexium pairs software development with legal and regulatory consulting, and compliance is handled from the design stage."
         },
         {
           "q": "Which languages do you work in?",
@@ -166,133 +181,193 @@
           "q": "Where is Applexium based and how do I get in touch?",
           "a": "In Chișinău, Republic of Moldova, at Mihai Viteazul 2a. Write to info@applexium.com or call +373 78 76 87 65. The legal entity is SCALELAW SOLUTIONS SRL, IDNO 1025600064372."
         }
-      ]
+      ],
+      "title": "What people ask most often"
     },
     "final": {
-      "label": "CONTACT",
-      "title": "Ready to Build Your Future?",
       "text": "Tell us about your project and our team will get back to you shortly.",
-      "button": "Schedule a Consultation"
+      "button": "Schedule a Consultation",
+      "title": "Tell us what you want to build."
     },
     "testimonials": {
       "label": "REFERENCES",
       "title": "What clients say"
+    },
+    "pillars": {
+      "products": {
+        "title": "Our own products",
+        "text": "Three products built and maintained by us, all in production: Legalia, Precedentia and Emmi."
+      },
+      "custom": {
+        "title": "Custom development",
+        "text": "Websites, mobile apps, SaaS platforms and integrations for public institutions, EU programmes and companies."
+      },
+      "legal": {
+        "title": "Regulation and compliance",
+        "text": "GDPR, the AI Act, DORA and NIS2, handled from the architecture stage."
+      },
+      "title": "Three things, one team"
+    },
+    "process": {
+      "steps": [
+        {
+          "title": "We understand",
+          "text": "We start from your problem and from the rules that apply to it."
+        },
+        {
+          "title": "We design",
+          "text": "Architecture and compliance are decided together, from the first stage."
+        },
+        {
+          "title": "We build",
+          "text": "Web, mobile, AI and integrations, in one team."
+        },
+        {
+          "title": "We launch and stay",
+          "text": "Technical support and ongoing maintenance after launch."
+        }
+      ],
+      "title": "From concept to launch"
+    },
+    "trust": {
+      "title": "Where the data lives and who can touch it"
     }
   },
   "emmi": {
     "hero": {
-      "label": "MULTI-CHANNEL CONVERSATIONAL AI",
-      "title": "One AI agent. Phone, website, and messaging.",
-      "sub": "Emmi, the AI agent by Applexium, answers for you on the phone, in your website chat, and on Instagram, WhatsApp and Telegram — 24/7, in Romanian and Russian (in chat, English and Ukrainian too). It learns from your documents and only says what's true — like a team member who never sleeps.",
-      "cta1": "Request a Demo",
-      "cta2": "Try Emmi Live"
+      "cta1": "Request a demo",
+      "cta2": "Try Emmi live",
+      "name": "Emmi",
+      "line": "An AI agent that answers your customers on the phone, on your website and in messaging apps, only from your own documents."
     },
     "channels": {
-      "label": "CHANNELS",
-      "title": "Built for every way your customers reach out",
-      "intro": "One agent, five channels — same knowledge, same persona, same quality.",
-      "phone": {
-        "title": "Voice (Phone)",
-        "text": "Answers your calls instantly, in the caller's language, with sub-second response times."
-      },
-      "web": {
-        "title": "Web Widget",
-        "text": "One line of code puts Emmi on your site — in your colors, with your voice."
-      },
-      "instagram": {
-        "title": "Instagram",
-        "text": "Replies to messages and comments on Instagram, with the same information as on the phone and your site."
-      },
-      "whatsapp": {
-        "title": "WhatsApp",
-        "text": "Picks up WhatsApp conversations with the same accuracy and the same answers as every other channel."
-      },
-      "telegram": {
-        "title": "Telegram",
-        "text": "Replies on Telegram instantly, in the customer's language, never contradicting the other channels."
+      "title": "Built for every way your customers reach you",
+      "intro": "One agent on every channel: the same knowledge, the same answers.",
+      "caption": "The Channels page of the Emmi dashboard.",
+      "items": {
+        "phone": {
+          "title": "Phone",
+          "text": "Answers calls around the clock, in Romanian, Russian or English, following the caller’s language."
+        },
+        "web": {
+          "title": "Website widget",
+          "text": "One line of code puts Emmi on your site, in your colours. Visitors type or talk right on the page."
+        },
+        "instagram": {
+          "title": "Instagram",
+          "text": "Replies to Instagram messages and comments, with the same information as on the phone and your site."
+        },
+        "whatsapp": {
+          "title": "WhatsApp",
+          "text": "Picks up written WhatsApp conversations, with the same answers as on every other channel."
+        },
+        "telegram": {
+          "title": "Telegram",
+          "text": "Replies in writing on Telegram, in the customer’s language."
+        },
+        "messenger": {
+          "title": "Messenger",
+          "text": "Replies to messages sent to your Facebook page."
+        }
       }
     },
     "capabilities": {
-      "label": "CAPABILITIES",
       "title": "What Emmi can do",
-      "item1": "Speaks your customers' language — flawless Romanian and Russian on the phone; in chat it also replies in English and Ukrainian.",
-      "item2": "Reasons before it answers — understands what's actually being asked, even when the question is vague or spread across several messages.",
-      "item3": "Hears you perfectly — understands speech in under half a second, with no awkward silence.",
-      "item4": "Pronounces everything right — company names, phone numbers and abbreviations, spoken clearly every time.",
-      "item5": "See everything at a glance — what customers ask, on which channels, in which languages, live in your dashboard.",
-      "item6": "Turns conversations into leads — captures the contact and what they need, ready for your team or your CRM.",
-      "item7": "A summary every Monday — what happened, what was asked most, what needs your attention."
+      "caption": "The Agents page of the Emmi dashboard.",
+      "items": [
+        {
+          "title": "Speaks your customers’ language",
+          "text": "On the phone it answers in Romanian, Russian and English; in chat, in Ukrainian as well."
+        },
+        {
+          "title": "Thinks before it answers",
+          "text": "It works out what is actually being asked, even when the question is vague or spread over several messages."
+        },
+        {
+          "title": "Listens in real time",
+          "text": "It follows speech as the caller talks."
+        },
+        {
+          "title": "Speaks clearly",
+          "text": "Company names, phone numbers and abbreviations, said clearly."
+        },
+        {
+          "title": "Everything in one dashboard",
+          "text": "What customers ask, on which channels and in which languages, in your dashboard."
+        },
+        {
+          "title": "Turns conversations into leads",
+          "text": "It records the contact and what the person is looking for, for your team or your CRM."
+        },
+        {
+          "title": "A summary every Monday",
+          "text": "What happened, what was asked most often and what needs your attention."
+        }
+      ]
     },
     "guarantees": {
-      "label": "GUARANTEES",
       "title": "What stands behind every answer",
-      "speed": {
-        "title": "Answers in Under a Second",
-        "text": "At the speed of a real conversation. The caller never waits in silence, and the chat never leaves anyone staring at a blank screen."
-      },
       "voice": {
-        "title": "A Voice That Sounds Human",
-        "text": "Warm and natural in Romanian and Russian, hard to tell from a real person — and it says company names, phone numbers and abbreviations correctly, every time."
+        "title": "A natural voice",
+        "text": "Warm and natural in Romanian, Russian and English, with company names, phone numbers and abbreviations said correctly."
       },
       "documents": {
-        "title": "Only From Your Documents",
-        "text": "Every answer is grounded in what you uploaded. When the answer is not there, Emmi says so and hands the conversation to your team instead of inventing one."
+        "title": "Only from your documents",
+        "text": "Every answer rests on what you uploaded. When the answer is not there, Emmi says so and hands the conversation to your team instead of inventing one."
       },
       "connections": {
-        "title": "Official Channel Connections",
-        "text": "Phone, website, Instagram, WhatsApp and Telegram are connected through each platform's own approved route — no workarounds that stop working overnight."
+        "title": "Official connections to every platform",
+        "text": "Phone, website, Instagram, WhatsApp, Telegram and Messenger are connected through each platform’s own approved route, with no workarounds that stop working overnight."
       },
       "memory": {
-        "title": "Smart Memory",
-        "text": "Your documents become Emmi's memory — it finds the right information instantly, in either language."
+        "title": "Finds the right passage",
+        "text": "Your documents become Emmi’s memory, and it finds the right passage in any of the languages it answers in."
       },
-      "hosting": {
-        "title": "Solid Foundation",
-        "text": "Hosted in the EU and built to run around the clock — no breaks, no downtime surprises."
+      "always": {
+        "title": "Answers 24/7",
+        "text": "On the phone, on your site and in messaging apps, at any hour, including outside working hours."
       }
     },
     "final": {
-      "label": "CONTACT",
-      "title": "Stop missing conversations. Start automating them.",
-      "text": "Talk to our team about deploying Emmi for your organisation — or open the widget on this page and chat with Emmi yourself.",
-      "cta1": "Request a Demo",
-      "cta2": "Open the Live Widget"
+      "title": "Talk to Emmi first, then to us.",
+      "text": "Open the widget on this page and ask Emmi a question. For your own organisation, ask our team for a demo.",
+      "cta1": "Request a demo",
+      "cta2": "Open the live widget"
     },
     "how": {
-      "label": "HOW IT WORKS",
-      "title": "How does Emmi work?",
-      "intro": "Emmi works in four steps — from your documents to the Monday-morning summary.",
+      "title": "How Emmi works",
+      "intro": "Four steps, from your documents to the Monday-morning summary.",
       "steps": [
-        "You upload your organisation's documents, web pages and links. They become Emmi's knowledge base, which your team edits from the dashboard, with a history of every change.",
-        "We connect the channels — your phone number, the website widget (one line of code), Instagram, WhatsApp and Telegram — through each platform's own official route.",
-        "Emmi answers 24/7 in under a second: on the phone in Romanian and Russian, and in chat in English and Ukrainian too. Every answer rests only on your documents; when the information is missing, Emmi says so and hands the conversation to a colleague.",
-        "In the dashboard you see conversations, leads and statistics by channel and language, and every Monday you get a summary. Data is hosted in the EU and isolated per client."
+        "You upload your organisation’s documents, web pages and links. They become Emmi’s knowledge base, which your team edits from the dashboard, with a history of every change.",
+        "We connect the channels: your phone number, the website widget (one line of code), Instagram, WhatsApp, Telegram and Messenger, through each platform’s own official route.",
+        "Emmi answers 24/7: on the phone in Romanian, Russian and English, and in chat in Ukrainian too. Every answer rests only on your documents; when the information is missing, Emmi says so and hands the conversation to a colleague.",
+        "In the dashboard you see conversations, leads and statistics by channel and language, and every Monday you get a summary. Each client’s data is isolated at database level."
       ],
-      "site": "Emmi accounts and the dashboard are created on the product's own site:"
+      "site": "Emmi accounts and the dashboard are created on the product’s own site:",
+      "caption": "The Knowledge page of the Emmi dashboard: indexed sources."
     },
     "faq": {
-      "label": "QUESTIONS",
       "title": "Frequently asked questions about Emmi",
       "items": [
         {
           "q": "What is Emmi?",
-          "a": "Emmi is the AI agent by Applexium: a single conversational assistant that answers on the phone, in your website chat and on Instagram, WhatsApp and Telegram, 24/7. It answers only from the documents your organisation uploads and hands the conversation to your team when it doesn't have the answer."
+          "a": "Emmi is the AI agent by Applexium: a single conversational assistant that answers on the phone, in your website chat and on Instagram, WhatsApp, Telegram and Messenger, 24/7. It answers only from the documents your organisation uploads and hands the conversation to your team when it does not have the answer."
         },
         {
           "q": "Which languages does Emmi speak?",
-          "a": "On the phone, Romanian and Russian, in a warm, natural voice. In chat it also replies in English and Ukrainian. The language is detected from each person's question."
+          "a": "On the phone, Romanian, Russian and English. In chat it also replies in Ukrainian. The language is detected from each person’s question."
         },
         {
-          "q": "What happens if Emmi doesn't know the answer?",
-          "a": "It says plainly that it doesn't have the information and hands the conversation to a colleague on your team instead of inventing one. The knowledge base can be extended from the dashboard at any time, so the answer is there next time."
+          "q": "What happens if Emmi doesn’t know the answer?",
+          "a": "It says plainly that it does not have the information and hands the conversation to a colleague on your team instead of inventing one. The knowledge base can be extended from the dashboard at any time, so the answer is there next time."
         },
         {
-          "q": "Where is the data stored?",
-          "a": "In the European Union. Each client's data is isolated at database level, the retention period for conversations is set per client, and on request we export or delete the data, in line with GDPR. We sign a data processing agreement (DPA) with every client who asks for one. The details are on the Trust & data page."
+          "q": "How is the data protected?",
+          "a": "Each client’s data is isolated at database level: no agent can see another client’s documents or conversations. We sign a data processing agreement (DPA) with every client who asks for one. The details are on the Trust & data page."
         },
         {
           "q": "How does Emmi get onto my website?",
-          "a": "Through the web widget: one line of code, in your site's colours. Phone, Instagram, WhatsApp and Telegram are connected through each platform's own official route."
+          "a": "Through the web widget: one line of code, in your site’s colours. Phone, Instagram, WhatsApp, Telegram and Messenger are connected through each platform’s own official route."
         },
         {
           "q": "Who already uses Emmi?",
@@ -303,244 +378,267 @@
           "a": "Yes. Open the widget on this page and talk to Emmi yourself, or request a demo for your organisation."
         }
       ]
+    },
+    "widget": {
+      "title": "On your site, in your colours",
+      "text": "In Widget studio you pick a starting style, your brand colour and the theme, and the live preview shows the chat as visitors will see it.",
+      "caption": "Widget studio, in the Emmi dashboard."
+    },
+    "dashboard": {
+      "demo": "Demo data"
     }
   },
   "legalia": {
     "hero": {
-      "label": "LEGAL EDUCATION PLATFORM",
-      "title": "Master law the way you learn best",
-      "sub": "Legalia is a legal-education app for Moldova, on iOS, Android and the web: 105 legal disciplines, 924 study topics — nearly every one with a podcast, video lesson and mind map — and 11,154 quiz questions, with feedback that explains why an answer is right. You don't memorise the law — you understand it.",
-      "cta1": "Contact Us",
-      "cta2": "See It in Action",
       "open": "Open Legalia",
-      "play": "Get it on Google Play"
-    },
-    "modules": {
-      "label": "MODULES",
-      "title": "One app, a complete law course",
-      "roadmap": {
-        "title": "A guided path per discipline",
-        "text": "Each of the 105 disciplines unfolds as a step-by-step path, Duolingo-style — complete a level to unlock the next, with your progress visible at a glance."
-      },
-      "multimedia": {
-        "title": "A full multimedia course",
-        "text": "Nearly all 924 topics ship with their own podcast, video lesson and mind map — a legal library most platforms simply don't have."
-      },
-      "quizzes": {
-        "title": "Quizzes that explain, not just grade",
-        "text": "Stuck on a question? Tap for a hint. Got it wrong? Legalia shows you the correct answer and the reasoning, often citing the exact article."
-      },
-      "gamification": {
-        "title": "XP and daily streaks",
-        "text": "Every completed quiz rewards XP and feeds your daily streak — small wins add up and unlock achievements that keep you coming back."
-      },
-      "leaderboard": {
-        "title": "Leaderboards and friend duels",
-        "text": "See how you rank globally, among friends, or by university — then challenge a classmate to a real-time quiz duel."
-      },
-      "progress": {
-        "title": "Progress analytics",
-        "text": "Track your accuracy, daily activity and strongest disciplines, so you always know what to revise next."
-      }
-    },
-    "preview": {
-      "label": "THE APP",
-      "title": "What Legalia looks like",
-      "roadmap": "The discipline roadmap, step by step",
-      "quiz": "A quiz answer, with explanation"
-    },
-    "audiences": {
-      "label": "WHO IT'S FOR",
-      "title": "A program for every stage",
-      "item1": "National Institute of Justice prep — 7 disciplines, the path to becoming a judge or prosecutor.",
-      "item2": "Bar & legal practice — 11 disciplines for future attorneys, from criminalistics to notarial and customs law.",
-      "item3": "University curriculum — the full law degree, 51 disciplines, from legal theory to procedure and human rights.",
-      "item4": "Business & corporate law — 36 modern disciplines: corporate structuring, FinTech, ESG, AI in business and international taxation."
+      "play": "Get it on Google Play",
+      "name": "Legalia",
+      "line": "The app where law is learned topic by topic, with video lessons, podcasts and tests that explain why.",
+      "appstore": "Download on the App Store"
     },
     "facts": {
-      "label": "NUMBERS",
-      "title": "A complete legal library",
+      "title": "How much there is in Legalia",
       "programs": {
-        "label": "complete learning programs"
+        "label": "learning programmes"
       },
       "disciplines": {
-        "label": "legal disciplines covered"
+        "label": "legal disciplines",
+        "suffix": "+"
       },
       "topics": {
-        "label": "study topics"
+        "label": "study topics",
+        "suffix": "+"
       },
       "questions": {
         "suffix": ",000+",
-        "label": "quiz questions"
+        "label": "test questions"
       }
     },
     "final": {
-      "label": "CONTACT",
-      "title": "Ready to learn law the smart way?",
-      "text": "Talk to our team about Legalia for your institution or university — or see below what the app looks like from the inside.",
-      "cta1": "Contact Us",
-      "cta2": "See the App"
+      "title": "Open Legalia and start with the first topic.",
+      "text": "The app is on the web, on Google Play and in the App Store. If you represent a university or an institution, write to us.",
+      "contact": "Contact us"
     },
     "faq": {
-      "label": "QUESTIONS",
       "title": "Frequently asked questions about Legalia",
       "items": [
         {
           "q": "How does Legalia work?",
-          "a": "You pick a program and work through each discipline as a step-by-step path: complete a level to unlock the next. Nearly every topic has a podcast, video lesson and mind map, and a quiz follows the study. When you get something wrong, Legalia shows you the correct answer and the reasoning, often citing the exact article. XP, daily streaks and progress statistics show you what is worth reviewing."
+          "a": "You pick a programme and work through each discipline as a step-by-step path: finish a level to unlock the next. Nearly nine topics in ten have a podcast, a video lesson and a mind map, and a test follows the study. When you get something wrong, Legalia shows the correct answer and the reasoning, often with the article of law. XP, daily streaks and progress statistics show you what is worth revising."
         },
         {
           "q": "Which exams and stages does Legalia prepare you for?",
-          "a": "It has four programs: preparation for the National Institute of Justice (7 disciplines), Bar and legal practice (11 disciplines), the undergraduate law curriculum (51 disciplines), and business and corporate law (36 disciplines)."
+          "a": "It has five programmes: preparation for admission to the National Institute of Justice (7 disciplines), Bar (12 disciplines), Curricula, the undergraduate law curriculum (27 disciplines), Business, covering business and corporate law (18 disciplines), and Notary (2 disciplines)."
         },
         {
           "q": "How much content does Legalia have?",
-          "a": "105 legal disciplines, 924 study topics and 11,154 quiz questions, each with feedback that explains why an answer is correct."
+          "a": "Over 60 legal disciplines, over 640 study topics and over 12,000 test questions, with feedback that explains why an answer is correct."
         },
         {
           "q": "Which devices can I use Legalia on?",
-          "a": "On the web at legalia.md, and in the mobile app for iOS and Android; the Android version is available on Google Play."
+          "a": "On the web at legalia.md, and in the mobile app for iOS and Android, from the App Store and Google Play."
         },
         {
           "q": "Can I study with my classmates?",
-          "a": "Yes. The leaderboard ranks you globally, among friends or by university, and you can challenge any classmate to a real-time quiz duel."
+          "a": "Yes. The leaderboard ranks you overall, among friends or by university, and you can challenge any classmate to a real-time test duel."
         },
         {
           "q": "Can a university or institution use Legalia?",
-          "a": "Yes. Write to us and we'll discuss Legalia for your institution or university."
+          "a": "Yes. Write to us and we will discuss Legalia for your institution or university."
+        }
+      ]
+    },
+    "path": {
+      "title": "One app, a complete law course",
+      "items": [
+        {
+          "title": "A guided path through each discipline",
+          "text": "Each discipline opens as a step-by-step path: finish a level to unlock the next, with your progress visible at a glance."
+        },
+        {
+          "title": "Podcast, video and mind map",
+          "text": "Nearly nine topics in ten come with their own podcast, video lesson and mind map, alongside the tests."
+        },
+        {
+          "title": "Tests that explain the answer",
+          "text": "When you are stuck, ask for a hint. When you get it wrong, Legalia shows the correct answer and the reasoning, often with the article of law."
+        }
+      ]
+    },
+    "habit": {
+      "title": "What brings you back the next day",
+      "items": [
+        {
+          "title": "XP and daily streaks",
+          "text": "Every finished test earns XP and keeps your daily streak going. Achievements unlock along the way."
+        },
+        {
+          "title": "Leaderboards and duels",
+          "text": "See where you stand overall, among friends or by university, and challenge a classmate to a real-time test duel."
+        },
+        {
+          "title": "Progress statistics",
+          "text": "Your accuracy, daily activity and strongest disciplines, so you know what is worth revising."
+        }
+      ]
+    },
+    "film": {
+      "title": "From the first screen to your study plan",
+      "text": "You choose what you are preparing for, your year of study and how many minutes a day you have. Legalia builds the plan: which disciplines, how many questions and in how many days.",
+      "caption": "Screen recording from the web app, no sound.",
+      "play": "Play the recording",
+      "pause": "Pause the recording"
+    },
+    "programs": {
+      "title": "A programme for every stage",
+      "items": [
+        {
+          "name": "INJ preparation",
+          "text": "7 disciplines for admission to the National Institute of Justice, the route to a career as a judge or prosecutor."
+        },
+        {
+          "name": "Bar",
+          "text": "12 disciplines for the Bar exam."
+        },
+        {
+          "name": "Curricula",
+          "text": "The undergraduate law curriculum, year by year: 27 disciplines and 475 topics."
+        },
+        {
+          "name": "Business",
+          "text": "18 disciplines in business and corporate law, among them corporate structuring, FinTech, ESG, AI in business and international taxation."
+        },
+        {
+          "name": "Notary",
+          "text": "2 disciplines and 62 topics for the notary admission contest."
         }
       ]
     }
   },
   "precedentia": {
     "hero": {
-      "label": "LEGAL SEARCH PLATFORM",
-      "title": "Intelligent search in Moldova and Romania's case law",
-      "sub": "Over 275,000 court decisions in one place — CSJ, Constitutional Court, ECHR, and Romania's High Court of Cassation. Search by keywords or simply describe your situation in your own words, and the AI finds the right cases in seconds.",
       "cta1": "Try Precedentia",
-      "cta2": "Learn More"
-    },
-    "about": {
-      "label": "CONCEPT",
-      "title": "Four courts, one search bar",
-      "text1": "Precedentia brings the case law of Moldova and Romania together in one place — four courts, one simple search bar. What used to take hours of digging through archives now takes seconds.",
-      "text2": "Search by keywords or describe your situation in your own words — the platform understands what you mean, not just what you type. The AI assistant answers legal questions with exact quotes from real decisions, and you can even attach a ruling to instantly find similar precedents.",
-      "text3": "All databases are automatically updated from official sources, ensuring practitioners always have access to the latest decisions."
+      "cta2": "See how the search works",
+      "name": "Precedentia",
+      "line": "Moldovan and ECtHR case law in one place, searchable in your own words."
     },
     "facts": {
-      "label": "NUMBERS",
-      "title": "The database in numbers",
       "decisions": {
         "suffix": ",000+",
-        "label": "decisions indexed"
+        "label": "indexed decisions"
       },
       "sources": {
         "label": "courts and official sources"
       },
       "modes": {
-        "label": "search modes"
-      }
-    },
-    "features": {
-      "label": "FEATURES",
-      "title": "Platform Features",
-      "keyword": {
-        "title": "Keyword search",
-        "text": "Type a few words and get matching decisions instantly, from all four courts at once."
-      },
-      "semantic": {
-        "title": "Search in your own words",
-        "text": "Describe the situation the way you'd tell it to a colleague — the AI understands the meaning and surfaces the most relevant cases first."
-      },
-      "assistant": {
-        "title": "AI legal assistant",
-        "text": "Ask a legal question and get an answer built on real decisions — with exact quotes, never invented."
-      },
-      "filters": {
-        "title": "Smart filters",
-        "text": "Narrow the results in one click: court, period, civil or criminal, and document type."
-      },
-      "sync": {
-        "title": "Always up to date",
-        "text": "New decisions arrive automatically from the official court sources — you never work with outdated information."
-      },
-      "attach": {
-        "title": "Attach a case, find precedents",
-        "text": "Upload a decision or paste its text — the AI reads it and finds similar precedents, ready for follow-up questions."
+        "label": "ways to search: keyword, semantic, AI assistant"
       }
     },
     "final": {
-      "label": "CONTACT",
-      "title": "Start Researching Smarter",
-      "text": "Over 275,000 decisions from Moldova and Romania, one search away. Find the precedent that matters for your case — in seconds, not hours.",
+      "title": "Find the precedent you need.",
+      "text": "Over 475,000 indexed decisions: Moldova’s courts and the ECtHR, with Romania’s High Court on request.",
       "cta1": "Try Precedentia",
-      "cta2": "Contact Us"
+      "cta2": "Contact us"
     },
     "faq": {
-      "label": "QUESTIONS",
       "title": "Frequently asked questions about Precedentia",
       "items": [
         {
           "q": "How does Precedentia work?",
-          "a": "You search by keywords or describe the situation in your own words, and the platform searches the decisions of all four courts at once. Filters narrow the results: court, period, civil or criminal, and document type. The AI assistant answers legal questions with exact quotes from real decisions, and if you upload a decision or paste its text, it finds similar precedents."
+          "a": "You search by keywords or describe the situation in your own words, and the platform searches the decisions of Moldova’s courts and the ECtHR; decisions of Romania’s High Court (ÎCCJ) are added on request. Filters narrow the results: court, period, civil or criminal, and document type. The AI assistant answers legal questions with quotes from real decisions, and if you upload a decision or paste its text, it looks for similar precedents."
         },
         {
           "q": "Which courts does Precedentia cover?",
-          "a": "Four: the Supreme Court of Justice and the Constitutional Court of the Republic of Moldova, the European Court of Human Rights (ECHR), and Romania's High Court of Cassation and Justice (ÎCCJ) — over 275,000 decisions in total."
+          "a": "Four: the Supreme Court of Justice and the Constitutional Court of the Republic of Moldova, the European Court of Human Rights (ECtHR), and Romania’s High Court of Cassation and Justice (ÎCCJ), whose decisions are included in a search on request. Over 475,000 indexed decisions in total."
         },
         {
           "q": "What is semantic search?",
-          "a": "Search by meaning, not just by exact words. You describe the situation the way you'd tell it to a colleague, and the AI understands what you mean and puts the most relevant cases first."
+          "a": "Search by meaning rather than by exact words. You describe the situation the way you would tell a colleague, and the platform understands what you mean and puts the most relevant cases first. It is available with a free account."
         },
         {
           "q": "Can the AI assistant invent decisions?",
-          "a": "No. The assistant's answers are built on real decisions from the database, with exact quotes, so you can check every statement against the text of the decision."
+          "a": "The assistant answers from real decisions in the database and cites its sources, so you can check every statement against the text of the decision."
         },
         {
           "q": "How up to date is the database?",
-          "a": "New decisions arrive automatically from the courts' official sources, so you always work with the latest published decisions."
+          "a": "New decisions arrive automatically from the courts’ official sources, so you work with the latest published decisions."
         },
         {
           "q": "Where can I use Precedentia?",
           "a": "Online at precedentia.md, straight from the browser."
         }
       ]
+    },
+    "search": {
+      "title": "From a few words to the text of the decision",
+      "steps": [
+        {
+          "title": "Write what you are looking for",
+          "text": "Type a few words, a case number or an article of law and get the matching decisions. Or describe the situation the way you would tell a colleague, and semantic search reads the meaning and puts the most relevant cases first."
+        },
+        {
+          "title": "Narrow the results",
+          "text": "Filter by court, period, civil or criminal, and document type. Each result shows the parties, the passage where your words appear, the articles cited and the outcome."
+        },
+        {
+          "title": "Read the decision",
+          "text": "The decision opens with the case details, the outcome and the full text. From there you can print it, copy the citation or go to the official source."
+        }
+      ]
+    },
+    "assistant": {
+      "title": "An assistant that answers with quotes from decisions",
+      "items": [
+        {
+          "title": "AI legal assistant",
+          "text": "Ask a legal question and get an answer built on real decisions from the database, with quotes you can check against the text."
+        },
+        {
+          "title": "Attach a decision, find precedents",
+          "text": "Upload a decision or paste its text. The assistant reads it and looks for similar precedents, and you can follow up with questions."
+        }
+      ]
+    },
+    "sources": {
+      "title": "Four courts, one search bar",
+      "text": "Precedentia brings together the decisions of Moldova’s Supreme Court of Justice and Constitutional Court and those of the European Court of Human Rights. Decisions of Romania’s High Court of Cassation and Justice are added to a search on request.",
+      "sync": "New decisions arrive automatically from the courts’ official sources, so you work with the latest published decisions.",
+      "note": "Of the total, over 241,000 are decisions of Romania’s High Court (ÎCCJ), included in a search on request."
     }
   },
   "team": {
-    "label": "TEAM",
-    "title": "Meet Our Team",
-    "intro": "The passionate minds behind Applexium, dedicated to building innovative digital solutions.",
+    "title": "Meet our team",
+    "intro": "The three people who run Applexium: strategy, technology and brand.",
     "viewProfile": "View profile",
     "mircea": {
       "name": "Mircea Ursu",
       "role": "CEO",
-      "text": "Leading the vision and strategy of Applexium, driving innovation and growth."
+      "text": "Leads Applexium's vision and strategy."
     },
     "nichita": {
       "name": "Nichita Griu",
       "role": "CTO",
-      "text": "Architecting the technical foundation and leading development of cutting-edge solutions."
+      "text": "Designs the technical foundation and leads product development."
     },
     "diana": {
       "name": "Diana Tatar",
       "role": "CMO",
-      "text": "Shaping the brand and marketing of Applexium — visual identity, campaigns, and AI-driven content."
+      "text": "Shapes Applexium's brand and marketing: visual identity, campaigns and content made with AI."
     }
   },
   "profile": {
-    "back": "Back to Team",
+    "back": "Back to team",
     "linkedin": "LinkedIn",
     "telegram": "Telegram",
     "facebook": "Facebook",
     "email": "Email",
     "phone": "Phone",
-    "website": "Website"
+    "website": "Website",
+    "others": "The rest of the team"
   },
   "profiles": {
     "mircea": {
       "hero": {
-        "status": "CEO & FOUNDER",
         "role": "Co-Founder & CEO",
         "location": "Chisinau, Moldova"
       },
@@ -549,7 +647,6 @@
         "degrees": "academic degrees"
       },
       "experience": {
-        "label": "EXPERIENCE",
         "title": "Professional path",
         "applexium": {
           "org": "Applexium",
@@ -577,11 +674,10 @@
         }
       },
       "education": {
-        "label": "EDUCATION",
         "title": "Academic background",
         "phd": {
-          "degree": "PHD Candidate",
-          "field": "Economics & Management"
+          "degree": "PhD candidate",
+          "field": "Economics and management"
         },
         "llm1": {
           "degree": "LL.M.",
@@ -589,21 +685,20 @@
         },
         "llm2": {
           "degree": "LL.M.",
-          "field": "Economic Law"
+          "field": "Economic law"
         },
         "llb": {
           "degree": "LL.B.",
-          "field": "Bachelor of Laws"
+          "field": "Bachelor of laws"
         }
       }
     },
     "nichita": {
       "hero": {
-        "status": "CTO & FOUNDER",
         "role": "Co-Founder & CTO",
         "location": "Chisinau, Moldova",
         "bio": {
-          "p1": "The engineer behind Applexium's products. Nichita leads the company's technology end-to-end — from mobile apps and real-time backends to applied AI — turning ideas into shipped products.",
+          "p1": "The engineer behind Applexium's products. Nichita leads the company's technology end to end: mobile apps, real-time backends and applied AI. He turns ideas into shipped products.",
           "p2": "He architected and built Legalia, a full legal-learning platform, and Emmi, a multi-channel conversational AI agent."
         }
       },
@@ -612,12 +707,11 @@
         "stack": "tech stack areas"
       },
       "products": {
-        "label": "PRODUCTS",
         "title": "Built at Applexium",
         "cta": "View product",
         "legalia": {
           "kicker": "Legal learning platform",
-          "text": "A mobile app that turns the entire law curriculum into a guided journey — 521 topics, 6,900+ questions, plus video lessons, podcasts and mind maps for nearly every topic, with gamified progress and friend duels.",
+          "text": "A mobile app that turns the entire law curriculum into a guided path: over 640 topics and over 12,000 questions, with video lessons, podcasts and mind maps for nearly every topic, gamified progress and duels between friends.",
           "tag1": "React Native",
           "tag2": "Expo",
           "tag3": "TypeScript",
@@ -625,33 +719,32 @@
         },
         "emmi": {
           "kicker": "Multi-channel AI agent",
-          "text": "A multi-channel conversational AI agent that answers questions in natural language across voice and chat — deployed as an embeddable widget and tuned for fast, accessible, 24/7 support.",
+          "text": "A multi-channel conversational AI agent that answers questions in natural language, by voice and chat. It ships as an embeddable widget and gives fast, accessible support around the clock.",
           "tag1": "AI / LLMs",
-          "tag2": "Voice & Chat",
+          "tag2": "Voice and chat",
           "tag3": "Realtime",
           "tag4": "Embeddable widget"
         }
       },
       "stack": {
-        "label": "TECHNOLOGIES",
-        "title": "Tech Stack",
+        "title": "Tech stack",
         "mobile": {
-          "heading": "Mobile & Frontend",
+          "heading": "Mobile and frontend",
           "item1": "React Native",
           "item2": "Expo",
           "item3": "React",
-          "item4": "HTML & CSS"
+          "item4": "HTML and CSS"
         },
         "backend": {
-          "heading": "Backend & Data",
+          "heading": "Backend and data",
           "item1": "Node.js",
           "item2": "Supabase",
           "item3": "PostgreSQL",
-          "item4": "REST & Realtime APIs"
+          "item4": "REST and realtime APIs"
         },
         "ai": {
-          "heading": "AI & Languages",
-          "item1": "AI Agents & LLMs",
+          "heading": "AI and languages",
+          "item1": "AI agents and LLMs",
           "item2": "Voice AI",
           "item3": "Python",
           "item4": "TypeScript / JavaScript"
@@ -659,18 +752,17 @@
         "tools": {
           "heading": "Tools",
           "item1": "Git",
-          "item2": "CI/CD & Deployment",
-          "item3": "App Store & Play Store"
+          "item2": "CI/CD and deployment",
+          "item3": "App Store and Play Store"
         }
       }
     },
     "diana": {
       "hero": {
-        "status": "CMO",
         "role": "Chief Marketing Officer",
         "location": "Chisinau, Moldova",
         "bio": {
-          "p1": "Diana leads marketing and brand at Applexium. A graphic designer and AI content creator, she has spent 6 years building visual identities and campaigns — 10+ brands developed and 200+ clients across branding, social media, editorial, and AI-generated content.",
+          "p1": "Diana leads marketing and brand at Applexium. A graphic designer and AI content creator, she has spent 6 years building visual identities and campaigns: 10+ brands developed and 200+ clients across branding, social media, editorial and AI-generated content.",
           "p2": "She also mentors the next generation of creators at Vector Academy."
         }
       },
@@ -680,32 +772,30 @@
         "clients": "clients"
       },
       "services": {
-        "label": "WHAT I DO",
         "title": "What I do",
         "branding": {
-          "title": "Branding & Visual Identity",
-          "text": "Visual systems with meaning, direction and authenticity — not just how a brand looks, but how it feels."
+          "title": "Branding and visual identity",
+          "text": "Visual systems with meaning, direction and authenticity that convey how a brand feels."
         },
         "social": {
-          "title": "Social Media",
+          "title": "Social media",
           "text": "Turning social pages into coherent visual spaces where every element builds a clear, memorable image."
         },
         "editorial": {
-          "title": "Editorial & Print",
+          "title": "Editorial and print",
           "text": "Clean, well-structured editorial and print layouts where text and visuals work together."
         },
         "campaigns": {
-          "title": "Visual Concepts & Campaigns",
+          "title": "Visual concepts and campaigns",
           "text": "From idea and creative direction to moodboards and clear implementation guides for campaigns."
         },
         "aiContent": {
-          "title": "AI Content Generation",
-          "text": "Static and video visual content created with AI — from creative concepts to campaign-ready assets."
+          "title": "AI content generation",
+          "text": "Static and video visual content created with AI, from creative concepts to campaign-ready assets."
         }
       },
       "work": {
-        "label": "PORTFOLIO",
-        "title": "Selected Work",
+        "title": "Selected work",
         "decoratii": {
           "title": "Decorații.md",
           "cat": "Urban decor · Rebranding"
@@ -723,12 +813,11 @@
           "cat": "Creative direction · Social + Print"
         },
         "vectorAcademy": {
-          "title": "Vector Academy — AI content",
+          "title": "Vector Academy: AI content",
           "cat": "Video · Static · Moodboards"
         }
       },
       "brands": {
-        "label": "WORKED WITH",
         "title": "Worked with",
         "item1": "Vector Academy",
         "item2": "Fine Digital",
@@ -741,95 +830,106 @@
     }
   },
   "projects": {
-    "label": "PORTFOLIO",
     "title": "Projects and case studies",
-    "intro": "The case studies describe what we built for public institutions and EU programmes, and how Emmi works in each of them. Below them, the other platforms delivered to clients.",
-    "viewProject": "View project",
+    "intro": "Eight websites and platforms in use today, for EU programmes, public institutions and companies. Each window shows the real site as it looks now. Three projects also have a case study.",
     "cases": {
       "dareEu": {
         "name": "DARE-EU",
         "text": "Cross-border emergency response coordination platform",
-        "tag": "EU Emergency Response Platform"
+        "tag": "EU emergency response platform"
       },
       "eurobridge": {
         "name": "EUROBRIDGE UA MD",
         "text": "Cross-border grant programme between Moldova and Ukraine",
-        "tag": "Cross-border Grant Programme"
+        "tag": "Cross-border grant programme"
       },
       "energiq": {
         "name": "EnergiQ",
-        "text": "Energy solutions & services platform",
-        "tag": "Energy Services Platform"
+        "text": "Presentation website for an energy engineering company with offices in Chișinău and Bucharest",
+        "tag": "Energy engineering"
       },
       "penitaDreptului": {
         "name": "Penița Dreptului",
         "text": "Legal blog on criminal procedure law and criminalistics",
-        "tag": "Legal Education"
+        "tag": "Legal education"
       },
       "cmda": {
         "name": "CMDA",
-        "text": "Municipal Center for Entrepreneurship Development",
-        "tag": "cmda.md"
+        "text": "Chișinău Municipal Centre for Entrepreneurship Development",
+        "tag": "Municipal support for entrepreneurs"
       },
       "startItPlanet": {
         "name": "StartIT Planet",
-        "text": "Educational tech platform for IT learning",
-        "tag": "Education Platform"
+        "text": "Landing page with trial-lesson sign-up for a programming and robotics school for children aged 7–17",
+        "tag": "Coding school for children"
       },
       "enverde": {
         "name": "Enverde",
         "text": "Trilingual website (RO, RU, EN) for a Moldovan land-clearing and woody-biomass processing company",
-        "tag": "Land Clearing & Biomass"
+        "tag": "Land clearing and biomass"
+      },
+      "inj": {
+        "name": "National Institute of Justice",
+        "text": "Emmi, the AI assistant on inj.md, the official site of the institute that trains judges and prosecutors",
+        "tag": "Justice · public institution"
       }
     },
-    "casesLabel": "Case studies",
-    "othersLabel": "Other delivered platforms"
+    "caseLink": "Read the case study",
+    "cursorSite": "Open the site",
+    "newTab": "opens in a new tab",
+    "outro": {
+      "title": "Show us your project.",
+      "text": "Tell us what you need built and our team will get back to you shortly.",
+      "button": "Book a consultation"
+    }
   },
   "contacts": {
-    "label": "CONTACT",
-    "title": "Let's Build the Future Together.",
-    "intro": "Reach out to our team for project inquiries, partnerships, or support. We're here to help you innovate and succeed.",
+    "title": "Tell us what you want to build.",
+    "intro": "A few lines about the project are enough. We reply to the email address you leave in the form.",
     "info": {
-      "emailLabel": "Email Us",
-      "phoneLabel": "Call Us",
-      "addressLabel": "Our Office"
+      "emailLabel": "Email",
+      "phoneLabel": "Phone",
+      "addressLabel": "Office"
     },
     "form": {
-      "heading": "Send Us a Message",
       "fullName": {
-        "label": "Full Name",
-        "placeholder": "John Doe"
+        "label": "Full name"
       },
       "email": {
-        "label": "Work Email",
+        "label": "Work email",
         "placeholder": "you@company.com"
       },
       "companyName": {
-        "label": "Company Name",
-        "optional": "(Optional)",
-        "placeholder": "Your Company Inc."
+        "label": "Company name",
+        "optional": "(optional)"
       },
       "message": {
         "label": "Message",
-        "placeholder": "Tell us about your project..."
+        "placeholder": "What you want to build, for whom and by when"
       },
-      "submit": "Send Message",
-      "sending": "Sending...",
-      "successTitle": "Message sent!",
-      "successText": "We'll get back to you soon at the email address you provided.",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "successTitle": "Your message has been sent.",
+      "successText": "We will reply soon, to the email address you gave.",
       "successReset": "Send another message",
-      "error": "Something went wrong. Redirecting you to send the message directly.",
+      "error": "The message could not be sent from here. Redirecting you to send it directly.",
       "consent": {
         "before": "I have read the ",
         "link": "Privacy Policy",
         "after": " and agree to the processing of my personal data (name, email, company, message) for the purpose of receiving a reply to this request. I can withdraw my consent at any time by writing to info@applexium.com.",
         "note": "Controller: SCALELAW SOLUTIONS SRL (IDNO 1025600064372). Your message is delivered via Formspree (USA) and kept for up to 24 months. You have the right of access, rectification, erasure, restriction, portability and objection, and the right to lodge a complaint with the CNPDCP (datepersonale.md)."
+      },
+      "invalid": {
+        "fullName": "Enter your name.",
+        "email": "Enter a valid email address.",
+        "message": "Write your message.",
+        "consent": "Without this consent we cannot receive your message."
       }
     }
   },
   "cases": {
     "common": {
-      "label": "CASE STUDY",
+      "label": "Case study",
       "client": "Client",
       "sector": "Sector",
       "year": "Year",
@@ -837,22 +937,29 @@
       "built": "What we built",
       "results": "Results",
       "quote": "What the client says",
-      "visit": "Visit the platform",
+      "visit": "Website",
       "back": "All projects",
-      "ctaTitle": "Want a similar result for your institution?",
-      "ctaText": "Tell us which questions you receive from citizens or customers today, and we will show you how Emmi would answer them.",
-      "published": "Published"
+      "ctaTitle": "Tell us which questions your institution receives.",
+      "ctaText": "We will show you how Emmi would answer them, from your own documents.",
+      "published": "Published on",
+      "how": "How it works",
+      "captured": "Captured in",
+      "next": "Next case study",
+      "ctaButton": "Book a consultation"
     },
     "inj": {
       "client": "National Institute of Justice",
       "sector": "Justice · public institution",
-      "title": "One agent for thousands of enquiries, in three languages",
-      "summary": "INJ trains judges, prosecutors and the candidates for those roles, and receives thousands of questions from trainees, candidates and the public in Romanian, Russian and English. Emmi answers from the institute's official documents and hands over to the team whatever it cannot resolve on its own.",
+      "title": "One agent answering in three languages, from the institute’s official documents",
+      "summary": "INJ trains judges, prosecutors and the candidates for those roles, and receives questions from trainees, candidates and the public in Romanian, Russian and English. Emmi, embedded in the official site inj.md, answers from the institute’s documents and hands over to the team whatever it cannot resolve on its own.",
       "context": "An institute with initial and continuous training programmes, admission calendars and requirements that change from year to year. The same questions came back daily, in three languages, and every answer had to be exactly the one in the regulations.",
       "built": [
         "An Emmi agent that answers exclusively from INJ documents and regulations, never invented",
+        "The assistant is embedded in the institute’s official site, inj.md",
+        "A knowledge base maintained by the institute’s own team, with a history of every change"
+      ],
+      "how": [
         "Romanian, Russian and English, with the language detected from each person’s question",
-        "A knowledge base maintained by the institute’s own team, with a history of every change",
         "Hand-over of the conversation to a colleague whenever the answer is not in the documents",
         "A weekly report of the questions the agent could not answer, to fill the gaps in the base"
       ]
@@ -860,38 +967,44 @@
     "eurobridge": {
       "client": "EUroBRIDGE UA-MD",
       "sector": "EU cross-border cooperation programme",
-      "title": "The platform of a Moldova–Ukraine grant programme, with support in four languages",
-      "summary": "The cross-border cooperation programme between Moldova and Ukraine needed a platform for applicants from two countries and a point of contact that answers in each applicant’s language. Applexium built eurobridge-uamd.org and connected Emmi for questions in Romanian, Russian, English and Ukrainian.",
-      "context": "Applicants from two countries with questions about eligibility, deadlines and documents, in four languages. A small programme team that could neither answer everything in time nor afford a wrong answer.",
+      "title": "The platform of a Moldova–Ukraine grant programme, with support in three languages",
+      "summary": "The Moldova–Ukraine cross-border cooperation programme serves applicants from two countries with a small team. Applexium built the eurobridge-uamd.org platform, which holds the programme’s calls, applications and documents, and the Eurobridge Helpdesk, which runs on Emmi, answers in English, Romanian and Ukrainian.",
+      "context": "Applicants from two countries with questions about eligibility, deadlines and documents, in three languages. A small programme team that could neither answer everything in time nor afford a wrong answer.",
       "built": [
-        "The programme platform, with its documents, announcements and pages in several languages",
-        "Emmi on the site for applicants’ questions, in Romanian, Russian, English and Ukrainian",
-        "Answers only from the programme’s official guides and documents",
+        "The programme platform, with its calls for proposals, news and documents, in English, Romanian and Ukrainian",
+        "Accounts for applicants and separate access for the managing authority",
+        "Eurobridge Helpdesk: Emmi connected on the site for applicants’ questions"
+      ],
+      "how": [
+        "Answers in English, Romanian or Ukrainian, only from the programme’s official guides and documents",
+        "The helpdesk opens only after the visitor gives consent",
         "Hand-over to the programme team for the cases that need a decision"
       ]
     },
     "cmda": {
       "client": "Chișinău Municipal Centre for Entrepreneurship Development",
       "sector": "Municipal administration · entrepreneurship",
-      "title": "A municipal site that answers entrepreneurs instead of just informing them",
+      "title": "A municipal website that answers entrepreneurs’ questions",
       "summary": "CMDA supports Chișinău’s entrepreneurs with programmes, training and advice. Applexium built cmda.md, and Emmi answers entrepreneurs’ questions from the centre’s documents, in Romanian and Russian.",
       "context": "Programmes with their own criteria and deadlines, repeated questions about enrolment and eligibility, and a team that would rather work with entrepreneurs than answer the same e-mails.",
       "built": [
         "The institution’s site, cmda.md: programmes, events and resources for entrepreneurs",
         "Emmi on the site, in Romanian and Russian, answering from the centre’s documents and rules",
-        "A knowledge base the CMDA team updates on its own, from its own dashboard",
+        "A knowledge base the CMDA team updates on its own, from its own dashboard"
+      ],
+      "how": [
+        "The assistant loads only after the visitor accepts cookies",
         "Hand-over to one of the centre’s advisers when a question needs a conversation"
       ]
     }
   },
   "trust": {
-    "label": "TRUST & DATA",
     "title": "Where the data lives and who can touch it",
-    "intro": "Everything below applies to Emmi, Legalia and Precedentia, and to the platforms we build for clients. No vendor names: we describe what happens to the data, not what the infrastructure is made of.",
+    "intro": "This page describes Emmi, our AI agent, as it works today: where data is processed, who can see it and what we can sign. For Legalia, Precedentia and custom-built platforms we answer the same questions on request.",
     "items": {
       "hosting": {
-        "title": "Hosted in the European Union",
-        "text": "Applications and databases are hosted in the European Union and built to run around the clock."
+        "title": "Where data is processed",
+        "text": "The Emmi platform is hosted in the European Union. Answer generation and voice processing go through providers in the United States, listed in the Privacy Policy together with the transfer safeguards."
       },
       "isolation": {
         "title": "Every client, separate",
@@ -902,16 +1015,16 @@
         "text": "Emmi answers only from the documents and links the client uploads. The knowledge base is edited by the client’s own team, with a history of every change: who, what and when."
       },
       "retention": {
-        "title": "Configurable retention, deletion on request",
-        "text": "How long conversations and recordings are kept is set per client. On request we export or delete the data, in line with GDPR."
+        "title": "Export and deletion on request",
+        "text": "From the dashboard, the client exports conversations and calls on its own. Exporting or deleting one person’s data is carried out by our team, at the client’s request."
       },
       "guardrails": {
         "title": "Protection at the door",
-        "text": "Incoming messages are screened for attempts to manipulate the agent (prompt injection), and personal data in conversations can be masked."
+        "text": "On written channels (chat and messaging), incoming messages are screened for attempts to manipulate the agent (prompt injection), and personal data can be masked. The filters do not apply to voice calls."
       },
       "channels": {
         "title": "Official connections, encrypted traffic",
-        "text": "Phone, website, Instagram, WhatsApp and Telegram are connected through each platform’s official interfaces, with traffic encrypted in transit."
+        "text": "Instagram, WhatsApp and Telegram are connected through each platform’s official interfaces, with traffic encrypted in transit. Incoming messages are verified by signature, and the channels’ access keys are stored encrypted."
       },
       "access": {
         "title": "Access controlled by the client",
@@ -924,23 +1037,24 @@
     },
     "compliance": {
       "title": "The compliance framework",
-      "text": "GDPR and the AI Act are handled at the architecture stage, not after launch, the same practice we offer clients as compliance-by-design consulting. The company’s public commitments:"
+      "text": "GDPR and the AI Act are handled at the architecture stage. It is the same practice we offer clients as compliance-by-design consulting. The company’s public commitments:"
     },
     "entity": {
       "title": "Who is accountable",
       "text": "The site and the products are operated by",
-      "contact": "For a DPA, security questionnaires or data requests:"
+      "contact": "For a DPA, security questionnaires or data requests:",
+      "address": "Address"
     },
     "cta": {
-      "title": "Have a security questionnaire to fill in?",
-      "text": "Send it over. We answer point by point, with the supporting documents.",
+      "title": "Send us your security questionnaire.",
+      "text": "We answer point by point, with the supporting documents.",
       "button": "Write to us"
-    }
+    },
+    "updated": "Updated on"
   },
   "notFound": {
-    "label": "404",
-    "title": "This page doesn’t exist",
-    "text": "The link may be old or mistyped. Here is where you can continue:",
+    "title": "This page does not exist",
+    "text": "Error 404: the link is old or the address was mistyped.",
     "home": "Home page",
     "products": "Products",
     "contact": "Contact",
@@ -951,5 +1065,8 @@
     "text": "We use no analytics or advertising cookies. The site keeps only data strictly necessary for it to work in your browser.",
     "link": "Cookie Policy",
     "ok": "Got it"
+  },
+  "sound": {
+    "label": "Sound"
   }
 }

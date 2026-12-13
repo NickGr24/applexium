@@ -3,6 +3,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { EmmiWidget, WIDGET_AGENT_ID, WIDGET_SRC } from '../src/components/EmmiWidget'
+import { holdStage } from '../src/motion/stage'
 
 declare global {
   // eslint-disable-next-line no-var
@@ -39,6 +40,17 @@ describe('EmmiWidget', () => {
     expect(script).not.toBeNull()
     expect(script!.dataset.agentId).toBe(WIDGET_AGENT_ID)
     expect(document.querySelectorAll(`script[src="${WIDGET_SRC}"]`).length).toBe(1)
+  })
+
+  it('waits for a move the visitor is watching before it injects the loader', async () => {
+    const release = holdStage()
+    await act(async () => root.render(<EmmiWidget />))
+    if (document.readyState !== 'complete') window.dispatchEvent(new Event('load'))
+    await wait(400)
+    expect(scriptTag(), 'the loader adds a node to <body>: a full layout, not during the arrival').toBeNull()
+
+    await act(async () => release())
+    expect(scriptTag()).not.toBeNull()
   })
 
   it('removes the loader and the FAB root on unmount', async () => {

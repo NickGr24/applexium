@@ -1,341 +1,315 @@
-/* Case-study pages (src/pages/cases/CasePage.tsx) and the case cards shared
-   by Home's portfolio section and /projects. Same register as the product
-   pages: dark ground, mono labels, one accent glow, cards only where a card
-   means "a separate object". */
+/* The case-study page (src/pages/cases/CasePage.tsx). The window itself is
+   <SiteWindow> (cases/site-window.css) and the ending is <Outro>; this file
+   is the page's own layout: the opening, the facts row, the story.
 
-/* ---------- Hero ---------- */
+   Everything stands on a twelve-column wall. The opening puts the title on
+   the left and the client's site in a window on the right, both on one
+   floor line, which the facts row then draws. */
 
-.case-hero {
-  padding-block: 9.5rem 4rem;
+/* --------------------------------------------------------------- opening */
+
+.cs-hero {
   display: grid;
-  gap: 2rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+  align-items: end;
+  padding-top: clamp(5.5rem, 12vh, 7.5rem);
 }
 
-.case-hero__back {
-  display: inline-flex;
+.cs-hero__text {
+  grid-column: 1 / 7;
+  padding-bottom: clamp(2rem, 6vh, 3.6rem);
+}
+
+.cs-hero__window {
+  grid-column: 7 / 13;
+}
+
+/* Where you are: the way back, then what kind of page this is. */
+.cs-hero__trail {
+  display: flex;
   align-items: center;
-  gap: 0.5rem;
-  color: var(--ink-dim);
-  text-decoration: none;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  gap: 0.9rem;
 }
 
-.case-hero__back:hover {
-  color: var(--ink);
+.cs-hero__trail > span::before {
+  content: '';
+  display: inline-block;
+  width: 1.6rem;
+  height: 1px;
+  margin-right: 0.9rem;
+  vertical-align: middle;
+  background: var(--line);
 }
 
-.case-hero__title {
-  font-family: var(--font-display);
+.cs-hero__title {
+  max-width: 15em;
+  margin-top: clamp(1.4rem, 4vh, 2.4rem);
+  font-size: clamp(2rem, 3.7vw, 3.7rem);
   font-weight: 500;
-  font-size: clamp(2rem, 4.6vw, 4.2rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  max-width: calc(22 * var(--display-ch));
+  letter-spacing: -0.035em;
+  line-height: 1.05;
   text-wrap: balance;
 }
 
-.case-hero__summary {
-  max-width: 62ch;
-  color: rgb(237 237 242 / 0.78);
-  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
-  line-height: 1.6;
+.cs-hero__summary {
+  max-width: calc(46 * var(--ch));
+  margin-top: 1.6rem;
 }
 
-/* Client / sector / year as one row of label-value pairs, not three cards. */
-.case-hero__facts {
+/* ----------------------------------------------------------------- facts
+   The floor line under the opening, and what stands on it. */
+
+.cs-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 1.5fr) minmax(0, 2.5fr);
+  gap: 1.5rem clamp(1rem, 2vw, 2rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.cs-facts li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 1.14rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.cs-facts a {
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------------- story
+   A part is its heading on the left, held while its text passes on the
+   right. */
+
+.cs-part {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+  align-items: start;
+  padding-top: clamp(5rem, 16vh, 10rem);
+}
+
+.cs-part__title {
+  position: sticky;
+  top: 6.5rem;
+  grid-column: 1 / 5;
+}
+
+.cs-part__body {
+  grid-column: 6 / 13;
+}
+
+.cs-context {
+  max-width: 26em;
+  font-size: clamp(1.45rem, 2.5vw, 2.35rem);
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+
+.cs-list li {
+  padding: 1.25rem 0;
+  font-size: clamp(1.12rem, 1.55vw, 1.4rem);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+/* A further capture between two parts: the window steps to one side of
+   the wall, then the other. */
+.cs-shot {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: clamp(5rem, 16vh, 10rem);
+}
+
+.cs-shot__window {
+  width: min(100%, 54rem);
+}
+
+.cs-shot--right {
+  align-items: flex-end;
+}
+
+.cs-shot--right figcaption {
+  width: min(100%, 54rem);
+}
+
+/* Results and the client's words. Rendered only once the client has
+   supplied them (src/site/cases.ts). */
+.cs-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 2.5rem clamp(1rem, 2vw, 2rem);
+}
+
+.cs-metrics li {
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-metrics__value {
+  font-size: clamp(3.4rem, 7vw, 6.4rem);
+  line-height: 0.92;
+}
+
+.cs-metrics__label {
+  max-width: calc(22 * var(--ch));
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.cs-quote p {
+  max-width: 24em;
+  font-size: clamp(1.45rem, 2.5vw, 2.35rem);
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+
+.cs-quote footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 1.6rem;
+  color: var(--ink-3);
+}
+
+.cs-quote footer b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------- end
+   When this was published, and the door to the next study. */
+
+.cs-end {
   display: flex;
   flex-wrap: wrap;
-  gap: 2.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(237, 237, 242, 0.1);
-  list-style: none;
-  margin: 0;
-  padding-left: 0;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: clamp(5rem, 16vh, 10rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
 }
 
-.case-hero__facts li {
-  display: grid;
-  gap: 0.35rem;
+.cs-next {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  max-width: 100%;
+  text-align: right;
 }
 
-.case-hero__facts .mono-label {
-  color: var(--ink-dim);
-}
-
-.case-hero__facts a {
-  color: var(--brand-cyan);
-  text-decoration: none;
-}
-
-.case-hero__facts a:hover {
-  text-decoration: underline;
-}
-
-/* ---------- Body ---------- */
-
-.case-body {
-  display: grid;
-  gap: 5rem;
-  padding-block: 2rem 6rem;
-}
-
-.case-block {
-  display: grid;
-  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
-  gap: 2rem 4rem;
-  align-items: start;
-}
-
-.case-block__title {
-  font-family: var(--font-display);
+.cs-next__name {
+  font-size: clamp(1.7rem, 3.3vw, 3.1rem);
   font-weight: 500;
-  font-size: 1.5rem;
-  letter-spacing: -0.01em;
-}
-
-.case-block__text {
-  max-width: 60ch;
-  color: rgb(237 237 242 / 0.8);
-  line-height: 1.65;
-}
-
-.case-block__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.9rem;
-  max-width: 62ch;
-}
-
-.case-block__list li {
-  display: grid;
-  grid-template-columns: 1.25rem 1fr;
-  gap: 0.75rem;
-  color: rgb(237 237 242 / 0.86);
-  line-height: 1.55;
-}
-
-.case-block__list li::before {
-  content: '';
-  height: 1px;
-  margin-top: 0.8em;
-  background: var(--brand-cyan);
-  opacity: 0.8;
-}
-
-/* Results: only rendered when the client supplied numbers. */
-.case-metrics {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 2rem 3rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.case-metrics__value {
-  font-family: var(--font-mono);
-  font-size: clamp(2.2rem, 4vw, 3.2rem);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  color: var(--ink);
-}
-
-.case-metrics__label {
-  display: block;
-  margin-top: 0.6rem;
-  color: var(--ink-dim);
-}
-
-/* Testimonial: a quotation, not a card. */
-.case-quote {
-  margin: 0;
-  max-width: 60ch;
-  display: grid;
-  gap: 1.25rem;
-}
-
-.case-quote p {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.3rem, 2vw, 1.8rem);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-.case-quote footer {
-  display: grid;
-  gap: 0.2rem;
-  color: var(--ink-dim);
-}
-
-.case-quote footer b {
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.case-cta {
-  display: grid;
-  gap: 1.25rem;
-  justify-items: start;
-  padding: 3rem 0 0;
-  border-top: 1px solid rgba(237, 237, 242, 0.1);
-}
-
-.case-cta__title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  letter-spacing: -0.015em;
-  max-width: calc(24 * var(--display-ch));
+  letter-spacing: -0.035em;
+  line-height: 1.05;
   text-wrap: balance;
+  transition: translate 0.8s var(--ease);
 }
 
-.case-cta__text {
-  max-width: 56ch;
-  color: rgb(237 237 242 / 0.78);
+.cs-next__name .swap {
+  display: inline-grid;
+  margin-left: 0.3em;
+  scale: 1.5;
 }
 
-@media (max-width: 720px) {
-  .case-hero {
-    padding-top: 7.5rem;
-  }
-  .case-block {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-  .case-body {
-    gap: 3.5rem;
+@media (hover: hover) {
+  .cs-next:hover .cs-next__name {
+    translate: -0.9rem 0;
   }
 }
 
-/* ---------- Case cards (Home portfolio + /projects) ---------- */
+/* ------------------------------------------------------------ responsive */
 
-.case-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: 1.25rem;
-}
+@media (max-width: 860px) {
+  /* The window comes first, under the way back: the text block dissolves
+     into the column so its parts can take their places around it. */
+  .cs-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 5.6rem;
+  }
 
-.case-card {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 1rem;
-  padding: 1.5rem;
-  border-radius: 18px;
-  background: rgba(237, 237, 242, 0.03);
-  border: 1px solid rgba(237, 237, 242, 0.08);
-  text-decoration: none;
-  color: inherit;
-  transition: border-color 0.3s var(--ease-out), background-color 0.3s var(--ease-out);
-}
+  .cs-hero__text {
+    display: contents;
+  }
 
-.case-card:hover {
-  border-color: rgba(31, 205, 255, 0.45);
-  background: rgba(237, 237, 242, 0.05);
-}
+  .cs-hero__trail {
+    order: 0;
+  }
 
-.case-card__head {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-}
+  .cs-hero__window {
+    order: 1;
+    width: 92%;
+    margin-top: 1.4rem;
+  }
 
-.case-card__logo {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 12px;
-  background: #f4f5f8;
-  overflow: hidden;
-  flex-shrink: 0;
-}
+  .cs-hero__title {
+    order: 2;
+    margin-top: 2rem;
+    font-size: clamp(1.75rem, 7.6vw, 2.4rem);
+  }
 
-.case-card__logo img {
-  width: 82%;
-  height: 82%;
-  object-fit: contain;
-}
+  .cs-hero__summary {
+    order: 3;
+    margin-top: 1.2rem;
+    padding-bottom: 2.2rem;
+  }
 
-/* Text fallback when a client has no logo file in the repo yet. */
-.case-card__logo--initials {
-  background: rgba(31, 205, 255, 0.12);
-  color: var(--brand-cyan);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-}
+  .cs-facts {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
 
-.case-card__client {
-  font-weight: 500;
-  line-height: 1.25;
-}
+  .cs-facts li {
+    font-size: 1.05rem;
+  }
 
-.case-card__sector {
-  display: block;
-  margin-top: 0.2rem;
-  color: var(--ink-dim);
-  font-size: 0.72rem;
-}
+  /* The site address never wraps; on the narrowest phones it gets the row. */
+  @media (max-width: 380px) {
+    .cs-facts li:last-child {
+      grid-column: 1 / -1;
+    }
+  }
 
-.case-card__title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.25rem;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
+  .cs-part {
+    display: block;
+    padding-top: 4rem;
+  }
 
-.case-card__cta {
-  color: var(--brand-cyan);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
+  .cs-part__title {
+    position: static;
+    margin-bottom: 1.4rem;
+  }
 
-/* ---------- Testimonials (Home) ---------- */
+  .cs-list li {
+    padding: 1.05rem 0;
+  }
 
-.testimonials {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: 2rem 3rem;
-}
+  .cs-shot {
+    margin-top: 4rem;
+  }
 
-.testimonial {
-  margin: 0;
-  display: grid;
-  gap: 1rem;
-}
+  .cs-end {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 4rem;
+  }
 
-.testimonial p {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.2rem;
-  line-height: 1.4;
-}
-
-.testimonial footer {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  color: var(--ink-dim);
-}
-
-.testimonial footer img {
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.testimonial footer b {
-  display: block;
-  color: var(--ink);
-  font-weight: 500;
+  .cs-next {
+    align-items: flex-start;
+    text-align: left;
+  }
 }

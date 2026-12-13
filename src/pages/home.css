@@ -1,704 +1,1540 @@
-/* Home page only — hero track, pinned product showcases, bento services,
-   client marquee, stats and the closing CTA. Shared chrome (nav, footer,
-   section header, spotlight cards, scene posters) lives in styles/*.css. */
+/* The home page's own layout — imported only by src/pages/Home.tsx.
+   Everything shared (type, pills, skies, arches, rooms, the corridor) lives
+   in src/styles/components.css and src/components/corridor.css; other pages
+   build from those, not from here.
 
-/* ---------- 1. Hero ---------- */
+   As everywhere: rules describe the settled, in-flow state; `.is-armed`
+   (set by React once motion is allowed) switches on the scroll-driven
+   layouts, and --p / --mx / --cp fall back to their settled values. */
 
-/* 140vh of scroll track for a 100vh stage: the aurora has no camera to fly,
-   so the extra 40vh is only there to give the headline room to dissolve —
-   see HeroSection's timeline, which stretches that dissolve across nearly
-   the whole track so the screen is never left bare before the manifesto
-   picks up. Under reduced motion the track collapses to a single screen
-   (bottom of this file) — no scrub runs, so there would be nothing to
-   scroll through. */
-.hero {
-  position: relative;
-  height: 140vh;
-}
+/* ------------------------------------------------------------------ hero */
 
-.hero__stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  /* svh where supported: on mobile Safari the collapsing toolbar changes vh
-     mid-scroll, which makes a sticky full-height stage jump. */
-  height: 100svh;
-  overflow: hidden;
-}
-
-.hero__scene {
-  position: absolute;
-  inset: 0;
-}
-
-/* Darkens the top (so the fixed nav keeps its contrast) and the bottom (so the
-   buttons sit on ink rather than on the water). Permanent — both jobs outlast
-   the copy. */
-.hero__scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgb(4 6 13 / 0.72), rgb(4 6 13 / 0) 28%),
-    radial-gradient(120% 70% at 50% 100%, rgb(4 6 13 / 0.8), rgb(4 6 13 / 0) 62%);
-}
-
-/* The copy's own backing: a soft pool over the middle of the frame, where the
-   doorway's light column runs up behind the subtitle. Separate from the scrim
-   above because it is scrubbed away with the copy — held for the whole track
-   it would flatten the deepest part of the flight, which is the one stretch
-   with no text on it to protect. */
-.hero__scrim--copy {
-  position: absolute;
-  inset: 0;
-  /* A band plus a pool, not a pool alone: a lone radial narrow enough to sit
-     behind the copy has an iso-line the eye can find, and on a phone — where
-     the ellipse is cut off by the viewport sides — it reads as a rectangle
-     behind the paragraph. The band carries most of the darkening and has no
-     lateral edge at all. */
-  background:
-    radial-gradient(58% 44% at 50% 47%, rgb(4 6 13 / 0.36), rgb(4 6 13 / 0) 82%),
-    linear-gradient(180deg, rgb(4 6 13 / 0) 6%, rgb(4 6 13 / 0.34) 44%, rgb(4 6 13 / 0) 84%);
-  will-change: opacity;
-}
-
-.hero__copy {
-  position: relative;
-  z-index: 1;
-  height: 100%;
+.hero__body,
+.hero__top,
+.hero__low {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 1.75rem;
+}
+
+.hero__body {
+  transform-style: preserve-3d;
+}
+
+/* --fo is how much of the type is still there as the camera passes it; the
+   corridor writes it, and without it the type is simply present. */
+.hero__top,
+.hero__low {
+  opacity: var(--fo, 1);
+}
+
+/* The sub copy and the call to action pull ahead of the headline as the
+   camera starts to pass, so it reaches them first. At rest (--fo = 1) they
+   share the headline's plane, which is what lets the flat still picture and
+   the armed 3D one coincide exactly. */
+.hero__low {
+  transform: translateZ(calc(96px * (1 - var(--fo, 1))));
 }
 
 .hero__title {
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-display);
+  font-size: var(--t-hero);
   font-weight: 500;
-  font-size: clamp(2.1rem, 5.8vw, 5.6rem);
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+/* Each line is its own mask; the padding keeps comma-below diacritics
+   inside it. The headline is one face throughout: its second sentence takes
+   its own line, nothing else sets it apart. */
+.line {
+  display: block;
+  overflow: hidden;
+  padding: 0.05em 0.14em 0.18em;
+  margin: -0.05em -0.14em -0.18em;
+}
+
+.line__in {
+  display: block;
   text-wrap: balance;
 }
 
-.hero__line {
-  display: block;
-  will-change: transform, opacity;
-}
-
 .hero__sub {
-  max-width: 48ch;
-  color: rgb(237 237 242 / 0.76);
-  font-size: clamp(1rem, 1.15vw, 1.15rem);
-  line-height: 1.6;
+  margin-top: 1.8rem;
+  max-width: calc(54 * var(--ch));
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+  text-wrap: pretty;
 }
 
-.hero__actions {
+.hero__cta {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 1.1rem 1.8rem;
+  margin-top: 2.1rem;
 }
 
-/* "Trusted by" strip under the CTAs: compact light plates, same language
-   as the portfolio marquee's chips but at a third of the size, so the
-   logos read as proof, not as a section. */
-.hero__trusted {
+.hero__trust {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.9rem;
-  margin-top: 0.75rem;
+  gap: 1rem;
+  padding: 0 var(--pad) 2.2rem;
+  /* Arrives after the headline has had the first frame to itself. */
+  animation: hero-rise 0.95s var(--ease) 0.5s both;
 }
 
-.hero__trusted-label {
-  color: rgb(237 237 242 / 0.5);
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
 }
 
 .hero__logos {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.6rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.hero__logo {
-  display: flex;
   align-items: center;
   justify-content: center;
-  height: 42px;
-  padding: 0 0.85rem;
-  border-radius: 10px;
-  background: rgba(244, 245, 248, 0.92);
+  gap: 1rem clamp(1.4rem, 3.4vw, 3.4rem);
 }
 
-.hero__logo img {
-  height: 20px;
+/* Quietened to one light tone so six different marks read as a row, not a
+   banner; an opaque white plate (EUROBRIDGE) turns black and drops out under
+   the overlay's screen blend. */
+.hero__logos img {
   width: auto;
-  max-width: 120px;
-  object-fit: contain;
+  height: 1.9rem;
+  filter: grayscale(1) invert(1) brightness(1.35);
+  opacity: 0.86;
 }
 
-.hero__logo--tall img {
-  height: 30px;
+/* The marks are blended as a group: the overlay is its own stacking context
+   (the corridor fades it), so a blend mode on an image inside it would only
+   blend against the overlay's empty backdrop. Screen drops black. */
+.hero .cor__overlay {
+  mix-blend-mode: screen;
 }
 
-@media (max-width: 640px) {
-  .hero__logo {
-    height: 36px;
-    padding: 0 0.65rem;
-  }
-  .hero__logo img {
-    height: 16px;
-    max-width: 96px;
-  }
-  .hero__logo--tall img {
-    height: 26px;
-  }
+.hero__logos .is-tall img {
+  height: 2.9rem;
 }
 
-.hero__scroll {
-  position: absolute;
-  bottom: 2.25rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: rgb(237 237 242 / 0.5);
+.hero__logos .is-wide img {
+  height: 2.6rem;
 }
 
-.hero__scroll::after {
-  content: '';
-  width: 1px;
-  height: 2rem;
-  background: linear-gradient(180deg, rgb(237 237 242 / 0.5), transparent);
-}
-
-/* ---------- 2. Manifesto ---------- */
-
+/* The statement at the far end of the corridor: one sentence at headline
+   scale, the next a size step down, in the same face. --cp is the walk's
+   progress; words go from faint to ink over its last third. Without it all
+   are ink. */
 .manifesto {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  padding-block: 11rem 9rem;
+  width: min(100%, 62vw);
+  text-align: left;
 }
 
 .manifesto__text {
-  max-width: calc(32 * var(--display-ch));
-  font-family: var(--font-display);
+  --w: calc((var(--cp, 1) - 0.6) * 3.3 * (var(--n) + 3));
+  font-size: clamp(2rem, 5vw, 5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+.manifesto__statement,
+.manifesto__rest {
+  display: block;
+}
+
+.manifesto__rest {
+  max-width: 30em;
+  margin-top: 0.9em;
+  font-size: 0.42em;
   font-weight: 400;
-  font-size: clamp(1.6rem, 3.4vw, 3rem);
-  line-height: 1.22;
   letter-spacing: -0.015em;
+  line-height: 1.32;
 }
 
-/* ---------- 3. Product showcases ---------- */
+.manifesto__text .w {
+  opacity: clamp(0.16, calc(var(--w) - var(--i)), 1);
+}
 
-/* Three screens of scroll for one pinned stage. GSAP pins `.showcase__stage`
-   with `pinSpacing: false` precisely because this height already exists. */
-.showcase {
+/* -------------------------------------------------------------- pillars
+   Three thresholds at three distances. As the row comes up, the camera
+   closes in: each opening grows to life-size and its haze clears. */
+
+.pil {
+  z-index: 2;
+  padding-block: clamp(1rem, 5vh, 4rem) clamp(4rem, 12vh, 9rem);
+  background: var(--ground);
+}
+
+.pil .room__body {
+  margin-top: clamp(3rem, 10vh, 6.5rem);
+}
+
+.pil__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 5vw, 5.5rem);
+  align-items: end;
+  /* How far the walk toward the doors has come. */
+  --near: clamp(0, calc(var(--p, 1) * 1.15), 1);
+}
+
+.door a {
+  display: block;
+}
+
+.door__arch {
   position: relative;
-  height: 300vh;
-  /* Same fix as .section in components.css: clears the fixed .nav bar when
-   * landing here via Nav's "produse" anchor link from another page. */
-  scroll-margin-top: 6rem;
+  display: block;
+  width: min(100%, 19rem);
+  aspect-ratio: 5 / 7;
+  overflow: hidden;
+  border-radius: 999vmax 999vmax 0 0;
+  transform-origin: 50% 100%;
+  scale: calc(var(--s0) + (1 - var(--s0)) * var(--near));
+  box-shadow: 0 1px 0 0 var(--line);
 }
 
-.showcase__stage {
-  /* Sticky, not GSAP-pinned: see the ScrollTrigger config in
-     ProductShowcase.tsx for why (each pin/unpin registered as a
-     full-viewport layout shift). Same mechanism as .hero__stage. */
+.door--0 {
+  --s0: 0.76;
+}
+
+.door--1 {
+  --s0: 0.9;
+}
+
+.door--2 {
+  --s0: 0.64;
+}
+
+.door__sky {
+  position: absolute;
+  inset: -9% 0;
+  translate: 0 calc((var(--near) - 0.5) * 9%);
+  transition: scale 1.2s var(--ease);
+}
+
+.door a:hover .door__sky {
+  scale: 1.06;
+}
+
+/* Jambs, and the haze of the distance still to walk. */
+.door__arch::before,
+.door__arch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.door__arch::before {
+  z-index: 1;
+  box-shadow:
+    inset 0.9rem 0.45rem 0 0 color-mix(in oklab, var(--shade) 70%, transparent),
+    inset -0.4rem 0.2rem 0 0 var(--lit);
+}
+
+.door__arch::after {
+  z-index: 2;
+  background: var(--fog);
+  opacity: calc((1 - var(--near)) * (1 - var(--s0)) * 2.2);
+}
+
+.door__body {
+  display: block;
+  padding-top: 1.5rem;
+}
+
+.door__title {
+  display: block;
+  font-size: var(--t-h3);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.door__title .swap {
+  margin-left: 0.2rem;
+}
+
+.door__text {
+  display: block;
+  max-width: calc(34 * var(--ch));
+  margin-top: 0.8rem;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------- products
+   One window per product. Settled: each window stands open, a full-height
+   room in normal flow. Armed: a 250vh track with a sticky stage, and the
+   arch opens across it from a window (--o: 0) to the whole wall (--o: 1). */
+
+.products {
+  scroll-margin-top: 2rem;
+}
+
+.products__head {
+  display: flex;
+  justify-content: center;
+  padding-block: clamp(3rem, 10vh, 7rem) clamp(2.5rem, 8vh, 5rem);
+  text-align: center;
+}
+
+.portal {
+  position: relative;
+  /* Window insets while closed. */
+  --wi: 33vw;
+  --ti: 13vh;
+  /* How far the arch has opened: 0 a window, 1 the whole wall. */
+  --o: clamp(0, calc((var(--p, 1) - 0.05) * 2), 1);
+  --c: calc(1 - var(--o));
+  /* Side and top insets of the opening. They end negative: the arch never
+     squares off into a card, it grows until its curve has left the viewport
+     (25vw past each side, 20vw above the top clears both corners). */
+  --s: calc(var(--c) * var(--wi) - var(--o) * 25vw);
+  --t: calc(var(--c) * var(--ti) - var(--o) * 20vw);
+  /* Progress for the copy's arrival, kept apart from --o so the facts and
+     the CTA can come in during the hold, after the arch has opened. */
+  --q: var(--p, 1);
+}
+
+/* A keyboard user can reach the CTA before scrolling the arch open; opening
+   it on focus keeps the focused control and its ring from being clipped. */
+.portal:has(:focus-visible) {
+  --o: 1;
+  --q: 1;
+}
+
+.portal__stage {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+.portal__open {
+  position: relative;
+  min-height: inherit;
+}
+
+/* Settled, a window is an arch standing open on the wall: a curved head, and
+   the next room's sill rising over its foot (hence the room under the copy). */
+.portal:not(.is-armed) .portal__stage {
+  border-radius: 50% 50% 0 0 / 16vh 16vh 0 0;
+}
+
+.portal:not(.is-armed) .pc {
+  padding-block: calc(6.2rem + 8vh) calc(2.8rem + 18vh);
+}
+
+.portal.is-armed {
+  height: 250vh;
+}
+
+.portal.is-armed .portal__stage {
   position: sticky;
   top: 0;
   height: 100vh;
   height: 100svh;
-  overflow: hidden;
+  min-height: 0;
 }
 
-.showcase__index {
-  position: absolute;
-  z-index: 3;
-  top: 6.5rem;
-  left: 0;
-  right: 0;
-}
-
-.showcase__slide {
+.portal.is-armed .portal__open {
   position: absolute;
   inset: 0;
+  min-height: 0;
+  /* The radius is always half the opening's width: a true arch throughout. */
+  clip-path: inset(var(--t) var(--s) 0 var(--s) round calc(50vw - var(--s)) calc(50vw - var(--s)) 0 0);
 }
 
-.showcase__scene {
-  position: absolute;
-  inset: 0;
+/* Emmi's threads run under the copy, in the lower third of the sky. */
+.portal--emmi .scene__canvas {
+  translate: 0 27%;
 }
 
-/* Reading side first: the copy sits left, so the scrim is heaviest there and
-   clears entirely on the right where the scene does the talking. */
-.showcase__scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgb(4 6 13 / 0.9) 0%, rgb(4 6 13 / 0.55) 46%, rgb(4 6 13 / 0) 78%),
-    linear-gradient(180deg, rgb(4 6 13 / 0.55), rgb(4 6 13 / 0) 26%);
+/* You are walking toward the window: what is behind it settles as you step
+   through. */
+.portal__sky {
+  scale: calc(1.2 - var(--o) * 0.2);
 }
 
-.showcase__panel {
+.pc {
   position: relative;
-  z-index: 2;
-  height: 100%;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  gap: 1.4rem;
-  will-change: transform;
+  min-height: inherit;
+  padding: 6.2rem var(--pad) 2.8rem;
+  text-align: center;
 }
 
-.showcase__label {
-  color: var(--brand-cyan);
-}
-
-.showcase__name {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(3rem, 8vw, 7rem);
-  line-height: 0.92;
-  letter-spacing: -0.03em;
-}
-
-.showcase__facts {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  max-width: 44ch;
-  color: rgb(237 237 242 / 0.74);
-  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
-  line-height: 1.5;
-}
-
-.showcase__facts li {
-  position: relative;
-  padding-left: 1.5rem;
-  /* Two-line facts otherwise strand a single word on the second line. */
-  text-wrap: pretty;
-}
-
-.showcase__facts li::before {
-  content: '';
+.portal.is-armed .pc {
   position: absolute;
-  left: 0;
-  top: 0.72em;
-  width: 0.6rem;
-  height: 1px;
-  background: var(--brand-cyan);
+  inset: 0;
+  min-height: 0;
 }
 
-/* ---------- 4. Services bento ---------- */
-
-.bento {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
-}
-
-/* 2-1-1 over 1-1-2: the two wide cards sit at opposite corners so the grid
-   reads as a bento rather than as a table with a merged cell. */
-.bento > :nth-child(1),
-.bento > :nth-child(6) {
-  grid-column: span 2;
-}
-
-.bento .spotlight-card__icon svg {
-  width: 24px;
-  height: 24px;
-}
-
-/* ---------- 5. Portfolio ---------- */
-
-.marquee {
-  position: relative;
-  overflow: hidden;
-  margin-bottom: 4rem;
-}
-
-/* Edge fades as two static overlays in the page colour, not a `mask-image`
-   on the container: a mask over a perpetually-animating child makes the GPU
-   re-composite the whole strip through an offscreen surface every frame,
-   which is the expensive path on integrated and phone GPUs. The ground
-   behind this section is flat --bg, so the result is pixel-identical. If
-   that ever stops being true (a gradient or a scene behind the portfolio),
-   these need to become a mask again. */
-.marquee::before,
-.marquee::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  bottom: 0;
-  width: 7%;
+/* The wall's double of the copy: seen around the window while it is closed. */
+.pc--wall {
   pointer-events: none;
 }
 
-.marquee::before {
-  left: 0;
-  background: linear-gradient(90deg, var(--bg), rgb(4 6 13 / 0));
+/* What the product is, above its name: the one label on this page that says
+   something the heading under it does not. */
+.pc__label {
+  font-weight: 400;
 }
 
-.marquee::after {
-  right: 0;
-  background: linear-gradient(270deg, var(--bg), rgb(4 6 13 / 0));
+.pc__name {
+  margin: 0.06em 0 0.1em;
+  font-size: var(--t-giant);
+  line-height: 0.95;
 }
 
-.marquee__track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 46s linear infinite;
+.pc__name a {
+  display: inline-block;
 }
 
-.marquee:hover .marquee__track,
-/* Set by ClientLogos' IntersectionObserver — see the note there for why an
-   off-screen "compositor-only" animation still costs main-thread time here. */
-.marquee--offscreen .marquee__track {
-  animation-play-state: paused;
+.pc__line {
+  max-width: calc(44 * var(--ch));
+  margin-bottom: 2rem;
+  font-size: var(--t-lead);
+  line-height: 1.4;
+  text-wrap: balance;
 }
 
-.marquee__row {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  /* Half the gap on each side, so the seam between the two passes spaces
-     exactly like every other gap and the loop point is invisible. */
-  padding-inline: 0.625rem;
-  margin: 0;
-  list-style: none;
-}
-
-/* Fixed height, variable width: every logo renders at the same visual
-   weight (the img's fixed height below), and the chip hugs it. A fixed
-   200px width + percentage max-height was the old scheme — but percentage
-   caps don't resolve inside an auto-sized grid track, so square marks
-   (CMDA, Penița) rendered at natural ratio and poured out of the chip. */
-.marquee__item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 88px;
-  min-width: 148px;
-  padding: 0 1.4rem;
-  border-radius: 14px;
-}
-
-.marquee__item--light {
-  background: rgb(255 255 255 / 0.9);
-}
-
-.marquee__item--dark {
-  background: rgb(20 26 44 / 0.95);
-  border: 1px solid rgb(237 237 242 / 0.1);
-}
-
-.marquee__item img {
-  height: 42px;
-  width: auto;
-  max-width: 240px;
-  object-fit: contain;
-}
-
-/* Square artwork (CMDA's seal carries its own internal whitespace, Penița's
-   feather is a lone mark): the wordmark height above shrinks them to a
-   speck, so they get more of the chip's height instead. */
-.marquee__item--tall img {
-  height: 64px;
-}
-
-@keyframes marquee-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.cases {
+.pc__facts {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  gap: 0 clamp(1.5rem, 3vw, 3rem);
+  width: 100%;
+  max-width: 68rem;
+  margin-bottom: 2.2rem;
+  text-align: left;
 }
 
-.case {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  color: inherit;
-  text-decoration: none;
+.pc__line,
+.pc__facts li,
+.pc .pill {
+  /* Arrive one after another once the arch is open (--q runs 0..1 across the
+     stage; without it everything is simply there). */
+  --a: clamp(0, calc((var(--q, 1) - var(--at, 0)) * 9), 1);
+  opacity: var(--a);
+  translate: 0 calc((1 - var(--a)) * 1.4rem);
 }
 
-/* A dark card with the logo floating on its own light chip, rather than one
-   big white plate: these are colour logos that need a light ground to stay
-   legible, but three full-bleed white rectangles would be the loudest thing
-   on the page. Same chip treatment as the marquee above. */
-.case__media {
+.pc__line {
+  --at: 0.34;
+}
+
+.pc__facts li:nth-child(1) {
+  --at: 0.43;
+}
+
+.pc__facts li:nth-child(2) {
+  --at: 0.51;
+}
+
+.pc__facts li:nth-child(3) {
+  --at: 0.59;
+}
+
+.pc .pill {
+  --at: 0.68;
+}
+
+.pc__facts li {
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  font-size: 1.02rem;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+/* The product's screens: a perspective scene inside the window. Each stands
+   at its own distance (--zf is how far back it starts while the arch is
+   still a window), closes in as the arch opens, and answers the pointer by
+   depth. Slots 0 and 2 are the near pair, 1 and 3 the far pair; a slot's
+   width depends on whether it holds a phone or a desktop capture. */
+.pc__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.pc--wall .pc__media {
+  display: none;
+}
+
+.pm {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  perspective-origin: 50% 44%;
+}
+
+.pm__item {
+  position: absolute;
+  width: var(--w-phone);
+  margin: 0;
+  overflow: hidden;
+  border-radius: clamp(0.7rem, 1.4vw, 1.4rem);
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ink) 16%, transparent),
+    0 1.8rem 3.2rem -1.4rem rgba(2, 4, 16, 0.55);
+  opacity: clamp(0, calc((var(--q, 1) - 0.1) * 5), 1);
+  transform: translate3d(
+    calc(var(--mx, 0) * var(--par) * 1px),
+    calc(var(--my, 0) * var(--par) * 0.6px),
+    calc(var(--c, 0) * var(--zf) * -1px)
+  );
+}
+
+/* A slot shows the head of a capture, cut to one of three shapes, so the
+   composition is the same whatever the files' own proportions are. */
+.pm__item[data-kind='phone'] {
+  aspect-ratio: 9 / 16;
+}
+
+.pm__item--1[data-kind='phone'],
+.pm__item--3[data-kind='phone'] {
+  aspect-ratio: 6 / 13;
+}
+
+.pm__item[data-kind='desktop'] {
+  width: var(--w-desk);
+  aspect-ratio: 16 / 10;
+  border-radius: clamp(0.4rem, 0.8vw, 0.8rem);
+}
+
+.pm__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* The far ones stand in a little haze. */
+.pm__item--1::after,
+.pm__item--3::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--fog) 26%, transparent);
+}
+
+.pm__item--0 {
+  left: 4vw;
+  top: 25vh;
+  --w-phone: 11.6vw;
+  --w-desk: 23vw;
+  --par: -24;
+  --zf: 640;
+}
+
+.pm__item--1 {
+  right: 18.6vw;
+  top: 10vh;
+  --w-phone: 7.6vw;
+  --w-desk: 15vw;
+  --par: -10;
+  --zf: 320;
+}
+
+.pm__item--2 {
+  right: 4vw;
+  top: 22vh;
+  --w-phone: 12.2vw;
+  --w-desk: 23vw;
+  --par: -26;
+  --zf: 720;
+}
+
+.pm__item--3 {
+  left: 17.8vw;
+  top: 11vh;
+  --w-phone: 7.2vw;
+  --w-desk: 14vw;
+  --par: -9;
+  --zf: 300;
+}
+
+/* A desktop capture in a near slot hangs lower, clear of the name. */
+.pm__item--0[data-kind='desktop'],
+.pm__item--2[data-kind='desktop'] {
+  top: 30vh;
+}
+
+/* ------------------------------------------------------------- services */
+
+.svc {
+  padding-block: clamp(6rem, 18vh, 12rem) clamp(2rem, 6vh, 4rem);
+}
+
+.svc__arch {
+  right: 6vw;
+  bottom: -4vh;
+  z-index: -1;
+  width: 26vw;
+  height: 78%;
+  translate: 0 calc((var(--p, 0.5) - 0.5) * -22vh);
+}
+
+.svc__list {
+  position: relative;
+}
+
+.svc__row {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hairlines are drawn, left to right, the first time the list comes into
+   view. `is-armed` is set by script, so without it they are simply there. */
+.svc__row::before,
+.svc__list::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: 0 50%;
+  transition: scale 1.5s var(--ease);
+  transition-delay: calc(var(--i, 6) * 90ms);
+}
+
+.svc__row::before {
+  top: 0;
+}
+
+.svc__list::after {
+  bottom: 0;
+}
+
+.svc__list.is-armed:not(.is-in) .svc__row::before,
+.svc__list.is-armed:not(.is-in)::after {
+  scale: 0 1;
+}
+
+.svc__cell {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 2rem;
+  align-items: baseline;
+  padding: clamp(1.4rem, 3.2vh, 2.3rem) var(--pad);
+}
+
+.svc__title {
+  font-size: clamp(1.5rem, 3.1vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.svc__text {
+  max-width: calc(44 * var(--ch));
+  color: var(--ink-3);
+}
+
+/* The ink echo: the same row again in inverted colours, wiped in from the
+   edge the pointer came through (the wipe is two opposite translations).
+   It exists only once the list is armed. */
+.svc__band {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(101%);
+  pointer-events: none;
+}
+
+.svc__list.is-armed .svc__band {
+  display: block;
+}
+
+.svc__band .svc__cell {
+  height: 100%;
+}
+
+.svc__band .svc__text {
+  color: color-mix(in oklab, var(--paper) 78%, transparent);
+}
+
+/* -------------------------------------------------------------- process
+   Four arches, each taller than the last, on one floor line. The order is
+   the information: each lights, and the line under it is drawn, as the row
+   crosses the viewport. */
+
+.proc__row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+}
+
+.step {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  /* 0 → 1 as the scroll reaches this step. */
+  --on: clamp(0, calc((var(--p, 1) - var(--i) * 0.2) * 5), 1);
+}
+
+.step__arch {
+  position: relative;
+  align-self: end;
+  display: grid;
+  place-items: start center;
+  width: min(78%, 12.5rem);
+  height: calc(8.5rem + var(--i) * 3.4rem);
+  overflow: hidden;
+  border-radius: 999vmax 999vmax 0 0;
+  /* Unlit, the opening is a shaded niche. */
+  background: linear-gradient(180deg, color-mix(in oklab, var(--haze) 70%, var(--ground)) 0%, var(--ground) 100%);
+}
+
+.step__arch::before,
+.step__arch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* Lit. */
+.step__arch::before {
+  background: linear-gradient(180deg, var(--lit) 0%, color-mix(in oklab, var(--lit) 55%, var(--light)) 100%);
+  opacity: var(--on);
+}
+
+/* The wall's thickness: shade on the left jamb, light on the right. */
+.step__arch::after {
+  box-shadow:
+    inset 0.75rem 0.4rem 0 0 color-mix(in oklab, var(--shade) 62%, transparent),
+    inset -0.3rem 0.15rem 0 0 var(--lit);
+}
+
+.step__num {
+  position: relative;
+  margin-top: 2.4rem;
+  font-size: clamp(2.6rem, 4.6vw, 4.4rem);
+  line-height: 1;
+  opacity: calc(0.32 + var(--on) * 0.68);
+}
+
+.step__body {
+  position: relative;
+  padding: 1.4rem 1.5rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.step__body::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto 0;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  scale: var(--on) 1;
+}
+
+.step__title {
+  font-size: clamp(1.4rem, 2.1vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.step__text {
+  max-width: calc(28 * var(--ch));
+  margin-top: 0.7rem;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* Unlit copy stays readable (the dimmest, --ink-2 at 0.72 on the wall, is
+   still above 4.5:1): the lighting is an emphasis, never a reveal. */
+.step__title,
+.step__text {
+  opacity: calc(0.72 + var(--on) * 0.28);
+}
+
+/* ------------------------------------------------------------ portfolio */
+
+.pf {
+  padding-bottom: clamp(3rem, 8vh, 6rem);
+  overflow: clip;
+}
+
+.pf .room__body {
+  margin-top: 0;
+}
+
+/* The bending band (CircularGalleryBand). */
+.pf__band {
+  height: clamp(24rem, 68vh, 42rem);
+  margin-top: clamp(1rem, 4vh, 3rem);
+}
+
+/* The same seven projects as text: the readable, linked version of the band,
+   and the whole of it where there is no WebGL or motion is reduced. */
+.pl {
+  margin-top: clamp(1.5rem, 5vh, 3.5rem);
+}
+
+.pl--alone {
+  margin-top: var(--gap-y);
+}
+
+.pl__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr) auto;
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+  align-items: center;
+  padding: 1.15rem 0;
+}
+
+.pl__logo {
   display: grid;
   place-items: center;
-  aspect-ratio: 16 / 9;
-  background: var(--bg-raise);
-  border: 1px solid rgb(139 147 167 / 0.15);
-  /* Registers this box as the img's query container: the cqw caps below
-     resolve against its width, unlike percentage max-height, which grid
-     silently drops when the track is auto-sized. */
-  container-type: inline-size;
+  width: 9.5rem;
+  height: 3.6rem;
+  border-radius: 999px;
+  background: var(--plate-light);
 }
 
-.case .case__media img {
+.pl__logo.is-dark {
+  background: var(--plate-dark);
+}
+
+.pl__logo img {
   width: auto;
-  height: auto;
-  max-width: 76cqw;
-  /* 34cqw ≈ 60% of the 16/9 box height — square marks stay a chip, not
-     a slab, while wide wordmarks never reach this cap. */
-  max-height: 34cqw;
+  max-width: 6.6rem;
+  height: 1.55rem;
   object-fit: contain;
-  padding: 0.9rem 1.1rem;
-  border-radius: 10px;
-  background: rgb(255 255 255 / 0.92);
 }
 
-.case__name {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
+.pl__logo.is-tall img {
+  height: 2.6rem;
+}
+
+.pl__name {
+  font-size: clamp(1.3rem, 2vw, 1.9rem);
   font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  transition: translate 0.8s var(--ease);
 }
 
-.case__text {
-  color: var(--ink-dim);
-  font-size: 0.92rem;
-  line-height: 1.55;
+.pl__row:hover .pl__name,
+.pl__row.is-active .pl__name {
+  translate: 0.9rem 0;
 }
 
-.cases__more {
+.pl__text {
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.pl__tag {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+
+/* The plate now at the centre of the band has its row marked. */
+.pl__row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  scale: 0 1;
+  transition: scale 0.9s var(--ease);
+}
+
+.pl__row:hover::before,
+.pl__row.is-active::before {
+  scale: 1 1;
+}
+
+.pf__more {
   display: flex;
   justify-content: center;
-  margin-top: 3rem;
+  margin-top: clamp(2.5rem, 7vh, 4.5rem);
 }
 
-/* ---------- 6. Stats ---------- */
-
-.stats {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  padding-block: 6rem;
-  /* Below-the-fold, after ProductShowcase's pinned .showcase in document
-   * order — safe to skip off-screen rendering, same reasoning as .section
-   * in components.css. */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 420px;
-}
-
-.stats__title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 500;
-}
-
-.stats__row {
+/* Client marks. Settled: one wrapped, centred row with every mark in view.
+   Armed: two rows drawn past each other by the scroll itself. Nothing loops. */
+.clients {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2.5rem 2rem;
-  padding-top: 3rem;
-  border-top: 1px solid rgb(139 147 167 / 0.2);
+  gap: 0.9rem;
+  margin-top: clamp(4rem, 11vh, 7rem);
 }
 
-/* ---------- 7. Closing CTA ---------- */
+.clients .label {
+  margin-bottom: 0.6rem;
+}
 
-/* Closes the loop with the hero: the same brand glow, seen from below the
-   horizon this time, with the global grain still sitting over both. */
-.final {
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  padding-inline: var(--pad);
+}
+
+.chips--b {
+  display: none;
+}
+
+.clients.is-armed .chips {
   position: relative;
-  min-height: 100vh;
+  left: 50%;
+  flex-wrap: nowrap;
+  width: max-content;
+  padding-inline: 0;
+}
+
+.clients.is-armed .chips--a {
+  translate: calc(-50% + (var(--p, 0.5) - 0.5) * -24%) 0;
+}
+
+.clients.is-armed .chips--b {
+  display: flex;
+  translate: calc(-50% + (var(--p, 0.5) - 0.5) * 24%) 0;
+}
+
+.chip {
   display: grid;
   place-items: center;
-  text-align: center;
-  overflow: hidden;
-  background:
-    radial-gradient(55% 42% at 50% 106%, rgb(31 205 255 / 0.22), transparent 68%),
-    radial-gradient(85% 62% at 50% 128%, rgb(36 94 254 / 0.34), transparent 72%),
-    var(--bg);
-  /* Last section on the page, well after ProductShowcase's pin — safe, same
-   * reasoning as .section in components.css. `min-height: 100vh` above
-   * already fixes this element's own size regardless of content-visibility,
-   * so there's no collapse risk here even before the `auto` estimate below
-   * is ever corrected. */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 100vh;
+  height: 4.6rem;
+  padding: 0 2.1rem;
+  border-radius: 999px;
+  background: var(--plate-light);
 }
 
-.final__inner {
+.chip img {
+  width: auto;
+  height: 2rem;
+}
+
+.chip.is-tall img {
+  height: 3.1rem;
+}
+
+.chip.is-dark {
+  background: var(--plate-dark);
+}
+
+/* Testimonials (rendered only once site/testimonials.ts has real quotes). */
+.quote {
+  padding-block: 2rem;
+}
+
+.quote p {
+  max-width: 30em;
+  font-size: var(--t-h3);
+  line-height: 1.25;
+}
+
+.quote footer {
+  margin-top: 1rem;
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------- stats
+   Four figures at four distances in one perspective scene: the far ones are
+   smaller and hazier, the near ones move more with the scroll and with the
+   pointer. */
+
+.stats {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(6rem, 18vh, 12rem) clamp(7rem, 22vh, 15rem);
+  overflow: clip;
+  /* A wash of light on a dark wall greys it out unless it is kept thin. */
+  --field: color-mix(in oklab, var(--light) 14%, var(--ground));
+  background: linear-gradient(180deg, var(--ground) 0%, var(--field) 35%, var(--field) 65%, var(--ground) 100%);
+}
+
+.stats__arch {
+  z-index: -1;
+}
+
+.stats__arch--1 {
+  left: 30vw;
+  top: 8%;
+  width: 26vw;
+  height: 100%;
+  translate: 0 calc((var(--p, 0.5) - 0.5) * -30vh);
+}
+
+.stats__arch--2 {
+  right: -3vw;
+  top: 40%;
+  width: 14vw;
+  height: 70%;
+  opacity: 0.8;
+  translate: 0 calc((var(--p, 0.5) - 0.5) * 26vh);
+}
+
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: clamp(2.5rem, 9vh, 6rem);
+  margin-top: clamp(3.5rem, 11vh, 7.5rem);
+  perspective: 1200px;
+  perspective-origin: 50% 40%;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  transform: translate3d(
+    calc(var(--mx, 0) * var(--par, 0) * 1px),
+    calc((var(--p, 0.5) - 0.5) * var(--k, 0) * 1vh + var(--my, 0) * var(--par, 0) * 0.6px),
+    var(--z, 0px)
+  );
+}
+
+.stat dd {
+  font-size: clamp(4.6rem, 13vw, 13rem);
+  line-height: 0.92;
+  white-space: nowrap;
+  color: color-mix(in oklab, var(--ink) var(--tone, 100%), var(--ground));
+}
+
+.stat dd .lean {
+  display: inline-block;
+  transform-origin: 0 100%;
+}
+
+.stat dt {
+  max-width: calc(22 * var(--ch));
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.stat--0 {
+  grid-area: 1 / 1 / auto / span 3;
+  --k: -6;
+  --z: -260px;
+  --par: 8;
+  --tone: 72%;
+}
+
+.stat--2 {
+  grid-area: 1 / 5 / auto / span 8;
+  --k: 14;
+  --z: 70px;
+  --par: -22;
+}
+
+.stat--1 {
+  grid-area: 2 / 3 / auto / span 3;
+  --k: 9;
+  --z: -40px;
+  --par: -8;
+  --tone: 90%;
+}
+
+.stat--3 {
+  grid-area: 2 / 6 / auto / span 7;
+  --k: -10;
+  --z: -150px;
+  --par: 4;
+  --tone: 80%;
+}
+
+/* ---------------------------------------------------------------- trust
+   A room in the wall's second tone, entered under one wide arch. */
+
+.trust {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(-6rem, -8vh, -3rem);
+  padding: clamp(8.5rem, 15vw, 16rem) var(--pad) clamp(9rem, 26vh, 15rem);
+  border-radius: 50vw 50vw 0 0;
+  background: var(--haze);
+}
+
+.trust__in {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
-  padding-block: 8rem;
+  max-width: 72rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.trust__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.6rem clamp(2rem, 6vw, 6rem);
+  margin: clamp(3rem, 8vh, 5rem) 0 clamp(3.5rem, 9vh, 6rem);
+  text-align: left;
+}
+
+.trust__item {
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+/* The right column hangs a step lower: a staggered pair, not a grid of cards. */
+.trust__item:nth-child(even) {
+  position: relative;
+  top: 2.6rem;
+}
+
+.trust__item h3 {
+  font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.trust__item p {
+  max-width: calc(46 * var(--ch));
+  margin-top: 0.7rem;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------------ faq */
+
+.faq-room {
+  padding-block: clamp(4rem, 12vh, 9rem) clamp(5rem, 14vh, 10rem);
+}
+
+/* ---------------------------------------------------------------- final
+   The last room, entered by the same walk: seen small through an arch ahead,
+   it grows until you are standing in it. */
+
+.final {
+  --len: 250vh;
+  --len-n: 230vh;
+  --a-w: 58vw;
+}
+
+.final__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .final__title {
-  max-width: calc(16 * var(--display-ch));
-  font-family: var(--font-display);
+  max-width: 11em;
+  font-size: clamp(2.5rem, 6.6vw, 5.8rem);
   font-weight: 500;
-  font-size: clamp(2.5rem, 6.5vw, 5.5rem);
+  letter-spacing: -0.04em;
   line-height: 1;
-  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .final__text {
-  max-width: 46ch;
-  color: var(--ink-dim);
-  line-height: 1.6;
+  max-width: calc(40 * var(--ch));
+  margin: 1.6rem 0 2.2rem;
+  font-size: 1.12rem;
+  color: var(--ink-3);
 }
 
-/* ---------- Responsive ---------- */
+/* ----------------------------------------------------------- responsive */
 
-@media (max-width: 900px) {
-  .bento {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 1100px) {
+  .pl__row {
+    grid-template-columns: 8rem minmax(0, 4fr) minmax(0, 6fr) auto;
   }
 
-  .cases {
-    grid-template-columns: repeat(2, 1fr);
+  .pl__logo {
+    width: 8rem;
   }
 
-  .stats__row {
-    grid-template-columns: repeat(2, 1fr);
+  .pl__tag {
+    display: none;
   }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 860px) {
+  /* The headline's line breaks on a phone must not depend on which face is
+     showing — a break that moves at the font swap moves the whole centred
+     block (CLS 0.055, measured 2026-12-13). Widths in em at this size,
+     fallback / Switzer: line one 10.85 / 11.03, line three 10.82 / 10.79.
+     - 7.9vw leaves line three room to stay on one line in both faces on
+       every phone from 344px up (at 8.1vw it fit at 390px by 0.3px).
+     - Line one sits right at the edge (it fit in the fallback and wrapped
+       in Switzer from 412px up), so on phones it is always broken in two:
+       the 10em cap below is narrower than the line in either face. */
+  .hero__title {
+    font-size: clamp(1.7rem, 7.9vw, 2.6rem);
+  }
+
+  @media (max-width: 640px) {
+    .hero__title .line:first-child .line__in {
+      max-inline-size: 10em;
+      margin-inline: auto;
+    }
+  }
+
+  .hero__sub {
+    margin-top: 1.2rem;
+    max-width: calc(34 * var(--ch));
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  .hero__cta {
+    margin-top: 1.4rem;
+    gap: 0.9rem 1.4rem;
+  }
+
+  .hero__low {
+    transform: translateZ(calc(52px * (1 - var(--fo, 1))));
+  }
+
+  .hero__trust {
+    gap: 0.7rem;
+    padding-bottom: 1.3rem;
+  }
+
+  /* A phone: the bottom 5rem belong to the sound switch and the Emmi FAB,
+     and a first-time visitor also has the cookie notice standing at
+     10.5–15rem. The logos sit above the first band; the headline block rides
+     higher so both calls to action clear the second. */
+  @media (max-width: 640px) {
+    .hero__trust {
+      padding-bottom: 5.3rem;
+    }
+
+    .hero__body {
+      translate: 0 -3.4rem;
+    }
+  }
+
+  .hero__logos {
+    gap: 0.6rem 1.3rem;
+  }
+
+  .hero__logos img {
+    height: 1.35rem;
+  }
+
+  .hero__logos .is-tall img {
+    height: 2.05rem;
+  }
+
+  .hero__logos .is-wide img {
+    height: 1.65rem;
+  }
+
   .manifesto {
-    padding-block: 7rem 5rem;
+    width: min(100%, 80vw);
   }
 
   .manifesto__text {
-    max-width: none;
+    font-size: clamp(1.9rem, 9vw, 3rem);
+    line-height: 1.06;
   }
 
-  .bento,
-  .cases {
+  .manifesto__rest {
+    font-size: 0.55em;
+  }
+
+  .pil__row {
     grid-template-columns: 1fr;
+    gap: 0;
   }
 
-  .bento > :nth-child(1),
-  .bento > :nth-child(6) {
-    grid-column: span 1;
+  .door a {
+    display: grid;
+    grid-template-columns: 5.6rem minmax(0, 1fr);
+    gap: 1.3rem;
+    align-items: end;
+    padding: 1.6rem 0;
+    border-top: 1px solid var(--line);
   }
 
-  .marquee__item {
-    height: 68px;
-    min-width: 116px;
-    padding: 0 1rem;
+  .door:last-child a {
+    border-bottom: 1px solid var(--line);
   }
 
-  .marquee__item img {
-    height: 32px;
-    max-width: 180px;
+  .door__arch {
+    width: 5.6rem;
   }
 
-  .marquee__item--tall img {
-    height: 48px;
+  .door__body {
+    padding: 0 0 0.2rem;
   }
 
-  /* Two columns at 390px leave ~160px per figure, and the mono digits'
-     shared advance width makes "275.000+" wider than that at the shared
-     clamp's floor — it pushed the whole document sideways. */
-  .stats .stat-count__value {
-    font-size: 1.9rem;
+  .portal {
+    --wi: 16vw;
+    --ti: 17vh;
   }
 
-  .showcase__index {
-    top: 5.5rem;
+  .portal.is-armed {
+    height: 230vh;
   }
 
-  .showcase__panel {
-    gap: 1.1rem;
-    /* Clear of the section index above and the scroll-out below. */
-    padding-block: 7rem 3rem;
+  .pc {
+    padding: 5.2rem var(--pad) 1.8rem;
   }
 
-  /* The copy runs the full width here, so the scrim can't clear to one
-     side the way it does on desktop — it veils the whole frame instead,
-     lightest through the middle where the scene has its own centre. */
-  .showcase__scrim {
-    background: linear-gradient(
-      180deg,
-      rgb(4 6 13 / 0.82),
-      rgb(4 6 13 / 0.5) 42%,
-      rgb(4 6 13 / 0.82)
-    );
+  .portal:not(.is-armed) .portal__stage {
+    border-radius: 50% 50% 0 0 / 7vh 7vh 0 0;
   }
 
-  .hero__copy {
-    gap: 1.4rem;
+  .portal:not(.is-armed) .pc {
+    padding-block: calc(5.2rem + 3vh) calc(1.8rem + 12vh);
   }
 
-  .hero__actions .magnetic-btn {
-    padding-inline: 1.5rem;
+  .pc__line {
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+  }
+
+  .pc__facts {
+    grid-template-columns: 1fr;
+    max-width: 26rem;
+    gap: 0.7rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .pc__facts li {
+    padding-top: 0.6rem;
+    font-size: 0.93rem;
+  }
+
+  /* On a phone the screens stand in a row between the name and the line. The
+     wall's double carries an empty slot of the same height, so the two names
+     stay registered. */
+  .pc__media,
+  .pc--wall .pc__media {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    display: block;
+    flex: none;
+    width: 100%;
+    height: 9.6rem;
+    margin: 0.1rem 0 1rem;
+  }
+
+  .pm {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    perspective: none;
+  }
+
+  .pm__item,
+  .pm__item[data-kind='desktop'] {
+    position: relative;
+    inset: auto;
+    flex: none;
+    width: auto;
+    --par: 0;
+    --zf: 0;
+  }
+
+  .pm__item[data-kind='phone'],
+  .pm__item--1[data-kind='phone'] {
+    height: 100%;
+    aspect-ratio: 9 / 16;
+  }
+
+  .pm__item[data-kind='desktop'] {
+    height: 52%;
+  }
+
+  .pm__item--3 {
+    display: none;
+  }
+
+  .svc__cell {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .svc__list.is-armed .svc__band {
+    display: none;
+  }
+
+  .svc__arch {
+    right: -14vw;
+    width: 54vw;
+    height: 46%;
+  }
+
+  .proc__row {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .step {
+    grid-row: auto;
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 1.2rem;
+    align-items: end;
+    padding-top: 1.6rem;
+    --on: clamp(0, calc((var(--p, 1) - var(--i) * 0.2) * 5), 1);
+  }
+
+  .step__arch {
+    width: 4.6rem;
+    height: calc(5.2rem + var(--i) * 1.1rem);
+  }
+
+  .step__num {
+    margin-top: 1.5rem;
+    font-size: 2rem;
+  }
+
+  .step__body {
+    padding: 0 0 0.9rem;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .step__body::before {
+    inset: auto 0 -1px 0;
+  }
+
+  .pf__band {
+    height: clamp(21rem, 56vh, 28rem);
+  }
+
+  .pl__row {
+    grid-template-columns: 6.4rem minmax(0, 1fr);
+    gap: 0.5rem 1.1rem;
+    padding: 1.1rem 0;
+  }
+
+  .pl__logo {
+    grid-row: span 2;
+    align-self: start;
+    width: 6.4rem;
+    height: 3rem;
+  }
+
+  .pl__logo img {
+    max-width: 4.6rem;
+    height: 1.25rem;
+  }
+
+  .pl__logo.is-tall img {
+    height: 2.1rem;
+  }
+
+  .pl__row .swap {
+    display: none;
+  }
+
+  .chip {
+    height: 3.6rem;
+    padding: 0 1.4rem;
+  }
+
+  .chip img {
+    height: 1.5rem;
+  }
+
+  .chip.is-tall img {
+    height: 2.3rem;
+  }
+
+  .clients.is-armed .chips--a {
+    translate: calc(-50% + (var(--p, 0.5) - 0.5) * -60%) 0;
+  }
+
+  .clients.is-armed .chips--b {
+    translate: calc(-50% + (var(--p, 0.5) - 0.5) * 60%) 0;
+  }
+
+  .stats__arch--1 {
+    left: 34vw;
+    width: 58vw;
+  }
+
+  .stats__arch--2 {
+    display: none;
+  }
+
+  /* On a phone the figures keep their distances as size and haze only: one
+     column, alternating sides, no perspective scene. */
+  .stats__grid {
+    grid-template-columns: 1fr;
+    row-gap: 2.6rem;
+    perspective: none;
+  }
+
+  .stat,
+  .stat--0,
+  .stat--1,
+  .stat--2,
+  .stat--3 {
+    grid-area: auto;
+    --k: 0;
+    --z: 0px;
+    --par: 0;
+  }
+
+  .stat dd {
+    font-size: clamp(4.4rem, 21vw, 8rem);
+  }
+
+  .stat--0 dd,
+  .stat--3 dd {
+    font-size: clamp(3.4rem, 16vw, 6rem);
+  }
+
+  .stat--1,
+  .stat--3 {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .trust {
+    padding-top: 8.5rem;
+  }
+
+  .trust__list {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .trust__item:nth-child(even) {
+    top: 0;
+  }
+
+  .final {
+    --a-w: 64vw;
   }
 }
 
-/* ---------- Reduced motion ----------
-   No dolly, no pin, no cross-fade: the hero becomes one still screen and the
-   three showcases become three ordinary stacked blocks, each still carrying
-   its own poster behind it. Done in CSS rather than by branching the markup
-   so the server output and the hydrated tree stay identical. */
-
 @media (prefers-reduced-motion: reduce) {
-  .hero {
-    height: 100vh;
-    height: 100svh;
-  }
-
-  .showcase {
-    height: auto;
-  }
-
-  .showcase__stage {
-    height: auto;
-    overflow: visible;
-  }
-
-  .showcase__index {
-    position: static;
-    padding-top: 6rem;
-  }
-
-  .showcase__slide {
-    position: relative;
-    inset: auto;
-    min-height: 72vh;
-  }
-
-  /* Nothing is moving and nothing is cross-fading, so the scrim only has to
-     keep the copy legible — it can stop flattening the poster behind it. */
-  .showcase__scrim {
-    background: linear-gradient(90deg, rgb(4 6 13 / 0.72) 0%, rgb(4 6 13 / 0.25) 58%, rgb(4 6 13 / 0) 84%);
-  }
-
-  .showcase__panel {
-    padding-block: 4.5rem;
-  }
-
-  .marquee {
-    overflow-x: auto;
-  }
-
-  .marquee__track {
+  .hero__trust {
     animation: none;
   }
 }

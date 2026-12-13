@@ -1,73 +1,97 @@
-import gsap from 'gsap'
 import { useEffect, useRef } from 'react'
+import { easeOut, gsap } from '../motion/gsap'
+import { FINE_POINTER, useMedia } from '../motion/useMedia'
 import { useReducedMotion } from '../motion/useReducedMotion'
 
 /**
- * Custom two-part cursor (dot + lagging ring). Rendering is gated on
- * useReducedMotion's SSR-safe snapshot (`true` until the client proves
- * otherwise), so the server and first client render both emit nothing —
- * no hydration mismatch. Coarse pointers (touch) are additionally filtered
- * in CSS via `@media (pointer: coarse)` and skipped here so no listeners are
- * attached on devices that will never fire mousemove.
+ * The site's one custom cursor: a dot and a trailing ring. Over anything
+ * interactive the ring grows; over an element with `data-cursor="word"` it
+ * becomes a disc carrying that word (always a translated string — pass
+ * `t(lang, …)`); `data-cursor-drag` shows the drag mark.
+ *
+ * Mounted once from SiteLayout. Fine pointers only and never under reduced
+ * motion — otherwise it renders nothing and the native cursor is left alone
+ * (the server renders nothing either, so there is no hydration mismatch).
  */
 export function Cursor() {
-  const dotRef = useRef<HTMLDivElement>(null)
-  const ringRef = useRef<HTMLDivElement>(null)
-  const reducedMotion = useReducedMotion()
+  const reduced = useReducedMotion()
+  const fine = useMedia(FINE_POINTER)
+  const root = useRef<HTMLDivElement>(null)
+  const dot = useRef<HTMLSpanElement>(null)
+  const ring = useRef<HTMLSpanElement>(null)
+  const label = useRef<HTMLSpanElement>(null)
+  const on = fine && !reduced
 
   useEffect(() => {
-    if (reducedMotion) return
-    if (matchMedia('(pointer: coarse)').matches) return
-
-    const dot = dotRef.current
-    const ring = ringRef.current
-    if (!dot || !ring) return
-
-    document.documentElement.classList.add('has-custom-cursor')
-    gsap.set([dot, ring], { xPercent: -50, yPercent: -50 })
-
-    const ringX = gsap.quickTo(ring, 'x', { duration: 0.15, ease: 'power3.out' })
-    const ringY = gsap.quickTo(ring, 'y', { duration: 0.15, ease: 'power3.out' })
-
-    const onMove = (e: MouseEvent) => {
-      gsap.set(dot, { x: e.clientX, y: e.clientY })
-      ringX(e.clientX)
-      ringY(e.clientY)
+    const el = root.current
+    if (!on || !el || !dot.current || !ring.current || !label.current) return
+    const html = document.documentElement
+    html.classList.add('has-cursor')
+    const dx = gsap.quickTo(dot.current, 'x', { duration: 0.12, ease: easeOut })
+    const dy = gsap.quickTo(dot.current, 'y', { duration: 0.12, ease: easeOut })
+    const rx = gsap.quickTo(ring.current, 'x', { duration: 0.55, ease: easeOut })
+    const ry = gsap.quickTo(ring.current, 'y', { duration: 0.55, ease: easeOut })
+    let seen = false
+    let state = ''
+    const text = label.current
+    const setState = (next: string, word = '') => {
+      if (next === state && (!word || text.textContent === word)) return
+      state = next
+      el.dataset.state = next
+      if (word) text.textContent = word
     }
-
-    const isInteractive = (target: EventTarget | null) =>
-      target instanceof Element && target.closest('a, button, [data-cursor]') != null
-
-    // Colors are the resolved hex of --brand-cyan / --ink-dim (tokens.css):
-    // GSAP's CSSPlugin animates borderColor by interpolating RGB channels,
-    // which needs a concrete value up front rather than an unresolved var().
-    const onOver = (e: MouseEvent) => {
-      if (isInteractive(e.target))
-        gsap.to(ring, { scale: 1.6, borderColor: '#1fcdff', duration: 0.3, ease: 'power3.out' })
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      if (!seen) {
+        seen = true
+        gsap.set([dot.current, ring.current], { x: e.clientX, y: e.clientY })
+        el.classList.add('is-on')
+      }
+      dx(e.clientX)
+      dy(e.clientY)
+      rx(e.clientX)
+      ry(e.clientY)
+      const target = e.target as Element | null
+      const worded = target?.closest<HTMLElement>('[data-cursor]')
+      if (worded?.dataset.cursor) return setState('word', worded.dataset.cursor)
+      if (target?.closest('[data-cursor-drag]')) return setState('drag')
+      if (target?.closest('a, button, [role="button"], summary, label, select')) return setState('link')
+      setState('')
     }
-    const onOut = (e: MouseEvent) => {
-      if (isInteractive(e.target))
-        gsap.to(ring, { scale: 1, borderColor: '#8b93a7', duration: 0.3, ease: 'power3.out' })
-    }
-
-    window.addEventListener('mousemove', onMove)
-    document.addEventListener('mouseover', onOver)
-    document.addEventListener('mouseout', onOut)
-
+    const onDown = () => el.classList.add('is-down')
+    const onUp = () => el.classList.remove('is-down')
+    const onLeave = () => el.classList.remove('is-on')
+    const onEnter = () => seen && el.classList.add('is-on')
+    window.addEventListener('pointermove', onMove, { passive: true })
+    window.addEventListener('pointerdown', onDown, { passive: true })
+    window.addEventListener('pointerup', onUp, { passive: true })
+    html.addEventListener('pointerleave', onLeave)
+    html.addEventListener('pointerenter', onEnter)
     return () => {
-      document.documentElement.classList.remove('has-custom-cursor')
-      window.removeEventListener('mousemove', onMove)
-      document.removeEventListener('mouseover', onOver)
-      document.removeEventListener('mouseout', onOut)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointerup', onUp)
+      html.removeEventListener('pointerleave', onLeave)
+      html.removeEventListener('pointerenter', onEnter)
+      html.classList.remove('has-cursor')
     }
-  }, [reducedMotion])
+  }, [on])
 
-  if (reducedMotion) return null
-
+  if (!on) return null
   return (
-    <>
-      <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
-      <div ref={ringRef} className="cursor-ring" aria-hidden="true" />
-    </>
+    <div className="cur" ref={root} aria-hidden="true">
+      <span className="cur__ring" ref={ring}>
+        <span className="cur__disc">
+          <span className="cur__word" ref={label} />
+          <span className="cur__drag">
+            <i />
+            <i />
+          </span>
+        </span>
+      </span>
+      <span className="cur__dot" ref={dot}>
+        <i />
+      </span>
+    </div>
   )
 }

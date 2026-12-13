@@ -1,44 +1,20 @@
 import { Color, Mesh, Program, Renderer, Triangle } from 'ogl'
 import { useEffect, useRef } from 'react'
+import { type Rgb, THREAD_COLOR } from '../site/palette'
 
-/* Emmi's background: a straight port of React Bits' `Threads`
- * (`reactbits get_component Threads`, Backgrounds category) — same
- * "ready-made component, not another hand-drawn scene" directive that put
- * OGL's `Aurora` behind the home hero (see `AuroraCanvas.tsx`'s own header
- * and `task-14b-aurora-report.md`). This one is a second, independent
- * verbatim port: the vertex/fragment shaders and the render loop's math
- * (Perlin2D noise, the per-line `lineFn` displacement/falloff, the additive
- * line-count loop in `mainImage`) are byte-for-byte from
- * `reactbits get_component_demo Threads`.
+/* React Bits — Backgrounds/Threads (OGL), a verbatim port: the shaders and
+ * the render loop's math are the original.
  *
  * What changed from the original:
  *  - TypeScript types.
- *  - `color` default is Emmi's own light-cyan glow (`#78e1fa`) instead of
- *    React Bits' demo white (`[1, 1, 1]`) — a recolor, not a shader edit:
- *    `uColor` was already a uniform the stock component exposed. That exact
- *    hex is not a new invention: it's `ConvergenceScene.tsx`'s own
- *    `CORE_COLOR`, the scene this one replaces — reused here so Emmi's
- *    "glowing cyan" identity survives the swap instead of drifting to a
- *    fresh, unvalidated tone. The page's own `--page-accent`
- *    (`#0891B2`, darker/more saturated) is what tints the rest of the UI;
- *    this lighter sibling is what actually reads as thin glowing lines
- *    against `#04060d` rather than muddy teal.
- *  - `dpr` is now a prop instead of left at OGL's `Renderer` default (no
- *    `dpr` key at all in the stock component, i.e. OGL's own default of 1 —
- *    no retina upscaling) — `ThreadsBackground` sets it from
- *    `graphicsTier()`, same pattern as `AuroraCanvas`.
+ *  - `color` defaults to the palette's thread colour (site/palette.ts); it
+ *    was already a uniform, so this is a recolour, not a shader edit. Pass a
+ *    MODULE CONSTANT if you override it: identity is an effect dependency.
+ *  - the canvas is declared premultiplied (see the Renderer call).
+ *  - `dpr` is a prop (OGL's default is 1).
  *  - `paused` is additive: the rAF chain stops rescheduling itself entirely
- *    while paused (same fix `AuroraCanvas` needed — `requestAnimationFrame`
- *    still fires, throttled, on a backgrounded/offscreen tab, and this
- *    scene can sit paused for most of a visit) and a second effect restarts
- *    it the instant `paused` flips back to false, without tearing down and
- *    rebuilding the WebGL context. Nothing about the shader or the noise
- *    math changes.
- * The cleanup this component tears down with (`cancelAnimationFrame`,
- * listener removal, canvas removal guarded by `.contains`,
- * `WEBGL_lose_context`) was already present in React Bits' own `Threads` —
- * unlike Aurora's original, which needed that guard added — so it's kept
- * verbatim here too.
+ *    while paused and a second effect restarts it the instant `paused` flips
+ *    back, without tearing down and rebuilding the WebGL context.
  */
 
 const VERT = `
@@ -158,15 +134,11 @@ void main() {
 }
 `
 
-/** `#78e1fa` normalized — see file header for why this exact hex (not the
- * page's own darker `--page-accent`) is the default. */
-const EMMI_THREAD_COLOR: [number, number, number] = [0.4706, 0.8824, 0.9804]
-
 export interface ThreadsCanvasProps {
   /** Normalized RGB triple (0..1 each), fed straight into `uColor` — the
    * stock component's own contract, not a hex string (unlike Aurora's
    * `colorStops`). */
-  color?: [number, number, number]
+  color?: Rgb
   amplitude?: number
   distance?: number
   enableMouseInteraction?: boolean
@@ -181,7 +153,7 @@ export interface ThreadsCanvasProps {
 }
 
 export function ThreadsCanvas({
-  color = EMMI_THREAD_COLOR,
+  color = THREAD_COLOR,
   amplitude = 1,
   distance = 0,
   enableMouseInteraction = false,
@@ -199,11 +171,14 @@ export function ThreadsCanvas({
     const container = containerRef.current
     if (!container) return
 
-    const renderer = new Renderer({ alpha: true, dpr })
+    // Declared premultiplied: the shader already writes colour × alpha, and
+    // OGL's default (straight alpha) multiplies it a second time on the page —
+    // invisible on black, a grey fringe over a coloured sky.
+    const renderer = new Renderer({ alpha: true, premultipliedAlpha: true, dpr })
     const gl = renderer.gl
     gl.clearColor(0, 0, 0, 0)
     gl.enable(gl.BLEND)
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
     container.appendChild(gl.canvas)
 
     const geometry = new Triangle(gl)

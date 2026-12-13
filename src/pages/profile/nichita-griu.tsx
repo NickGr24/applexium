@@ -1,23 +1,31 @@
 import { Link } from 'react-router-dom'
-import { RevealText } from '../../components/RevealText'
-import { Section } from '../../components/Section'
+import { ArchWindow } from '../../components/Arch'
+import { ArrowSwap } from '../../components/Pill'
+import { Reveal } from '../../components/RevealText'
+import { Room } from '../../components/Room'
 import { Seo } from '../../components/Seo'
 import { localePath, t, useLang } from '../../i18n'
+import { useScrollVar } from '../../motion/useScrollVar'
 import { personJsonLd } from '../../site/jsonld'
+import { media, mediaAlt } from '../../site/media'
 import { Profile } from './Profile'
 import './nichita-griu.css'
 
-/** The two products, ported from `_legacy/nichita-griu.html`'s
- * `.np-product-card` pair. `iconPlate`: Legalia's mark sits on the white
- * chip the legacy `.np-product-ico.legalia` background gave it; Emmi's own
- * avatar crop (already used circular on `emmi.tsx`'s hero) needs no plate. */
+/**
+ * The two products Nichita built, each shown by one real capture from the
+ * media manifest, standing in a window onto that product's sky: Legalia's
+ * learning path in the app, and Emmi's live widget in conversation. `shot`
+ * is the capture's file name without extension; if the manifest no longer
+ * lists it, the window simply shows its sky.
+ */
 const PRODUCTS = [
-  { id: 'legalia', name: 'Legalia', icon: '/legalia-icon-v2.png', iconPlate: true },
-  { id: 'emmi', name: 'Emmi', icon: '/emmi-avatar.webp', iconPlate: false },
+  { id: 'legalia', name: 'Legalia', shot: 'app-roadmap' },
+  { id: 'emmi', name: 'Emmi', shot: 'phone-widget-conversation' },
 ] as const
 
-/** Tech-stack groups, ported from the legacy `.np-stack-group` list — three
- * groups of 4 pills, one (Tools) of 3, same order and counts as the source. */
+const shotOf = (id: string, stem: string) => media(id).find((m) => m.src.endsWith(`/${stem}.webp`)) ?? null
+
+/** Tech stack: three groups of four, one (tools) of three. */
 const STACK_GROUPS = [
   { key: 'mobile', items: 4 },
   { key: 'backend', items: 4 },
@@ -25,98 +33,86 @@ const STACK_GROUPS = [
   { key: 'tools', items: 3 },
 ] as const
 
+const TAGS = [1, 2, 3, 4] as const
+
 export default function NichitaGriu() {
   const lang = useLang()
+  // The captures rise a little in their windows as the row crosses the
+  // screen (--p; settled without it).
+  const built = useScrollVar<HTMLUListElement>('--p', { start: 'top bottom', end: 'bottom top' })
+  const cta = t(lang, 'profiles.nichita.products.cta')
 
   return (
     <>
       <Seo page="nichita-griu" lang={lang} jsonLd={[personJsonLd('nichita-griu', lang)]} />
 
       <Profile
-        photo="/team/nikitagriu.webp"
-        status={t(lang, 'profiles.nichita.hero.status')}
-        name="Nichita Griu"
+        slug="nichita-griu"
+        lang={lang}
         role={t(lang, 'profiles.nichita.hero.role')}
         location={t(lang, 'profiles.nichita.hero.location')}
         facts={[
           { value: PRODUCTS.length, label: t(lang, 'profiles.nichita.facts.products') },
           { value: STACK_GROUPS.length, label: t(lang, 'profiles.nichita.facts.stack') },
         ]}
-        bio={
-          <>
-            <RevealText>
-              <p className="profile-bio">{t(lang, 'profiles.nichita.hero.bio.p1')}</p>
-            </RevealText>
-            <RevealText>
-              <p className="profile-bio">{t(lang, 'profiles.nichita.hero.bio.p2')}</p>
-            </RevealText>
-          </>
-        }
-        links={[
-          { label: t(lang, 'profile.email'), href: 'mailto:nichitagriu@applexium.com' },
-        ]}
-        backHref={localePath(lang, 'team')}
-        backLabel={t(lang, 'profile.back')}
-        sections={
-          <>
-            <Section
-              index="02"
-              label={t(lang, 'profiles.nichita.products.label')}
-              title={t(lang, 'profiles.nichita.products.title')}
-            >
-              <div className="product-grid">
-                {PRODUCTS.map(product => (
-                  <Link key={product.id} to={localePath(lang, product.id)} className="product-card">
-                    <div className="product-card__head">
-                      <div className={`product-card__icon${product.iconPlate ? ' product-card__icon--plate' : ''}`}>
-                        <img src={product.icon} alt="" loading="lazy" decoding="async" />
-                      </div>
-                      <div>
-                        <div className="product-card__name">{product.name}</div>
-                        <div className="product-card__kicker mono-label">
-                          {t(lang, `profiles.nichita.products.${product.id}.kicker`)}
-                        </div>
-                      </div>
-                    </div>
-                    <p className="product-card__text">{t(lang, `profiles.nichita.products.${product.id}.text`)}</p>
-                    <div className="chip-row">
-                      {[1, 2, 3, 4].map(n => (
-                        <span key={n} className="chip">
-                          {t(lang, `profiles.nichita.products.${product.id}.tag${n}`)}
-                        </span>
-                      ))}
-                    </div>
-                    <span className="product-card__cta" aria-hidden="true">
-                      {t(lang, 'profiles.nichita.products.cta')} →
+        bio={[t(lang, 'profiles.nichita.hero.bio.p1'), t(lang, 'profiles.nichita.hero.bio.p2')]}
+        links={[{ label: t(lang, 'profile.email'), href: 'mailto:nichitagriu@applexium.com' }]}
+      >
+        <Room className="built" title={t(lang, 'profiles.nichita.products.title')} mode="depth">
+          <ul className="built__row" ref={built}>
+            {PRODUCTS.map((product) => {
+              const shot = shotOf(product.id, product.shot)
+              return (
+                <li key={product.id} className={`built__item built__item--${product.id}`}>
+                  <Link className="built__link" to={localePath(lang, product.id)} data-cursor={cta}>
+                    <ArchWindow className="built__window">
+                      <span className={`sky sky--${product.id}`} />
+                      {shot ? (
+                        <img
+                          className="built__shot"
+                          src={shot.src}
+                          width={shot.w}
+                          height={shot.h}
+                          alt={mediaAlt(shot, lang)}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : null}
+                    </ArchWindow>
+                    <span className="built__body">
+                      <h3 className="built__name">
+                        {product.name} <ArrowSwap />
+                      </h3>
+                      <span className="built__kind">{t(lang, `profiles.nichita.products.${product.id}.kicker`)}</span>
+                      <span className="built__text">{t(lang, `profiles.nichita.products.${product.id}.text`)}</span>
+                      <span className="built__tags marks">
+                        {TAGS.map((n) => (
+                          <span key={n}>{t(lang, `profiles.nichita.products.${product.id}.tag${n}`)}</span>
+                        ))}
+                      </span>
                     </span>
                   </Link>
-                ))}
-              </div>
-            </Section>
+                </li>
+              )
+            })}
+          </ul>
+        </Room>
 
-            <Section
-              index="03"
-              label={t(lang, 'profiles.nichita.stack.label')}
-              title={t(lang, 'profiles.nichita.stack.title')}
-            >
-              <div className="stack-groups">
-                {STACK_GROUPS.map(group => (
-                  <div key={group.key} className="stack-group">
-                    <h3 className="mono-label">{t(lang, `profiles.nichita.stack.${group.key}.heading`)}</h3>
-                    <div className="chip-row">
-                      {Array.from({ length: group.items }, (_, i) => i + 1).map(n => (
-                        <span key={n} className="chip">
-                          {t(lang, `profiles.nichita.stack.${group.key}.item${n}`)}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </Section>
-          </>
-        }
-      />
+        <Room className="stack" variant="split" title={t(lang, 'profiles.nichita.stack.title')} mode="chars">
+          <Reveal as="ul" className="stack__list rows" stagger={0.08}>
+            {STACK_GROUPS.map((group) => (
+              <li key={group.key} className="stack__row">
+                <h3 className="stack__group">{t(lang, `profiles.nichita.stack.${group.key}.heading`)}</h3>
+                <ul className="stack__items marks">
+                  {Array.from({ length: group.items }, (_, i) => i + 1).map((n) => (
+                    <li key={n}>{t(lang, `profiles.nichita.stack.${group.key}.item${n}`)}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </Reveal>
+        </Room>
+      </Profile>
     </>
   )
 }

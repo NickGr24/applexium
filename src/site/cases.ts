@@ -2,10 +2,16 @@
  * The three client case studies (2026-09 audit, item 2). Copy lives in the
  * i18n dictionaries under `cases.<key>.*` so the parity test keeps RO and
  * EN in step; this module holds the locale-invariant facts and the parts
- * that must never be invented — numbers and quotes. `metrics` stays empty
+ * that must never be invented: numbers and quotes. `metrics` stays empty
  * and `testimonial` stays `null` until the client supplies real figures
  * and a signed-off quote; `CasePage` hides those sections while they are
  * empty, and tests/cases.test.ts enforces the shape.
+ *
+ * A case's `key` is also its key in `public/media/manifest.json`: the page
+ * shows the client's real site through `siteShots(key)`
+ * (src/pages/cases/SiteWindow.tsx). Figures published on a client's own
+ * site (CMDA's consultations and training participations) are that
+ * client's results, not results of this work, and never go in `metrics`.
  */
 
 export type CaseKey = 'inj' | 'eurobridge' | 'cmda'
@@ -36,13 +42,12 @@ export type CaseStudy = {
   published: string
   /** The client's own site. */
   href: string
-  /** Logo under /public; when omitted the client's initials render instead.
-   * Only `CaseCard` draws it, in a 3rem chip, so these point at the small
-   * hero-strip variants (public/logos/hero): already in cache by the time
-   * the portfolio scrolls in, instead of a second, full-size download. */
+  /** Small client mark under /public (public/logos/hero). No page draws it
+   * since the 2026-12 redesign, where the client's site itself is shown;
+   * kept, with `initials`, for a compact listing (tests/cases.test.ts pins
+   * their shape). */
   logo?: string
-  /** Intrinsic pixel size of `logo`, emitted as the <img>'s width/height so
-   * the file's aspect ratio is known before it loads. */
+  /** Intrinsic pixel size of `logo`. */
   logoSize?: readonly [number, number]
   initials: string
   metrics: CaseMetric[]

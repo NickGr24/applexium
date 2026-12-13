@@ -1,20 +1,51 @@
-/* SiteLayout — nav, footer, mobile overlay, page transition shutter,
-   custom cursor. Shared by every page through src/layouts/SiteLayout.tsx. */
+/* Site chrome — everything SiteLayout renders around a page: skip link, nav
+   and its full-screen menu, footer, the page-transition curtain, the custom
+   cursor, the sound switch and the cookie notice.
 
-/* Available to page components: the nav sits fixed and transparent on top
-   of content, so pages never need top padding to clear it. */
-.page {
-  min-height: 100vh;
-  position: relative;
+   Floating pieces and their corners (they must never overlap):
+     bottom right  the Emmi widget's FAB (drawn by the external loader:
+                   ~68px at 24px from the corner, 60px on a phone)
+     left of it    the cookie notice (on a phone: above the sound switch)
+     bottom left   the sound switch */
+
+/* ------------------------------------------------------------------ main */
+
+/* The footer rises over the end of the page as a curve. A page therefore
+   ends in --footer-rise of empty wall for it to rise over — except when its
+   last section is an armed <Corridor>, whose sticky stage is what the footer
+   is meant to close over. */
+#main {
+  padding-bottom: var(--footer-rise);
 }
 
-/* ---------- Nav ---------- */
+#main:has(> .cor.is-armed:last-child) {
+  padding-bottom: 0;
+}
 
-/* Scroll-lock behind the open mobile menu overlay — set on <html> by Nav's
-   own effect alongside Lenis stop()/start() (native overflow:hidden alone
-   doesn't stop Lenis's own wheel-driven smooth scroll). --scrollbar-comp is
-   written by that same effect, right-padding the page by exactly the
-   scrollbar's width so removing it doesn't shift content sideways. */
+/* ------------------------------------------------------------- skip link */
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: var(--z-curtain);
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 500;
+  transform: translateY(-300%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ------------------------------------------------------------------- nav */
+
+/* Scroll-lock behind the open menu — set on <html> by Nav alongside Lenis
+   stop()/start(). --scrollbar-comp is written by the same effect, padding
+   the page by exactly the scrollbar's width so removing it shifts nothing. */
 html.nav-menu-open {
   overflow: hidden;
   padding-right: var(--scrollbar-comp, 0px);
@@ -22,198 +53,599 @@ html.nav-menu-open {
 
 .nav {
   position: fixed;
-  inset-inline: 0;
-  top: 0;
-  z-index: 100;
-  background: transparent;
-  border-bottom: 1px solid transparent;
-  transition:
-    background-color 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out),
-    backdrop-filter 0.3s var(--ease-out);
-}
-
-.nav--scrolled {
-  background: rgba(4, 6, 13, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom-color: rgba(237, 237, 242, 0.08);
-}
-
-/* Touch devices: a fixed bar with backdrop-filter re-blurs everything
-   under it on every scrolled frame, which is a well-known jank source on
-   low-end phones. A slightly more opaque flat fill reads almost the same
-   and costs nothing. */
-@media (pointer: coarse) {
-  .nav--scrolled {
-    background: rgba(4, 6, 13, 0.92);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-}
-
-.nav__bar {
+  inset: 0 0 auto 0;
+  z-index: var(--z-nav);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding-block: 1.1rem;
-  /* Positioned + higher z-index than .nav__overlay: without this, the bar
-     (position: static) paints *below* the fixed, z-indexed overlay per CSS
-     stacking rules regardless of DOM order, hiding the logo/switch/close
-     button behind the open mobile menu. */
-  position: relative;
-  z-index: 2;
+  padding: 1rem var(--pad);
+  pointer-events: none;
+  transition: transform 0.7s var(--ease);
 }
 
-.nav__logo {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
+.nav > * {
+  pointer-events: auto;
 }
 
-.nav__logo img {
-  height: 30px;
+.nav.is-hidden {
+  transform: translateY(-120%);
+}
+
+.nav__brand,
+.nav__links {
+  border-radius: 999px;
+  transition: background-color 0.5s var(--ease);
+}
+
+.nav__brand {
+  display: block;
+  padding: 0.55rem 0.9rem;
+  margin-left: -0.9rem;
+}
+
+/* Brand marks are black PNGs. */
+.nav__brand img {
+  height: 1.55rem;
   width: auto;
-  /* Lets the browser reserve the right-sized box from CSS alone, before
-   * /brand/applexium-horizontal.png's bytes ever arrive — `width: auto`
-   * with only a fixed `height` has no way to know the rendered width until
-   * the image loads otherwise, which is exactly the "Unsized image
-   * element" CLS culprit Lighthouse flagged on `.footer__brand img` below
-   * (same file, same pattern, both fixed the same way). 1751×434 is the
-   * PNG's real pixel size. */
-  aspect-ratio: 1751 / 434;
   filter: invert(1);
 }
 
 .nav__links {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 0.1rem;
+  padding: 0.3rem;
+  margin-right: -0.3rem;
 }
 
-.nav__links a {
-  color: var(--ink);
-  text-decoration: none;
+.nav__links > a {
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
   font-size: 0.95rem;
-  opacity: 0.82;
-  transition:
-    opacity 0.2s var(--ease-out),
-    color 0.2s var(--ease-out);
+  font-weight: 500;
+  transition: background-color 0.4s var(--ease);
 }
 
-.nav__links a:hover {
-  opacity: 1;
-  color: var(--brand-cyan);
+.nav__links > a:hover {
+  background: color-mix(in oklab, var(--ink) 8%, transparent);
 }
 
-.nav__actions {
+/* Once the page has moved, the chrome carries its own piece of wall so it
+   stays legible over any sky. */
+.nav.is-scrolled .nav__brand,
+.nav.is-scrolled .nav__links {
+  background: color-mix(in oklab, var(--ground) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.nav__links > .nav__cta {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 0.35rem;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.nav__links > .nav__cta:hover {
+  background: var(--ink-soft);
+}
+
+.nav.is-scrolled .nav__cta {
+  display: inline-flex;
+  animation: nav-cta-in 0.7s var(--ease) both;
+}
+
+@keyframes nav-cta-in {
+  from {
+    opacity: 0;
+    translate: 0.6rem 0;
+  }
+}
+
+/* RO / EN: two real links, the current one in ink. */
+.lang {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  margin-left: 0.5rem;
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--line);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
 }
 
-.lang-switch {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.2rem;
-  border: 1px solid rgba(237, 237, 242, 0.14);
-  border-radius: 999px;
+.lang a {
+  padding: 0.5rem 0.4rem;
+  color: var(--ink-2);
+  transition: color 0.4s var(--ease);
 }
 
-.lang-btn {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  color: var(--ink-dim);
-  text-decoration: none;
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  transition:
-    color 0.2s var(--ease-out),
-    background-color 0.2s var(--ease-out);
-}
-
-.lang-btn:hover {
+.lang a:hover,
+.lang a[aria-current] {
   color: var(--ink);
-}
-
-.lang-btn--active {
-  color: var(--bg);
-  background: var(--brand-cyan);
 }
 
 .nav__toggle {
   display: none;
-  flex-direction: column;
+  position: relative;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  background: var(--ink);
+  align-items: center;
   justify-content: center;
-  gap: 5px;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
+  gap: 0.3rem;
 }
 
 .nav__toggle span {
-  display: block;
-  height: 2px;
-  background: var(--ink);
-  border-radius: 1px;
-  transition: transform 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
+  width: 0.32rem;
+  height: 0.32rem;
+  border-radius: 50%;
+  background: var(--paper);
+  transition: translate 0.5s var(--ease);
 }
 
-.nav__toggle--open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+.nav__toggle[aria-expanded='true'] span:first-child {
+  translate: 0.31rem 0;
 }
 
-.nav__toggle--open span:nth-child(2) {
-  opacity: 0;
+.nav__toggle[aria-expanded='true'] span:last-child {
+  translate: -0.31rem 0;
 }
 
-.nav__toggle--open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-.nav__overlay {
+/* The full-screen menu: a piece of wall drawn down over the page. */
+.menu {
   position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: var(--z-menu);
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg-raise);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s var(--ease-out);
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 7rem var(--pad) 2.5rem;
+  overflow-y: auto;
+  background: var(--ground);
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 0.8s var(--ease),
+    visibility 0s 0.8s;
 }
 
-.nav__overlay--open {
-  opacity: 1;
+.menu.is-open {
+  clip-path: inset(0);
+  visibility: visible;
+  transition:
+    clip-path 0.8s var(--ease),
+    visibility 0s;
+}
+
+.menu__nav {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.menu__nav a {
+  font-size: clamp(2.4rem, 11vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+
+.menu__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+.menu__foot .lang {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.95rem;
+}
+
+.menu__foot .lang a {
+  padding: 0.6rem 0.7rem;
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.footer {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-1 * var(--footer-rise));
+  /* The bottom padding keeps the legal line clear of the sound switch. */
+  padding-block: calc(var(--footer-rise) + clamp(1rem, 4vh, 3rem)) 4.6rem;
+  border-radius: 50% 50% 0 0 / var(--footer-rise) var(--footer-rise) 0 0;
+  background: var(--footer);
+  color: color-mix(in oklab, var(--ink) 92%, var(--footer));
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 3rem;
+}
+
+.footer__brand {
+  justify-self: start;
+}
+
+.footer__brand img {
+  width: clamp(9rem, 14vw, 13rem);
+  height: auto;
+  filter: invert(1);
+}
+
+.footer__cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.footer__head {
+  font-size: 0.9rem;
+  color: color-mix(in oklab, var(--ink) 68%, var(--footer));
+}
+
+.footer__list {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.footer__list a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease);
+}
+
+.footer__list a:hover {
+  background-size: 100% 1px;
+}
+
+.footer__legal {
+  margin-top: clamp(3rem, 8vh, 6rem);
+  padding-top: 1.4rem;
+  font-size: 0.85rem;
+  color: color-mix(in oklab, var(--ink) 74%, var(--footer));
+}
+
+.footer__legal::before {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-bottom: 1.4rem;
+  background: color-mix(in oklab, var(--ink) 18%, transparent);
+}
+
+/* --------------------------------------------------------------- curtain
+   The page transition (src/motion/PageTransition.tsx): a wall with arched
+   ends, taller than the viewport by those two curves. It rests just below
+   the viewport and only its transform ever animates. */
+
+.curtain {
+  --curve: 16vh;
+  position: fixed;
+  inset: calc(-1 * var(--curve)) 0;
+  z-index: var(--z-curtain);
+  display: grid;
+  place-items: center;
+  border-radius: 50% / var(--curve);
+  background: var(--ground);
+  /* The lit edge of the wall, so the arch reads against a wall of the same
+     colour. */
+  box-shadow:
+    inset 0 2px 0 0 var(--lit),
+    inset 0 -2px 0 0 var(--shade);
+  pointer-events: none;
+  transform: translateY(100%);
+  visibility: hidden;
+}
+
+.curtain[data-phase='cover'],
+.curtain[data-phase='reveal'] {
+  visibility: visible;
   pointer-events: auto;
 }
 
-.nav__overlay-links {
+.curtain__symbol {
+  width: 3.4rem;
+  height: auto;
+  filter: invert(1);
+  opacity: 0.9;
+}
+
+/* ---------------------------------------------------------------- cursor
+   <Cursor>: a dot and a trailing ring; a disc with a word over anything that
+   carries data-cursor. Rendered only on fine pointers without reduced
+   motion. Only transform/opacity/scale ever change. */
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+.cur__dot,
+.cur__ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.cur.is-on .cur__dot,
+.cur.is-on .cur__ring {
+  opacity: 1;
+}
+
+.cur__dot i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: white;
+  transition: scale 0.5s var(--ease);
+}
+
+.cur__disc {
+  display: grid;
+  place-items: center;
+  width: 6.4rem;
+  height: 6.4rem;
+  margin: -3.2rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2.6px white;
+  scale: 0.38;
+  transition:
+    scale 0.7s var(--ease),
+    background-color 0.5s var(--ease);
+}
+
+.cur__word,
+.cur__drag {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.cur__word {
+  max-width: 5.3rem;
+  font: 500 0.76rem/1.12 var(--sans);
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--paper);
+}
+
+.cur__drag {
   display: flex;
-  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.cur__drag i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-left: 1.5px solid var(--paper);
+  border-bottom: 1.5px solid var(--paper);
+  rotate: 45deg;
+}
+
+.cur__drag i:last-child {
+  rotate: -135deg;
+}
+
+.cur[data-state='link'] .cur__disc {
+  scale: 0.66;
+}
+
+.cur[data-state='link'] .cur__dot i {
+  scale: 0;
+}
+
+/* Carrying a word, the ring becomes a disc in the page's own ink: the
+   difference blend would turn a filled disc into the complement of whatever
+   sky is under it. */
+.cur[data-state='word'] .cur__ring,
+.cur[data-state='drag'] .cur__ring {
+  mix-blend-mode: normal;
+}
+
+.cur[data-state='word'] .cur__disc,
+.cur[data-state='drag'] .cur__disc {
+  scale: 1;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--paper) 45%, transparent);
+}
+
+.cur[data-state='drag'] .cur__disc {
+  scale: 0.8;
+}
+
+.cur[data-state='word'] .cur__dot i,
+.cur[data-state='drag'] .cur__dot i {
+  scale: 0;
+}
+
+.cur[data-state='word'] .cur__word,
+.cur[data-state='drag'] .cur__drag {
+  opacity: 1;
+}
+
+.cur.is-down .cur__disc {
+  scale: 0.3;
+}
+
+.cur.is-down[data-state='word'] .cur__disc,
+.cur.is-down[data-state='drag'] .cur__disc {
+  scale: 0.72;
+}
+
+/* ----------------------------------------------------------------- sound
+   <SoundToggle>, bottom left. */
+
+.sound {
+  position: fixed;
+  left: var(--pad);
+  bottom: 1.1rem;
+  z-index: var(--z-float);
+  display: inline-flex;
   align-items: center;
-  gap: 1.75rem;
-}
-
-.nav__overlay-links a {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 8vw, 3.25rem);
+  gap: 0.6rem;
+  padding: 0.55rem 0.95rem 0.55rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--ink);
-  text-decoration: none;
+  background: color-mix(in oklab, var(--ground) 82%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: box-shadow 0.5s var(--ease);
+  animation: float-in 0.9s var(--ease) both;
 }
 
-.nav__overlay-links a:hover {
-  color: var(--brand-cyan);
+.sound:hover {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 55%, transparent);
 }
+
+.sound__bars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 0.85rem;
+}
+
+/* Off: four dots on a line. On: they rise as a level meter. The meter runs
+   only while the sound does, and the control is always on screen. */
+.sound__bars i {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: currentColor;
+  transform: scaleY(0.18);
+  transition: transform 0.6s var(--ease);
+}
+
+.sound.is-on .sound__bars i {
+  animation: sound-bar 1.1s var(--ease) infinite alternate;
+}
+
+.sound.is-on .sound__bars i:nth-child(2) {
+  animation-duration: 0.8s;
+  animation-delay: -0.3s;
+}
+
+.sound.is-on .sound__bars i:nth-child(3) {
+  animation-duration: 1.35s;
+  animation-delay: -0.6s;
+}
+
+.sound.is-on .sound__bars i:nth-child(4) {
+  animation-duration: 0.95s;
+  animation-delay: -0.15s;
+}
+
+@keyframes sound-bar {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    translate: 0 0.6rem;
+  }
+}
+
+/* --------------------------------------------------------- cookie notice
+   Informational, non-modal, fixed. The three floating things share the
+   bottom edge without touching: the sound switch bottom left, the Emmi FAB
+   bottom right (68px, 24px in; its greeting bubble opens up and to the left
+   of it, about 250px wide), and this notice above the sound switch. */
+
+.cookie-notice-region {
+  position: fixed;
+  left: var(--pad);
+  bottom: 4.3rem;
+  z-index: var(--z-float);
+  width: min(27rem, calc(100vw - 2 * var(--pad)));
+  pointer-events: none;
+}
+
+/* The open menu is a full-screen surface of its own. */
+html.nav-menu-open .sound,
+html.nav-menu-open .cookie-notice-region {
+  visibility: hidden;
+}
+
+.cookie-notice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 1.2rem;
+  align-items: end;
+  padding: 1.1rem 1.2rem 1.1rem 1.4rem;
+  border-radius: 1.5rem;
+  background: color-mix(in oklab, var(--card) 94%, transparent);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 1.2rem 3rem -1rem rgba(2, 4, 16, 0.6);
+  pointer-events: auto;
+  animation: float-in 0.9s var(--ease) both;
+}
+
+.cookie-notice__label {
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+}
+
+.cookie-notice__text {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.cookie-notice__text a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.cookie-notice__ok {
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.5s var(--ease);
+}
+
+.cookie-notice__ok:hover {
+  background: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------ responsive */
 
 @media (max-width: 860px) {
   .nav__links {
@@ -221,297 +653,88 @@ html.nav-menu-open {
   }
 
   .nav__toggle {
-    display: flex;
+    display: inline-flex;
   }
-}
 
-@media (min-width: 861px) {
-  .nav__overlay {
-    display: none;
+  .footer {
+    padding-bottom: 4.2rem;
+    padding-top: calc(var(--footer-rise) + 2rem);
   }
-}
 
-/* ---------- Footer ---------- */
-
-.footer {
-  background: var(--bg-raise);
-  border-top: 1px solid rgba(237, 237, 242, 0.08);
-  padding-block: 4rem 2.5rem;
-  /* Last element on every page (SiteLayout renders it after <Outlet>), so
-   * this is always safe re: the one pinned ScrollTrigger in this codebase
-   * (ProductShowcase's `.showcase`, home-page only) — see the fuller
-   * reasoning on `.section` in components.css. */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 480px;
-}
-
-.footer__grid {
-  display: grid;
-  grid-template-columns: 1.4fr repeat(4, 1fr);
-  gap: 2.5rem;
-}
-
-.footer__brand img {
-  height: 24px;
-  width: auto;
-  /* Confirmed by Lighthouse (Task 22 audit) as this page family's entire
-   * CLS score: without this, the browser lays this out at 0 width until the
-   * image loads, then reflows the footer around its real width — see
-   * `.nav__logo img`'s identical fix above for the full reasoning. */
-  aspect-ratio: 1751 / 434;
-  filter: invert(1);
-}
-
-.footer__copy {
-  margin-top: 1.25rem;
-}
-
-.footer__col ul {
-  list-style: none;
-  padding: 0;
-  margin: 1rem 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.footer__col a {
-  color: var(--ink-dim);
-  text-decoration: none;
-  font-size: 0.9rem;
-  transition: color 0.2s var(--ease-out);
-}
-
-.footer__col a:hover {
-  color: var(--brand-cyan);
-}
-
-.footer__col li {
-  color: var(--ink-dim);
-  font-size: 0.9rem;
-}
-
-@media (max-width: 900px) {
-  .footer__grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .footer__grid {
+  .footer__top {
     grid-template-columns: 1fr;
   }
-}
 
-/* ---------- Page transition shutter ---------- */
+  .footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-.page-transition {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg-raise);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  pointer-events: none;
-}
+  /* The e-mail address is one unbreakable word, a pixel wider than half of
+     a 320px screen. */
+  .footer__list a {
+    overflow-wrap: anywhere;
+  }
 
-.page-transition[data-phase='cover'],
-.page-transition[data-phase='reveal'] {
-  pointer-events: auto;
-}
-
-.page-transition__symbol {
-  width: 56px;
-  height: auto;
-  opacity: 0.9;
-  filter: invert(1);
-}
-
-/* ---------- Custom cursor ---------- */
-
-.cursor-dot,
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9998;
-}
-
-.cursor-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--ink);
-}
-
-.cursor-ring {
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--ink-dim);
-}
-
-@media (pointer: coarse) {
-  .cursor-dot,
-  .cursor-ring {
-    display: none;
+  .sound {
+    left: 0.9rem;
+    bottom: 0.9rem;
+    padding: 0.5rem 0.8rem 0.5rem 0.7rem;
   }
 }
 
-@media (pointer: fine) {
-  html.has-custom-cursor,
-  html.has-custom-cursor * {
-    cursor: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-transition,
-  .nav,
-  .nav__overlay,
-  .nav__toggle span {
-    transition: none;
-  }
-}
-
-/* Legal identity under the copyright line (2026-09 audit, item 7):
-   procurement verifies the entity behind a site before a first call. */
-.footer__entity {
-  margin-top: 0.5rem;
-  color: rgb(237 237 242 / 0.5);
-  line-height: 1.6;
-}
-
-/* ---------- Cookie notice (Law 195/2024) ----------
-   Monochrome toast, bottom-right, parked left of the Emmi FAB (68px at
-   right/bottom 24px; 60px on phones) so neither covers the other. Fixed
-   position: zero layout shift. No brand gradient on purpose: it is a
-   system message, not a CTA, and must not compete with the page's own. */
-.cookie-notice-region {
-  position: fixed;
-  right: calc(24px + 68px + 16px);
-  bottom: 24px;
-  z-index: 150;
-  width: min(360px, calc(100vw - 24px - 68px - 16px - 16px));
-  pointer-events: none;
-}
-
-.cookie-notice {
-  display: grid;
-  gap: 0.55rem;
-  padding: 0.95rem 1rem 0.9rem 1.1rem;
-  background: rgb(10 15 29 / 0.94);
-  border: 1px solid rgb(237 237 242 / 0.16);
-  border-radius: 12px;
-  box-shadow: 0 18px 40px rgb(0 0 0 / 0.45);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  pointer-events: auto;
-  animation: cookie-notice-in 0.5s var(--ease-out) both;
-}
-
-.cookie-notice__label {
-  margin: 0;
-  font-size: 0.68rem;
-  color: var(--ink);
-}
-
-.cookie-notice__label span {
-  color: var(--ink-dim);
-}
-
-.cookie-notice__text {
-  margin: 0;
-  color: var(--ink-dim);
-  font-size: 0.84rem;
-  line-height: 1.5;
-}
-
-.cookie-notice__text a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: rgb(237 237 242 / 0.35);
-  text-underline-offset: 3px;
-}
-
-.cookie-notice__text a:hover {
-  text-decoration-color: var(--ink);
-}
-
-.cookie-notice__ok {
-  padding: 0.5rem 0.95rem;
-  background: transparent;
-  border: 1px solid rgb(237 237 242 / 0.4);
-  border-radius: 999px;
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  justify-self: end;
-  margin-top: 0.2rem;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 0.25s var(--ease-out),
-    border-color 0.25s var(--ease-out);
-}
-
-.cookie-notice__ok:hover {
-  background: rgb(237 237 242 / 0.08);
-  border-color: var(--ink);
-}
-
-@keyframes cookie-notice-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
+/* A phone: the FAB's greeting bubble takes the band from 90px to 160px above
+   the bottom edge and most of the width, so the notice stands above it. */
 @media (max-width: 640px) {
   .cookie-notice-region {
-    right: calc(24px + 60px + 12px);
-    bottom: 16px;
     left: 12px;
+    right: 12px;
+    bottom: 10.5rem;
     width: auto;
   }
 
+  /* The menu's last row stays clear of the FAB. */
+  .menu {
+    padding-bottom: 6.4rem;
+  }
+
+  /* Kept to a low strip so it never stands on a page's first call to action:
+     text beside the button, and the title left to assistive tech. */
   .cookie-notice {
-    padding: 0.8rem 0.85rem 0.8rem;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.75rem 0.8rem 0.75rem 1rem;
+    border-radius: 1.25rem;
+  }
+
+  .cookie-notice__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .cookie-notice__text {
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .cookie-notice__ok {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.82rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cookie-notice {
+  .sound,
+  .cookie-notice,
+  .nav.is-scrolled .nav__cta {
     animation: none;
   }
 
-  .cookie-notice__ok {
-    transition: none;
+  .sound.is-on .sound__bars i {
+    animation: none;
+    transform: scaleY(0.75);
   }
-}
-
-/* ---------- Skip link ----------
-   First focusable element on every page (SiteLayout). Parked above the
-   viewport and slid in only on keyboard focus, so it never shows for mouse
-   or touch visitors. z-index sits above the nav (100) and page transition. */
-.skip-link {
-  position: fixed;
-  top: 0.75rem;
-  left: 0.75rem;
-  z-index: 10000;
-  padding: 0.6rem 1rem;
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration: none;
-  transform: translateY(-200%);
-}
-
-.skip-link:focus-visible {
-  transform: none;
 }

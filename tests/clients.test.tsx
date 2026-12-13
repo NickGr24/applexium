@@ -8,7 +8,7 @@ import { CLIENTS } from '../src/site/clients'
 
 // 2x the chip's displayed size lands every logo well under this (the
 // heaviest, INJ's line-art seal, is ~15 KB). The full-size originals the
-// marquee used to decode ran up to 41 KB and 2425x737.
+// logo row used to decode ran up to 41 KB and 2425x737.
 const BUDGET_BYTES = 20 * 1024
 
 /** Pixel size from a WebP header: extended (VP8X), lossy (VP8) or lossless (VP8L). */
@@ -31,7 +31,7 @@ describe('client logos', () => {
     expect(names).not.toContain('Jurista')
   })
 
-  it('the marquee ships right-sized variants whose width/height attributes are true', () => {
+  it('the logo rows ship right-sized variants whose width/height attributes are true', () => {
     for (const c of CLIENTS) {
       expect(c.src, c.name).toMatch(/^\/logos\/marquee\/.+\.webp$/)
       const file = `public${c.src}`
@@ -58,24 +58,11 @@ declare global {
 }
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
-describe('ClientLogos marquee', () => {
+describe('ClientLogos rows', () => {
   let host: HTMLDivElement
   let root: Root
-  let notify: (isIntersecting: boolean) => void
-  const disconnect = vi.fn()
 
   beforeEach(() => {
-    disconnect.mockClear()
-    vi.stubGlobal(
-      'IntersectionObserver',
-      class {
-        constructor(cb: (entries: { isIntersecting: boolean }[]) => void) {
-          notify = (isIntersecting) => cb([{ isIntersecting }])
-        }
-        observe() {}
-        disconnect = disconnect
-      },
-    )
     host = document.createElement('div')
     document.body.append(host)
     root = createRoot(host)
@@ -87,35 +74,36 @@ describe('ClientLogos marquee', () => {
     vi.unstubAllGlobals()
   })
 
-  const marquee = () => host.querySelector('.marquee') as HTMLElement
-
-  it('scrolls by default, so the pre-hydration markup is never frozen', () => {
-    act(() => root.render(<ClientLogos lang="ro" />))
-    expect(marquee().classList.contains('marquee--offscreen')).toBe(false)
+  // The marquee is gone. It was an infinite CSS animation that had to be
+  // paused off screen (ScrollTrigger keeps a rAF alive, so a running
+  // animation is re-ticked every frame even 1500px away: 13.6% of a phone's
+  // main thread, measured 2026-09-19). The rows that replaced it are drawn
+  // past each other by the scroll itself, so the invariant is now stronger:
+  // nothing here animates on its own at all.
+  it('has no self-running animation: nothing in the home stylesheet loops', () => {
+    const css = readFileSync('src/pages/home.css', 'utf8')
+    expect(css, 'an infinite animation would need an off-screen pause again').not.toMatch(/\binfinite\b/)
+    const chips = css.match(/\.chips?[^{]*\{[^}]*\}/g) ?? []
+    expect(chips.length).toBeGreaterThan(0)
+    for (const rule of chips) expect(rule, rule).not.toMatch(/animation/)
   })
 
-  it('pauses the animation off screen and resumes it on the way back', () => {
+  it('renders every mark in the first row, still and complete before any script arms it', () => {
     act(() => root.render(<ClientLogos lang="ro" />))
-    act(() => notify(false))
-    expect(marquee().classList.contains('marquee--offscreen')).toBe(true)
-    act(() => notify(true))
-    expect(marquee().classList.contains('marquee--offscreen')).toBe(false)
+    const first = host.querySelector('.chips--a')!
+    expect([...first.querySelectorAll('img')].map((i) => i.getAttribute('alt'))).toEqual(CLIENTS.map((c) => c.name))
   })
 
-  it('gives every logo its intrinsic size and hides the duplicate pass from assistive tech', () => {
+  it('gives every logo its intrinsic size and hides the duplicate row from assistive tech', () => {
     act(() => root.render(<ClientLogos lang="ro" />))
     const imgs = [...host.querySelectorAll('img')]
     expect(imgs).toHaveLength(CLIENTS.length * 2)
     for (const img of imgs) {
       expect(img.getAttribute('width')).toMatch(/^\d+$/)
       expect(img.getAttribute('height')).toMatch(/^\d+$/)
+      expect(img.getAttribute('loading')).toBe('lazy')
     }
     expect(imgs.filter((i) => i.getAttribute('alt') !== '')).toHaveLength(CLIENTS.length)
-  })
-
-  it('disconnects its observer on unmount', () => {
-    act(() => root.render(<ClientLogos lang="ro" />))
-    act(() => root.render(null))
-    expect(disconnect).toHaveBeenCalled()
+    expect(host.querySelector('.chips--b')!.getAttribute('aria-hidden')).toBe('true')
   })
 })

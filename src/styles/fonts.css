@@ -1,86 +1,80 @@
-/* Self-hosted fonts — files fetched by scripts/fetch-fonts.sh into public/fonts/.
-   Filenames are Fontshare's own CDN hashes (stable per weight, verified by
-   re-requesting the API twice); JetBrains Mono files keep their upstream names. */
+/* Self-hosted fonts — fetched and subset (Latin + Romanian) by
+   scripts/fetch-fonts.sh into public/fonts/. tests/fonts.test.ts holds every
+   file under 40 KB and this sheet in step with that folder.
 
-/* Clash Display — display headings */
-@font-face {
-  font-family: 'Clash Display';
-  src: url('/fonts/JTSL5QESUXATU47LCPUNHZQBDDIWDOSW.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Clash Display';
-  src: url('/fonts/Z3MGHFHX6DCTLQ55LJYRJ5MDCZPMFZU6.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
+   No font is preloaded, on purpose (see Seo.tsx): the first paint must not
+   wait for a font. `font-display: swap` shows the metric-matched fallbacks
+   below until the real faces arrive. */
 
-/* General Sans — body copy */
+/* Switzer — the factual register: body, titles, UI. */
 @font-face {
-  font-family: 'General Sans';
-  src: url('/fonts/7YY3ZAAE3TRV2LANYOLXNHTPHLXVWTKH.woff2') format('woff2');
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'General Sans';
-  src: url('/fonts/SB2OEB6IKZPRR6JT4GFJ2TFT6HBB6AZN.woff2') format('woff2');
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
+
+/* Boska ExtraLight Italic — the display serif (`.display-serif`): product
+   names set giant and large numerals, nothing else. One style ships. */
 @font-face {
-  font-family: 'General Sans';
-  src: url('/fonts/3ZLMEXZEQPLTEPMHTQDAUXP5ZZXCZAEN.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
+  font-family: 'Boska';
+  src: url('/fonts/Boska-ExtraLightItalic.woff2') format('woff2');
+  font-weight: 200;
+  font-style: italic;
   font-display: swap;
 }
 
-/* Metric-matched fallbacks — what the text is set in until the faces above
-   arrive (`font-display: swap`). Arial scaled and re-boxed to each family's
-   own average glyph width and hhea ascent/descent/line-gap, so the swap
-   keeps line breaks and block heights instead of reflowing the page: before
-   this, the swap was the site's entire layout shift (CLS 0.089 on the legal
-   pages, 0.039 on /team; 0 with the webfonts blocked). Lighthouse only began
-   to see that shift once the first paint moved ahead of the fonts — see
-   scripts/inline-css.mjs — but visitors always had it. Liberation Sans and
-   Arimo are Arial's metric-compatible stand-ins on Linux/ChromeOS; where
-   none of the three exists (Android) the stack falls through to system-ui
-   exactly as before. Numbers computed with fontTools from the shipped woff2
-   (Clash Display 500, General Sans 400 — the weights most text uses)
-   against Arial, width weighted by letter frequency; recompute if
-   scripts/fetch-fonts.sh ever brings in different files. */
+/* Metric-matched fallbacks: a system face scaled and re-boxed to each
+   family's average glyph width (weighted by letter frequency) and its hhea
+   ascent / descent / line gap, so the swap keeps line breaks and block
+   heights instead of shifting the page. Computed with fontTools from the
+   shipped files (Switzer 400/500 against Arial; Boska italic against
+   Times New Roman Italic) — recompute if fetch-fonts.sh brings different
+   files. Liberation and Arimo/Tinos are the metric-compatible stand-ins on
+   Linux and ChromeOS; where none exists the stack falls through. */
+/* One fallback face per shipped weight: Switzer Medium runs about 2% wider
+   than Regular, and a single factor made one of them re-wrap at the swap
+   (measured 2026-12-13 on the hero at 390–412px: the headline went from
+   three lines to four and the paragraph from six to five, CLS 0.055).
+   Factors are measured in Chrome against Arial on the site's own copy:
+   Regular 0.999, Medium 1.022 on the headline — each rounded UP by a
+   notch, so the swap can only make a text block the same size or a hair
+   smaller: a block that grows at the swap is reported as a new, later
+   Largest Contentful Paint. */
 @font-face {
-  font-family: 'Clash Display Fallback';
+  font-family: 'Switzer Fallback';
+  font-weight: 400;
   src: local('Arial'), local('Liberation Sans'), local('Arimo');
-  size-adjust: 107.37%;
-  ascent-override: 82.89%;
-  descent-override: 23.28%;
-  line-gap-override: 8.38%;
+  size-adjust: 100.1%;
+  ascent-override: 96.27%;
+  descent-override: 24.56%;
+  line-gap-override: 8.84%;
 }
 @font-face {
-  font-family: 'General Sans Fallback';
-  src: local('Arial'), local('Liberation Sans'), local('Arimo');
-  size-adjust: 101.06%;
-  ascent-override: 99.95%;
-  descent-override: 23.75%;
-  line-gap-override: 9.9%;
-}
-
-/* JetBrains Mono — mono labels. One weight only, subset to Latin + Romanian
-   by scripts/subset-fonts.sh (~15 KB instead of 2 × 92 KB): every mono
-   element on the site is small UI text, and text asking for weight 400
-   simply renders with this 500 face — browsers only synthesise bold when
-   the requested weight is ≥600, so nothing gets faux-bolded. */
-@font-face {
-  font-family: 'JetBrains Mono';
-  src: url('/fonts/JetBrainsMono-Medium.woff2') format('woff2');
+  font-family: 'Switzer Fallback';
   font-weight: 500;
-  font-style: normal;
-  font-display: swap;
+  src: local('Arial'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 102.3%;
+  ascent-override: 96.27%;
+  descent-override: 24.56%;
+  line-gap-override: 8.84%;
+}
+@font-face {
+  font-family: 'Boska Fallback';
+  font-style: italic;
+  src:
+    local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'),
+    local('Tinos Italic');
+  size-adjust: 97.07%;
+  ascent-override: 98.9%;
+  descent-override: 25.75%;
+  line-gap-override: 9.27%;
 }

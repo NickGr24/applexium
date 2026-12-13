@@ -1,35 +1,58 @@
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLayoutEffect, useRef } from 'react'
+import { alreadySeen, useServerPainted } from '../motion/firstLoad'
+import { easeOut, gsap } from '../motion/gsap'
 import { useReducedMotion } from '../motion/useReducedMotion'
 
-gsap.registerPlugin(ScrollTrigger)
-
 /**
- * Wraps a block so it lifts + fades in (y: 32 -> 0, opacity 0 -> 1) once as
- * it enters the viewport. Content always renders — the tween only ever runs
- * client-side, so reduced-motion visitors and the pre-rendered HTML see the
- * final, settled state with nothing missing.
+ * Reveal-on-enter: wraps a block so it lifts and fades in once as it enters
+ * the viewport. With `stagger`, the wrapper's direct children arrive one
+ * after another instead of the block as a whole.
+ *
+ * Props: `children`, `className?`, `as?` (default div), `stagger?` (seconds
+ * between children), `y?` (px of lift, default 28).
+ *
+ * Content always renders: the start state is set by script, so the server
+ * HTML, reduced motion and a no-JS visitor see the settled block, and a
+ * block already on screen when the page hydrates is left alone.
  */
-export function RevealText({ children }: { children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null)
+export function RevealText({
+  children,
+  className,
+  as: Tag = 'div',
+  stagger,
+  y = 28,
+}: {
+  children: React.ReactNode
+  className?: string
+  as?: 'div' | 'ul' | 'ol' | 'section' | 'p'
+  stagger?: number
+  y?: number
+}) {
+  const ref = useRef<HTMLDivElement & HTMLUListElement & HTMLOListElement & HTMLParagraphElement>(null)
   const reduced = useReducedMotion()
+  const painted = useServerPainted()
 
   useLayoutEffect(() => {
-    if (reduced || !ref.current) return
+    const el = ref.current
+    if (reduced || !el || alreadySeen(el, painted)) return
+    const ctx = gsap.context(() => {
+      gsap.from(stagger ? Array.from(el.children) : el, {
+        y,
+        opacity: 0,
+        duration: 1.2,
+        ease: easeOut,
+        stagger: stagger ?? 0,
+        scrollTrigger: { trigger: el, start: 'top 84%', once: true },
+      })
+    }, el)
+    return () => ctx.revert()
+  }, [reduced, painted, stagger, y])
 
-    const tween = gsap.from(ref.current, {
-      y: 32,
-      opacity: 0,
-      duration: 0.8,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: ref.current, start: 'top 85%', once: true },
-    })
-
-    return () => {
-      tween.scrollTrigger?.kill()
-    }
-  }, [reduced])
-
-  return <div ref={ref}>{children}</div>
+  return (
+    <Tag ref={ref} className={className}>
+      {children}
+    </Tag>
+  )
 }
+
+export { RevealText as Reveal }

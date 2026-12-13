@@ -1,174 +1,375 @@
-/* ProductPage — shared chrome for every product page (Emmi, Legalia,
-   Precedentia). No scroll dolly: unlike the home hero, each product's scene
-   owns its own self-contained animation loop, so this is a single static
-   viewport-height stage, not a pinned scroll track. Page-specific content
-   (channels, capabilities, …) lives in each product's own stylesheet. */
+/* The pieces the three product pages share (ProductPage.tsx): the entered
+   window that opens each page, plates for real captures, the arch a phone
+   stands in, figures on a floor line, the last room. Each page's own layout
+   is in its own stylesheet (legalia.css, precedentia.css, emmi.css).
 
-.product-hero {
+   Settled by default, like the rest of the system: every rule describes the
+   still, in-flow page. --p (scroll) and --mx / --my (pointer) fall back to
+   their resting values, so nothing here needs JavaScript to be readable. */
+
+/* ------------------------------------------------------------------ hero
+   The product's sky, edge to edge. --p runs 0..1 as the hero scrolls away. */
+
+.pp-hero {
   position: relative;
-  height: 100vh;
-  height: 100svh;
-  display: flex;
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+.pp-hero__sky {
+  z-index: -2;
+  scale: calc(1 + var(--p, 0) * 0.1);
+}
+
+/* The wall's shade falling into the opening from the side the copy stands
+   on: keeps the sentence above 4.5:1 on the palest part of a sky. */
+.pp-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(var(--shade-from, 100deg), color-mix(in oklab, var(--paper) 46%, transparent) 0%, transparent 62%);
+  pointer-events: none;
+}
+
+.pp-hero__in {
+  position: relative;
+  display: grid;
   align-items: center;
-  overflow: hidden;
-}
-
-.product-hero__scene {
-  position: absolute;
-  inset: 0;
-}
-
-/* Darkens the top (so the fixed nav keeps its contrast) and pools under the
-   copy, same job as the home hero's `.hero__scrim` — permanent here since
-   this hero has no scroll-driven copy to protect only part of the time. */
-.product-hero__scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgb(4 6 13 / 0.62), rgb(4 6 13 / 0) 32%),
-    radial-gradient(60% 46% at 50% 62%, rgb(4 6 13 / 0.38), rgb(4 6 13 / 0) 78%),
-    radial-gradient(120% 70% at 50% 100%, rgb(4 6 13 / 0.82), rgb(4 6 13 / 0) 60%);
-}
-
-.product-hero__copy {
-  position: relative;
-  z-index: 1;
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1.5rem;
-  padding-block: 6rem;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  /* The top clears the nav; the bottom is the sill's rise plus air. */
+  padding: 6.5rem var(--pad) calc(18vh + 2rem);
 }
 
-/* Optional product wordmark (ProductPage's `hero.logo` slot), sits above
-   the mono label. Height-constrained, natural aspect ratio — the page
-   supplies the `<img>`, this only sizes it consistently across products. */
-.product-hero__logo {
-  height: clamp(2.5rem, 4vw, 3.5rem);
-  width: auto;
-  border-radius: 10px;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+.pp-hero__name {
+  font-size: clamp(4.2rem, 17vw, 20rem);
+  line-height: 0.95;
+  white-space: nowrap;
+  translate: 0 calc(var(--p, 0) * 9vh);
 }
 
-/* `--avatar` modifier: a circular crop instead of the rectangular wordmark
-   chip above — Emmi's hero uses a face cropped from `public/emmi.webp`
-   (see `public/emmi-avatar.webp`). Fixed square box (not the wordmark's
-   height-only sizing) so `object-fit: cover` has a stable circle to fill;
-   1px ring + soft glow in the page's own `--page-accent` stand in for the
-   wordmark's drop shadow. 56px desktop, 44px on small screens (media query
-   below, alongside this file's other <=620px overrides). */
-.product-hero__logo--avatar {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow:
-    0 0 0 1px rgb(var(--page-accent-rgb) / 0.85),
-    0 0 22px rgb(var(--page-accent-rgb) / 0.4);
+/* Inline, so the name is one run of text (and one paint candidate, the
+   largest on the screen); boxes only while the letters arrive one by one. */
+.pp-hero.is-lettered .pp-hero__ch {
+  display: inline-block;
 }
 
-.product-hero__title {
-  max-width: calc(18 * var(--display-ch));
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(2.2rem, 5.6vw, 4.6rem);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+.pp-hero__line {
+  max-width: calc(30 * var(--ch));
+  /* Clear of the name's descenders (the g of Legalia). */
+  margin-top: clamp(1.3rem, 2.6vw, 2.6rem);
+  font-size: clamp(1.2rem, 1.9vw, 1.7rem);
+  line-height: 1.32;
+  letter-spacing: -0.012em;
   text-wrap: balance;
 }
 
-.product-hero__sub {
-  max-width: 56ch;
-  color: rgb(237 237 242 / 0.76);
-  font-size: clamp(1rem, 1.15vw, 1.15rem);
-  line-height: 1.6;
-}
-
-.product-hero__ctas {
+.pp-hero__actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
+  align-items: center;
+  gap: 1rem 1.8rem;
+  margin-top: 2.1rem;
 }
 
-/* Facts chapter — a responsive row of StatCount, shared by any product page
-   that wants a numbers chapter (Legalia, Precedentia). Unlike home's own
-   `.stats__row` (home.css) this carries no top rule of its own — the
-   Section header above it already draws one. */
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 2.5rem 2rem;
+.pp-hero__extra {
+  margin-top: 2.2rem;
 }
 
-/* Lets each product page tint the shared SpotlightCard with its own accent
-   instead of the site-wide brand cyan, via `--page-accent` (set inline on
-   the page root by ProductPage). */
-.product-page .spotlight-card:hover {
-  border-color: var(--page-accent);
+.pp-hero__media {
+  position: relative;
 }
 
-.product-page .spotlight-card__icon {
-  color: var(--page-accent);
+/* A screen in the hero: placed and sized by the page (--w, left/top), it
+   answers the pointer by depth (--par) and drifts with the scroll (--k). */
+.pp-hero__screen {
+  position: absolute;
+  width: var(--w);
+  translate: calc(var(--mx, 0) * var(--par, 0) * 1px)
+    calc(var(--p, 0) * var(--k, 0) * 1vh + var(--my, 0) * var(--par, 0) * 0.6px);
 }
 
-/* Closing CTA — shared visual treatment for every product page's final
-   chapter. Same shape as the home page's `.final`, tinted with the
-   product's own accent instead of the site-wide brand glow. Each product's
-   own copy/CTAs are supplied by the page, only this chrome is shared. */
-.product-final {
+/* A screen further back stands in a little haze. */
+.pp-hero__screen--far .pp-plate__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--fog) 24%, transparent);
+}
+
+/* The shared .textlink retracts its line on hover for links; the product
+   pages also use it on buttons (open the widget, play the recording). */
+button.textlink:hover {
+  background-size: 0 1px;
+  background-position: 100% 100%;
+}
+
+/* ----------------------------------------------------------------- plate
+   A real capture: a phone screen or a desktop window, with its own ring and
+   shadow so it stands off any sky or wall. */
+
+.pp-plate {
+  margin: 0;
+}
+
+.pp-plate__frame {
   position: relative;
   overflow: hidden;
-  text-align: center;
-  background:
-    radial-gradient(55% 42% at 50% 106%, rgb(var(--page-accent-rgb) / 0.28), transparent 68%),
-    var(--bg);
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ink) 18%, transparent),
+    0 2rem 3.6rem -1.6rem rgba(2, 4, 16, 0.62);
 }
 
-.product-final__inner {
+/* Percentage radii keep the corner round whatever the plate's width (a
+   phone capture is about 6 by 13). */
+.pp-plate--phone .pp-plate__frame {
+  border-radius: 8.5% / 3.9%;
+}
+
+.pp-plate--desk .pp-plate__frame {
+  border-radius: clamp(0.4rem, 0.8vw, 0.8rem);
+}
+
+.pp-plate img,
+.pp-plate video {
+  width: 100%;
+  height: auto;
+}
+
+.pp-plate figcaption,
+.pp-caption {
+  margin-top: 0.9rem;
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+
+/* ----------------------------------------------------------------- niche
+   A phone standing in an arch (the shared .arch-window) that opens onto the
+   product's sky. Size the arch from the page with `width`; the phone inside
+   clears the curve and its foot goes below the floor. --on (0..1, default 1)
+   brings it up from the floor. */
+
+.pp-niche {
+  aspect-ratio: 10 / 14.6;
+}
+
+.pp-niche__phone {
+  position: absolute;
+  left: 19%;
+  top: 14.5%;
+  width: 62%;
+  translate: 0 calc((1 - var(--on, 1)) * 16%);
+}
+
+/* ---------------------------------------------------------------- figures
+   Numerals on one floor line, each larger than the one before. */
+
+.pp-figs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  grid-template-rows: auto auto;
+  justify-content: space-between;
+  column-gap: clamp(1.5rem, 3vw, 3.5rem);
+}
+
+.pp-fig {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  --k: 1;
+}
+
+.pp-fig:nth-last-child(2) {
+  --k: 0.8;
+}
+
+.pp-fig:nth-last-child(3) {
+  --k: 0.64;
+}
+
+.pp-fig:nth-last-child(4) {
+  --k: 0.52;
+}
+
+.pp-fig dd {
+  grid-row: 1;
+  align-self: end;
+  font-size: calc(clamp(4.4rem, 11.5vw, 12rem) * var(--k));
+  line-height: 0.92;
+  white-space: nowrap;
+}
+
+.pp-fig dt {
+  grid-row: 2;
+  max-width: calc(22 * var(--ch));
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+/* A line of small print under a room's figures or captures. */
+.pp-note {
+  max-width: calc(60 * var(--ch));
+  margin-top: 2rem;
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------------- faq */
+
+.pp-faq {
+  padding-block: clamp(4rem, 12vh, 9rem) clamp(4rem, 12vh, 8rem);
+}
+
+/* ----------------------------------------------------------------- final
+   The last room: one wide arch onto the product's sky. --p runs 0..1 as it
+   comes up; the sky settles as you reach it. */
+
+.pp-final {
+  padding: clamp(3rem, 10vh, 7rem) var(--pad) clamp(2rem, 6vh, 4rem);
+}
+
+.pp-final__arch {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: min(100%, 84rem);
+  min-height: min(92vh, 52rem);
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 999vmax 999vmax 0 0;
+}
+
+/* The wall's thickness inside the opening. */
+.pp-final__arch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 1.15vw 0.6vw 0 0 var(--shade),
+    inset -1.15vw 0.6vw 0 0 var(--lit);
+}
+
+.pp-final__sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  scale: calc(1.18 - var(--p, 1) * 0.18);
+}
+
+.pp-final__in {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
-  padding-block: 8rem;
+  justify-content: center;
+  /* The top clears the arch's curve at the width of the title. */
+  padding: clamp(9rem, 17vw, 16rem) clamp(1.5rem, 9vw, 9rem) clamp(4rem, 10vh, 7rem);
+  text-align: center;
 }
 
-.product-final__title {
-  max-width: calc(20 * var(--display-ch));
-  font-family: var(--font-display);
+.pp-final__title {
+  max-width: 13em;
+  font-size: clamp(2.3rem, 5.6vw, 5.2rem);
   font-weight: 500;
-  font-size: clamp(2.2rem, 5.5vw, 4.4rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-wrap: balance;
 }
 
-.product-final__text {
-  max-width: 46ch;
-  color: var(--ink-dim);
-  line-height: 1.6;
+.pp-final__text {
+  max-width: calc(42 * var(--ch));
+  margin: 1.6rem 0 2.2rem;
+  font-size: 1.12rem;
+  text-wrap: pretty;
 }
 
-.product-final__ctas {
+.pp-final__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 1rem 1.2rem;
 }
 
-@media (max-width: 620px) {
-  .product-hero__copy {
-    padding-block: 8rem 4rem;
-    gap: 1.25rem;
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 860px) {
+  /* On a phone the first screen is the sky, the name, the sentence and the
+     actions; the product's screens stand just below the fold, their heads
+     showing. So the copy takes the first viewport less that peek, and the
+     hero runs on past it. */
+  .pp-hero__in {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    padding: 5.5rem var(--pad) calc(12vh + 1.5rem);
   }
 
-  .product-hero__logo--avatar {
-    width: 44px;
-    height: 44px;
+  .pp-hero__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - 5.5rem - 4rem);
+    min-height: calc(100svh - 5.5rem - 4rem);
+    padding-bottom: 1.5rem;
   }
 
-  .product-final__inner {
-    padding-block: 6rem;
+  .pp-hero::before {
+    background: linear-gradient(180deg, color-mix(in oklab, var(--paper) 40%, transparent) 0%, transparent 70%);
+  }
+
+  .pp-hero__line {
+    max-width: calc(26 * var(--ch));
+    font-size: 1.22rem;
+  }
+
+  .pp-hero__actions {
+    margin-top: 1.7rem;
+  }
+
+  /* One figure per row, still growing down the page. */
+  .pp-figs {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+  }
+
+  .pp-fig {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .pp-fig dd {
+    align-self: start;
+    font-size: calc(clamp(4.8rem, 27vw, 8rem) * var(--k));
+  }
+
+  .pp-fig dt {
+    max-width: none;
+  }
+
+  .pp-final {
+    padding-inline: 0.75rem;
+  }
+
+  .pp-final__arch {
+    min-height: 0;
+  }
+
+  .pp-final__arch::after {
+    box-shadow:
+      inset 2.4vw 1.2vw 0 0 var(--shade),
+      inset -2.4vw 1.2vw 0 0 var(--lit);
+  }
+
+  .pp-final__in {
+    padding: 42vw 1.6rem 4.5rem;
   }
 }

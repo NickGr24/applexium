@@ -1,69 +1,69 @@
 import { Link } from 'react-router-dom'
-import { RevealText } from '../components/RevealText'
-import { Section } from '../components/Section'
+import { ArrowSwap } from '../components/Pill'
 import { Seo } from '../components/Seo'
-import { localePath, t, useLang, type Lang } from '../i18n'
+import { Title } from '../components/Title'
+import { localePath, t, useLang } from '../i18n'
+import { usePointerVars } from '../motion/usePointerVars'
+import { useScrollVar } from '../motion/useScrollVar'
 import { aboutPageJsonLd } from '../site/jsonld'
+import { PEOPLE } from './profile/people'
+import { Portrait } from './profile/Portrait'
+import { useArrival } from './profile/useArrival'
 import './team.css'
 
-/** The three profiles, in the same order as `_legacy/team.html`. `slug`
- * doubles as the route id (`componentFor`/`pages.json`) and the i18n key
- * under `team.*`; `photo` matches `personSource` in `site/jsonld.ts`. */
-const MEMBERS = [
-  { slug: 'mircea-ursu', key: 'mircea', photo: '/team/mirceaursu.webp', w: 691, h: 1280 },
-  { slug: 'nichita-griu', key: 'nichita', photo: '/team/nikitagriu.webp', w: 640, h: 640 },
-  { slug: 'diana-tatar', key: 'diana', photo: '/team/dianatatar.webp', w: 467, h: 560 },
-] as const
-
-function TeamCard({ member, lang, first }: { member: (typeof MEMBERS)[number]; lang: Lang; first: boolean }) {
-  const name = t(lang, `team.${member.key}.name`)
-  return (
-    <Link className="team-card" to={localePath(lang, member.slug)}>
-      <div className="team-card__photo photo-hover">
-        {/* alt="" — the name is already the card's own visible <h2>, right
-            below; repeating it here would just double the Link's
-            accessible name (same call as `home.css`'s `.case__media`). */}
-        {/* The first card's photo is the LCP element on phones: lazy-loading
-            it cost 1.08s of "resource load delay" in the 2026-09-19
-            Lighthouse pass. The other two sit below the fold there. */}
-        <img
-          src={member.photo}
-          alt=""
-          width={member.w}
-          height={member.h}
-          loading={first ? 'eager' : 'lazy'}
-          fetchPriority={first ? 'high' : 'auto'}
-          decoding="async"
-        />
-      </div>
-      <h2 className="team-card__name">{name}</h2>
-      <span className="team-card__role mono-label">{t(lang, `team.${member.key}.role`)}</span>
-      <p className="team-card__text">{t(lang, `team.${member.key}.text`)}</p>
-      <span className="team-card__cta" aria-hidden="true">
-        {t(lang, 'team.viewProfile')} →
-      </span>
-    </Link>
-  )
-}
-
+/**
+ * The team page: three people, each standing in an arch of one arcade. The
+ * page opens on them; the title is the label on the wall beside the arcade.
+ *
+ * Composed for exactly three. On a wide screen the arches stand side by side
+ * and the camera is in front of the middle one, so the left arch shows its
+ * left jamb and the right arch its right one; the pointer moves the camera
+ * (`--mx`) and the three bays leave at three speeds as the page scrolls
+ * (`--p`). On a phone they are met one after another, to the left and to the
+ * right of the walk. Each bay is one link to that person's page.
+ *
+ * Server HTML and reduced motion get the still arcade with everything in
+ * place; the first portrait is the page's largest paint, so it is the one
+ * image loaded eagerly at high priority.
+ */
 export default function Team() {
   const lang = useLang()
+  const pointer = usePointerVars<HTMLElement>()
+  const scroll = useScrollVar<HTMLDivElement>('--p', { start: 'top top', end: 'bottom top' })
+  const arcade = useArrival<HTMLUListElement>()
+  const cta = t(lang, 'team.viewProfile')
 
   return (
     <>
       <Seo page="team" lang={lang} jsonLd={[aboutPageJsonLd(lang)]} />
 
-      <Section id="team" index="01" label={t(lang, 'team.label')} title={t(lang, 'team.title')} titleAs="h1">
-        <RevealText>
-          <p className="team-intro">{t(lang, 'team.intro')}</p>
-        </RevealText>
+      <section className="team" ref={pointer} aria-labelledby="team-title">
+        <div className="team__in wrap" ref={scroll}>
+          <header className="team__head">
+            <Title as="h1" id="team-title" className="team__title" text={t(lang, 'team.title')} mode="rise" />
+            <p className="team__intro">{t(lang, 'team.intro')}</p>
+          </header>
 
-        <div className="team-grid">
-          {MEMBERS.map((member, i) => (
-            <TeamCard key={member.slug} member={member} lang={lang} first={i === 0} />
-          ))}
+          <ul className="team__arcade" ref={arcade}>
+            {PEOPLE.map((p, i) => (
+              <li key={p.slug} className={`bay bay--${i}`}>
+                <Link className="bay__link" to={localePath(lang, p.slug)} data-cursor={cta}>
+                  {/* alt="": the name is the bay's own heading, right below. */}
+                  <Portrait person={p} alt="" eager={i === 0} arrive={i * 0.14} />
+                  <span className="bay__plinth" data-arrive={0.35 + i * 0.14}>
+                    <h2 className="bay__name">{t(lang, `team.${p.key}.name`)}</h2>
+                    <span className="bay__role">{t(lang, `team.${p.key}.role`)}</span>
+                    <span className="bay__text">{t(lang, `team.${p.key}.text`)}</span>
+                    <span className="bay__cta">
+                      {cta} <ArrowSwap />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-      </Section>
+      </section>
     </>
   )
 }

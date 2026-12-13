@@ -1,295 +1,146 @@
-/* Mircea Ursu's own chapters: a flat professional-path list (replacing the
-   legacy 3D tube carousel) and a small education grid (replacing the
-   legacy 3D cylinder carousel). */
+/* Mircea Ursu's own rooms: the professional path and the degrees. The
+   opening and the last room are profile.css. */
 
-.timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  list-style: none;
-  padding: 0;
-}
+/* ----------------------------------------------------------- experience
+   Six stops read down a hairline: the mark, who, in what role. */
 
-.timeline-item {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.1rem 1.5rem;
-  border-radius: 16px;
-  background: var(--bg-raise);
-  border: 1px solid rgb(139 147 167 / 0.15);
-  transition:
-    border-color 0.3s var(--ease-out),
-    transform 0.3s var(--ease-out);
-}
-
-.timeline-item:hover {
-  border-color: rgb(31 205 255 / 0.35);
-  transform: translateX(6px);
-}
-
-/* Fixed height, variable width — five of the six marks are wide wordmarks
-   (3:1 to 4.5:1), so a shared square chip cropped them. The plate hugs the
-   logo instead, and the image is never `cover`: cropping a wordmark is
-   never the right zoom. Plate colour comes from the mark's own artwork —
-   see EXPERIENCE's `plate` in TubeCarousel.tsx. */
-.timeline-item__logo {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  height: 56px;
-  min-width: 56px;
-  padding-inline: 0.75rem;
-  border-radius: 14px;
-}
-
-.timeline-item__logo img {
-  height: 26px;
-  width: auto;
-  max-width: 140px;
-  object-fit: contain;
-}
-
-/* Dark artwork needs a light ground to survive on this page. */
-.timeline-item__logo--light {
-  background: rgb(255 255 255 / 0.92);
-}
-
-/* Artwork that carries its own ground (Applexium's tile) or is already
-   light (Startup MD's white wordmark) — no plate, no padding to fake one. */
-.timeline-item__logo--none {
-  padding-inline: 0;
-}
-
-/* Near-square marks read as a speck at the wordmark height. */
-.timeline-item__logo--tall img {
-  height: 46px;
-}
-
-/* Applexium's app tile is its own rounded card; match its corner. */
-.timeline-item__logo--none.timeline-item__logo--tall img {
-  border-radius: 12px;
-}
-
-.timeline-item__org {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.05rem;
-  color: var(--ink);
-}
-
-.education-grid {
+.exp__row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-}
-
-.education-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.75rem 1.25rem;
-  border-radius: 16px;
-  background: var(--bg-raise);
-  border: 1px solid rgb(139 147 167 / 0.15);
-  text-align: center;
-}
-
-.education-card__degree {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.3rem;
-  color: var(--ink);
-}
-
-/* ---------- 3D tube carousel (experience) ----------
-   Codrops 3D Text Scroll, tube variant — the legacy page's own effect.
-   A 250vh track with a sticky viewport; item/ring transforms are written
-   inline by TubeCarousel.tsx. Only rendered when motion is allowed —
-   reduced-motion/SSR get `.timeline` above instead. */
-
-.tube {
-  height: 250vh;
-}
-
-.tube__viewport {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  perspective: 1000px;
-  overflow: hidden;
-}
-
-.tube__ring {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  transform-style: preserve-3d;
-  transform-origin: center center;
-}
-
-.tube__item {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2.4vw, 2.5rem);
   align-items: center;
-  gap: 0.9rem;
-  text-align: center;
-  backface-visibility: hidden;
+  padding: 1.15rem 0;
 }
 
-/* Same plate model as `.timeline-item__logo` above, one size up: fixed
-   height, width hugging the mark, image always `contain`. */
-.tube__logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: clamp(72px, 8vw, 96px);
-  min-width: clamp(72px, 8vw, 96px);
-  padding-inline: 1.1rem;
-  border-radius: 18px;
+/* A mark's plate: light under dark artwork, dark under white artwork. The
+   image is never cropped. */
+.exp__logo {
+  display: grid;
+  place-items: center;
+  width: 9.5rem;
+  height: 3.6rem;
+  border-radius: 999px;
+  background: var(--plate-light);
 }
 
-.tube__logo img {
-  height: clamp(30px, 3.2vw, 40px);
+.exp__logo--dark {
+  background: var(--plate-dark);
+}
+
+.exp__logo img {
   width: auto;
-  max-width: clamp(150px, 22vw, 260px);
+  max-width: 6.4rem;
+  height: 1.5rem;
   object-fit: contain;
 }
 
-.tube__logo--light {
-  background: rgb(255 255 255 / 0.92);
+/* A mark saved on its own white rectangle takes the plate's tone instead. */
+.exp__logo--light img {
+  mix-blend-mode: multiply;
 }
 
-.tube__logo--none {
-  padding-inline: 0;
+/* Near-square artwork reads as a speck at wordmark height. */
+.exp__logo.is-tall img {
+  height: 2.7rem;
 }
 
-.tube__logo--tall img {
-  height: clamp(56px, 6.4vw, 76px);
+/* The brand's black wordmark, drawn white on its dark plate. */
+.exp__logo.is-inverted img {
+  filter: invert(1);
 }
 
-.tube__logo--none.tube__logo--tall img {
-  border-radius: 18px;
-}
-
-/* The ring's front item is scaled up by perspective (~1.4x at the phone
-   radius), so text laid out at full item width overflows the screen —
-   "Consilier al secretarului de stat" ran off both edges. Capping the
-   measure lets it wrap inside the projected item instead. */
-.tube__org,
-.tube__role {
-  max-width: 76%;
-}
-
-.tube__org {
-  font-family: var(--font-display);
+.exp__org {
+  font-size: clamp(1.3rem, 2vw, 1.9rem);
   font-weight: 500;
-  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
-  color: var(--ink);
-  text-wrap: balance;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 
-.tube__role {
-  color: var(--brand-cyan);
-  line-height: 1.6;
+.exp__role {
+  color: var(--ink-2);
+  text-wrap: pretty;
 }
 
-/* ---------- 3D cylinder wheel (education) ----------
-   Same tutorial, cylinder variant: a vertical wheel around the X axis.
-   Transforms written inline by CylinderWheel.tsx. */
+/* ------------------------------------------------------------ education
+   Four degrees side by side in the wall's second tone, a niche of light
+   behind them. */
 
-.cylinder {
-  height: 200vh;
+.edu__arch {
+  right: 7vw;
+  bottom: 0;
+  z-index: -1;
+  width: min(24vw, 22rem);
+  height: 78%;
 }
 
-.cylinder__viewport {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  perspective: 1000px;
-  overflow: hidden;
+.edu__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
 }
 
-.cylinder__ring {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  transform-style: preserve-3d;
-  transform-origin: center center;
+.edu__item {
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
 }
 
-.cylinder__item {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-  text-align: center;
-  backface-visibility: hidden;
-}
-
-.cylinder__degree,
-.cylinder__field {
-  max-width: 76%;
-}
-
-.cylinder__degree {
-  font-family: var(--font-display);
+.edu__degree {
+  font-size: clamp(1.7rem, 3.1vw, 3rem);
   font-weight: 500;
-  font-size: clamp(2.2rem, 6vw, 4.5rem);
-  color: var(--ink);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
 }
 
-.cylinder__field {
-  color: var(--brand-cyan);
-  line-height: 1.6;
+.edu__field {
+  max-width: calc(18 * var(--ch));
+  margin-top: 0.7rem;
+  color: var(--ink-3);
+  text-wrap: pretty;
 }
 
-@media (max-width: 720px) {
-  .education-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .timeline-item {
-    flex-direction: column;
-    text-align: center;
-  }
+.edu {
+  padding-bottom: var(--room-y);
 }
 
-/* On a phone the front item is both scaled up by perspective and tilted
-   12°, and the two multiply: the measure that fits on desktop still ran
-   past both screen edges. Tightening it (and the mono tracking, which is
-   what makes these labels so wide) keeps the longest role — "Consilier al
-   secretarului de stat" — inside the viewport. */
-@media (max-width: 620px) {
-  .tube__org,
-  .tube__role,
-  .cylinder__degree,
-  .cylinder__field {
-    max-width: 62%;
+@media (max-width: 860px) {
+  .exp__row {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 0.2rem 1.1rem;
+    padding: 1rem 0;
   }
 
-  .tube__role,
-  .cylinder__field {
-    letter-spacing: 0.08em;
+  .exp__logo {
+    grid-row: 1 / span 2;
+    width: 7rem;
+    height: 3rem;
   }
-}
 
-@media (max-width: 460px) {
-  .education-grid {
-    grid-template-columns: 1fr;
+  .exp__logo img {
+    max-width: 4.8rem;
+    height: 1.25rem;
+  }
+
+  .exp__logo.is-tall img {
+    height: 2.2rem;
+  }
+
+  .exp__org {
+    align-self: end;
+  }
+
+  .exp__role {
+    align-self: start;
+    font-size: var(--t-small);
+  }
+
+  .edu__arch {
+    right: -8vw;
+    width: 52vw;
+    height: 62%;
+  }
+
+  .edu__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
   }
 }

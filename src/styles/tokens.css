@@ -1,30 +1,96 @@
-:root {
-  --bg: #04060d;
-  --bg-raise: #0a0f1d;
-  --ink: #ededf2;
-  --ink-dim: #8b93a7;
-  --brand-deep: #1c1890;
-  --brand-blue: #245efe;
-  --brand-cyan: #1fcdff;
-  --glow: linear-gradient(135deg, var(--brand-deep), var(--brand-blue) 55%, var(--brand-cyan));
+/* Noapte — the one palette of the site. A deep navy wall lit by the brand's
+   blue. There is no light scheme and no palette switch.
 
-  /* CTA fill. --glow opens on --brand-deep, and on a wide, short button the
-     135deg axis lands that near-navy stop in the top-left corner as a dark
-     patch instead of a sweep. This runs blue -> cyan on a near-horizontal axis
-     with the cyan stop past the right edge, so the fill never reaches the palest
-     part of the ramp, where white lettering starts losing contrast. */
-  --glow-cta: linear-gradient(100deg, var(--brand-blue), var(--brand-cyan) 150%);
-  --font-display: 'Clash Display', 'Clash Display Fallback', system-ui, sans-serif;
-  /* One `ch` of Clash Display 500 (its "0" is 0.704em wide), for max-widths
-     on display headings. A real `ch` is measured in whatever font is
-     rendering *right now*, and Arial's "0" is 21% narrower — so while the
-     fallback was up, a `20ch` heading box was that much narrower, the title
-     wrapped onto an extra line, and the whole page jumped when the webfont
-     arrived (CLS 0.126 on the legal pages at desktop widths). Same pixels
-     as before under the webfont; no longer depends on which font is up. */
-  --display-ch: 0.704em;
-  --font-body: 'General Sans', 'General Sans Fallback', 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --container: min(92vw, 1440px);
+   Naming keeps the roles, not the lightness: --ink is the LIGHT colour (text
+   on the wall), --paper the DARK one (text on an ink surface). The RGB
+   triples the shaders use for the same skies live in src/site/palette.ts —
+   change a sky here and there together. */
+
+:root {
+  /* ------------------------------------------------------------- colour */
+  --ground: #0b1230; /* the wall */
+  --haze: #131c48; /* second wall tone: fields, the trust room */
+  --light: #9db9ff; /* the colour of the light itself */
+  --ink: #eef2ff; /* text */
+  --ink-2: #aab4d8; /* secondary body text, >= 4.5:1 on --ground */
+  --ink-3: #cfd6ef; /* intro / lead paragraphs */
+  --line: rgba(238, 242, 255, 0.17); /* hairlines */
+  --paper: #0a0f28; /* text and surfaces on --ink */
+  --accent: #7ea2ff; /* focus rings, the one active mark */
+  --footer: #070b1e;
+  --vignette: rgba(2, 4, 16, 0.42);
+  --card: #141d49; /* a plate that stands off the wall */
+  --plate-dark: #070b1e; /* under a logo drawn in white */
+  --plate-light: rgba(255, 255, 255, 0.92); /* under a logo drawn in dark ink */
+
+  /* Derived tones. On a dark wall depth is drawn with light: the lit jamb,
+     the floor and the fog are all lighter and bluer than the wall. */
+  --ink-soft: color-mix(in oklab, var(--ink) 86%, var(--accent));
+  --paper-dim: color-mix(in oklab, var(--ink) 78%, transparent);
+  --fog: color-mix(in oklab, var(--ground) 58%, var(--light));
+  --shade: color-mix(in oklab, var(--ground) 62%, black);
+  --lit: color-mix(in oklab, var(--ground) 52%, var(--light));
+  --floor: color-mix(in oklab, var(--ground) 80%, var(--light));
+
+  /* Skies: what a window opens onto. Posters for the WebGL slots and the
+     whole visual without WebGL. Text on every sky is --ink. */
+  --sky-air:
+    radial-gradient(60% 60% at 50% 46%, rgba(36, 94, 254, 0.55), transparent 72%),
+    radial-gradient(70% 60% at 18% 88%, rgba(60, 90, 220, 0.3), transparent 70%), #0b1230;
+  --sky-legalia: linear-gradient(180deg, #24176a 0%, #4a31b4 52%, #8068e2 100%);
+  --sky-precedentia: linear-gradient(180deg, #03040f 0%, #0a1038 48%, #232c86 84%, #5961c6 100%);
+  --sky-emmi: linear-gradient(180deg, #0f2fb4 0%, #2058f0 52%, #4f86ff 100%);
+  --sky-sun: linear-gradient(180deg, #0d1a5c 0%, #2440c0 46%, #6c74e0 80%, #c79ad6 100%);
+
+  /* --------------------------------------------------------------- type */
+  /* Two registers in one sentence: Switzer states, Boska italic speaks. The
+     `* Fallback` families are metric-matched system faces (fonts.css). */
+  --sans: 'Switzer', 'Switzer Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Boska', 'Boska Fallback', 'Iowan Old Style', 'Times New Roman', serif;
+
+  --t-giant: clamp(4.2rem, 15.5vw, 15.5rem); /* a product's name in its window */
+  --t-hero: clamp(2rem, 5.7vw, 5.9rem); /* page headline */
+  --t-h2: clamp(2.3rem, 5.4vw, 5.2rem); /* section title */
+  --t-h3: clamp(1.45rem, 2.3vw, 2.2rem); /* item title */
+  --t-lead: clamp(1.05rem, 1.5vw, 1.32rem); /* intro paragraph */
+  --t-body: 1.0625rem;
+  --t-small: 0.9rem;
+
+  /* ------------------------------------------------------------- layout */
+  --pad: clamp(1.25rem, 4vw, 3.5rem); /* page gutter */
+  --wrap: 105rem; /* widest content measure */
+  --room-y: clamp(5rem, 14vh, 10rem); /* a section's top padding */
+  --room-y-end: clamp(2rem, 6vh, 4rem); /* ...and its bottom padding */
+  --gap-y: clamp(3rem, 9vh, 6rem); /* title to content */
+  /* How far the footer's curve rises over the end of the page. */
+  --footer-rise: 14vh;
+
+  /* ------------------------------------------------------------- motion */
+  /* The measure unit. Use `calc(N * var(--ch))` wherever you would write
+     `Nch`: a real `ch` is the width of the CURRENT font's "0", so it is one
+     size while the fallback face is showing and another once Switzer
+     arrives (Arial's zero is 3.5% narrower). Every paragraph with a `ch`
+     max-width therefore changed width at the font swap and re-wrapped — the
+     home hero's paragraph went from six lines to five and moved everything
+     under it (CLS 0.055 on phones, measured 2026-12-13). This is Switzer's
+     own zero, as a plain `em`, so the measure is the same in both faces. */
+  --ch: 0.576em;
+
+  /* The one curve. src/motion/ease.ts is the same bezier for GSAP. */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: var(--ease);
+
+  /* ------------------------------------------------------------- layers */
+  --z-menu: 39;
+  --z-nav: 40;
+  --z-float: 45; /* sound switch, cookie notice */
+  --z-grain: 60;
+  --z-curtain: 70; /* page transition */
+  --z-cursor: 80;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --footer-rise: 9vh;
+  }
 }

@@ -1,213 +1,236 @@
-import { useCallback, type ReactNode } from 'react'
-import { Faq } from '../../components/Faq'
-import { MagneticButton } from '../../components/MagneticButton'
-import { MonoLabel } from '../../components/MonoLabel'
+import { type ReactNode, useCallback } from 'react'
+import { Pill } from '../../components/Pill'
 import { RevealText } from '../../components/RevealText'
-import { Section } from '../../components/Section'
+import { Room } from '../../components/Room'
 import { Seo } from '../../components/Seo'
-import { SplitHeading } from '../../components/SplitHeading'
-import { SpotlightCard } from '../../components/SpotlightCard'
-import { localePath, t, useLang, type Lang } from '../../i18n'
+import { type Lang, localePath, t, useLang } from '../../i18n'
+import { useScrollVar } from '../../motion/useScrollVar'
 import { ThreadsBackground } from '../../scenes/ThreadsBackground'
-import { faqItems } from '../../site/faq'
 import { faqPageJsonLd, softwareApplicationJsonLd } from '../../site/jsonld'
-import { ProductPage } from './ProductPage'
+import { FaqRoom, Plate, ProductFinal, ProductHero } from './ProductPage'
+import { type Shot, shot } from './shots'
 import './emmi.css'
 
-// Emmi's own palette (`_legacy/emmi.html`'s `--em-vivid`) — the page's
-// single "local accent", per ProductPage's `accent` prop.
-const ACCENT = '#0891B2'
+// The live widget itself (loader URL with its cache-bust query, demo agent
+// id, injection after `load`) lives in src/components/EmmiWidget.tsx and is
+// mounted on every page by SiteLayout. This page only triggers the FAB it
+// finds in the DOM.
 
-// Emmi live-demo widget: the loader constants (script URL with its
-// cache-bust query, demo agent id) and the injection itself live in
-// src/components/EmmiWidget.tsx since the widget went site-wide (2026-09
-// audit, item 9). This page only triggers the FAB it finds in the DOM.
-
-const ICON_BASE = {
-  width: 24,
-  height: 24,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.5,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-  'aria-hidden': true,
-} as const
-
-/** Generic outline glyphs, not brand marks — same rationale as
- * `home/icons.tsx`. The three messaging channels share one speech-bubble
- * shape, told apart by each channel's own recognizable brand tint (phone
- * dialer green, Instagram pink, WhatsApp green, Telegram blue) — the same
- * five colours the old `ConvergenceScene` hero used to paint its five
- * converging streams, kept here as the row's own palette even though the
- * hero itself is now `ThreadsBackground`'s single-colour cyan line field. */
-function PhoneIcon({ color }: { color?: string }) {
-  return (
-    <svg {...ICON_BASE} style={color ? { color } : undefined}>
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" />
-    </svg>
-  )
-}
-
-function WebIcon() {
-  return (
-    <svg {...ICON_BASE}>
-      <rect x="3.5" y="5" width="17" height="14" rx="2.5" />
-      <path d="M3.5 9.2h17" />
-      <circle cx="6.3" cy="7.1" r="0.6" fill="currentColor" stroke="none" />
-      <circle cx="8.4" cy="7.1" r="0.6" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
-
-function BubbleIcon({ color }: { color: string }) {
-  return (
-    <svg {...ICON_BASE} style={{ color }}>
-      <path d="M4 12a8 8 0 1 1 3.2 6.4L4 20l1.3-3.6A8 8 0 0 1 4 12Z" />
-    </svg>
-  )
-}
-
-type ChannelKey = 'phone' | 'web' | 'instagram' | 'whatsapp' | 'telegram'
-
-// Colours are each channel's own real-world brand tint — see the
-// PhoneIcon/BubbleIcon doc comment above for the history (they used to
-// double as ConvergenceScene's per-stream colours too, before this page's
-// hero moved to ThreadsBackground).
-const CHANNELS: { key: ChannelKey; icon: ReactNode }[] = [
-  { key: 'phone', icon: <PhoneIcon color="#34c759" /> },
-  { key: 'web', icon: <WebIcon /> },
-  { key: 'instagram', icon: <BubbleIcon color="#dd2a7b" /> },
-  { key: 'whatsapp', icon: <BubbleIcon color="#25d366" /> },
-  { key: 'telegram', icon: <BubbleIcon color="#2aabee" /> },
-]
-
-const CAPABILITY_KEYS = ['item1', 'item2', 'item3', 'item4', 'item5', 'item6', 'item7'] as const
-
-const HOW_STEPS = [0, 1, 2, 3] as const
-
-/** The product's own site — sign-up and the client dashboard. */
+/** The product's own site: sign-up and the client dashboard. */
 const EMMI_SITE = 'https://emmi-agent.com/'
 
-const GUARANTEE_KEYS = ['speed', 'voice', 'documents', 'connections', 'memory', 'hosting'] as const
+/* Real captures: the live widget on emmi-agent.com and pages of the Emmi
+   dashboard. Nothing illustrative (the product site's sample conversations
+   are mock-ups and stay out). */
+const WIDGET_OPEN = shot('emmi', 'phone-widget-open')
+const WIDGET_TALK = shot('emmi', 'phone-widget-conversation')
+const DASH_CHANNELS = shot('emmi', 'dashboard-channels')
+const DASH_STUDIO = shot('emmi', 'dashboard-widget-studio')
+const DASH_KNOWLEDGE = shot('emmi', 'dashboard-knowledge')
+const DASH_SOURCES = shot('emmi', 'dashboard-knowledge-list')
+const DASH_AGENTS = shot('emmi', 'dashboard-agents')
 
+/** The channels, in the order they are listed everywhere on this page. */
+const CHANNELS = ['phone', 'web', 'instagram', 'whatsapp', 'telegram', 'messenger'] as const
+
+const HOW_STEPS = [0, 1, 2, 3] as const
+const CAPABILITIES = [0, 1, 2, 3, 4, 5, 6] as const
+const GUARANTEES = ['always', 'voice', 'documents', 'connections', 'memory'] as const
+
+/** A dashboard capture on its plate. A capture the manifest flags as showing
+ * sample rows gets the "Demo data" line after its caption. */
+function Dash({
+  item,
+  lang,
+  sizes,
+  caption,
+  focus,
+  className,
+}: {
+  item: Shot
+  lang: Lang
+  sizes: string
+  caption?: string
+  focus?: number
+  className?: string
+}) {
+  const demo = item.demoData ? t(lang, 'emmi.dashboard.demo') : null
+  const text: ReactNode =
+    caption && demo ? (
+      <>
+        {caption} {demo}.
+      </>
+    ) : (
+      (caption ?? demo)
+    )
+  return <Plate item={item} lang={lang} sizes={sizes} caption={text} focus={focus} className={className} />
+}
+
+/** Every way a customer can reach the organisation: the dashboard's own
+ * Channels page across the room, the six channels under it. */
 function Channels({ lang }: { lang: Lang }) {
   return (
-    <Section
-      id="channels"
-      index="02"
-      label={t(lang, 'emmi.channels.label')}
+    <Room
+      id="canale"
+      className="em-ch"
       title={t(lang, 'emmi.channels.title')}
+      intro={t(lang, 'emmi.channels.intro')}
+      mode="rise"
     >
-      <p className="emmi-channels__intro">{t(lang, 'emmi.channels.intro')}</p>
-      <div className="spotlight-grid">
-        {CHANNELS.map(({ key, icon }) => (
-          <SpotlightCard
-            key={key}
-            icon={icon}
-            title={t(lang, `emmi.channels.${key}.title`)}
-            text={t(lang, `emmi.channels.${key}.text`)}
-          />
+      <Dash
+        item={DASH_CHANNELS}
+        lang={lang}
+        sizes="(max-width: 860px) 195vw, 100vw"
+        caption={t(lang, 'emmi.channels.caption')}
+        focus={0}
+        className="em-ch__shot em-crop"
+      />
+      <RevealText as="ul" className="em-ch__list" stagger={0.07}>
+        {CHANNELS.map((key) => (
+          <li key={key}>
+            <h3 className="h3">{t(lang, `emmi.channels.items.${key}.title`)}</h3>
+            <p>{t(lang, `emmi.channels.items.${key}.text`)}</p>
+          </li>
         ))}
-      </div>
-    </Section>
-  )
-}
-
-/** "How does Emmi work?" (2026-11 GEO audit, `aeo-no-how-it-works`): the
- * setup-to-reporting flow as one ordered list, restating facts the cards
- * below and the trust page already state, so it can be quoted as one
- * answer. Ends with the cross-link to the product's own site. */
-function HowItWorks({ lang }: { lang: Lang }) {
-  return (
-    <Section id="cum-functioneaza" index="03" label={t(lang, 'emmi.how.label')} title={t(lang, 'emmi.how.title')}>
-      <p className="emmi-channels__intro">{t(lang, 'emmi.how.intro')}</p>
-      <RevealText>
-        <ol className="emmi-capabilities__list emmi-how__steps">
-          {HOW_STEPS.map(i => (
-            <li key={i}>{t(lang, `emmi.how.steps.${i}`)}</li>
-          ))}
-        </ol>
       </RevealText>
-      <p className="emmi-channels__intro emmi-how__site">
-        {t(lang, 'emmi.how.site')}{' '}
-        <a href={EMMI_SITE} target="_blank" rel="noopener">
-          emmi-agent.com
-        </a>
-      </p>
-    </Section>
+    </Room>
   )
 }
 
-function Capabilities({ lang }: { lang: Lang }) {
+/** The website widget: the studio where it is styled, and the widget itself
+ * as a visitor's phone shows it, standing in front. */
+function Widget({ lang, onTry }: { lang: Lang; onTry: () => void }) {
+  const stage = useScrollVar<HTMLDivElement>('--p', { start: 'top 95%', end: 'top 20%' })
   return (
-    <Section index="04" label={t(lang, 'emmi.capabilities.label')} title={t(lang, 'emmi.capabilities.title')}>
-      <RevealText>
-        <ul className="emmi-capabilities__list">
-          {CAPABILITY_KEYS.map(key => (
-            <li key={key}>{t(lang, `emmi.capabilities.${key}`)}</li>
-          ))}
-        </ul>
-      </RevealText>
-    </Section>
-  )
-}
-
-function Guarantees({ lang }: { lang: Lang }) {
-  return (
-    <Section index="05" label={t(lang, 'emmi.guarantees.label')} title={t(lang, 'emmi.guarantees.title')}>
-      <div className="spotlight-grid">
-        {GUARANTEE_KEYS.map(key => (
-          <SpotlightCard
-            key={key}
-            title={t(lang, `emmi.guarantees.${key}.title`)}
-            text={t(lang, `emmi.guarantees.${key}.text`)}
+    <Room className="em-wid" variant="field" title={t(lang, 'emmi.widget.title')} mode="slide">
+      <div className="em-wid__grid">
+        <div className="em-wid__copy">
+          <p className="lead">{t(lang, 'emmi.widget.text')}</p>
+          <Pill tone="line" onClick={onTry}>
+            {t(lang, 'emmi.hero.cta2')}
+          </Pill>
+        </div>
+        <div className="em-wid__stage" ref={stage}>
+          <Dash
+            item={DASH_STUDIO}
+            lang={lang}
+            sizes="(max-width: 860px) 190vw, 51vw"
+            caption={t(lang, 'emmi.widget.caption')}
+            focus={100}
+            className="em-wid__studio em-crop"
           />
-        ))}
-      </div>
-    </Section>
-  )
-}
-
-function Questions({ lang }: { lang: Lang }) {
-  return (
-    <Section id="intrebari" index="06" label={t(lang, 'emmi.faq.label')} title={t(lang, 'emmi.faq.title')}>
-      <Faq items={faqItems(lang, 'emmi')} />
-    </Section>
-  )
-}
-
-function FinalCta({ lang, onTryWidget }: { lang: Lang; onTryWidget: () => void }) {
-  return (
-    <section className="product-final">
-      <div className="product-final__inner container">
-        <MonoLabel index="07">{t(lang, 'emmi.final.label')}</MonoLabel>
-        <SplitHeading as="h2" className="product-final__title">
-          {t(lang, 'emmi.final.title')}
-        </SplitHeading>
-        <RevealText>
-          <p className="product-final__text">{t(lang, 'emmi.final.text')}</p>
-        </RevealText>
-        <div className="product-final__ctas">
-          <MagneticButton variant="primary" href={localePath(lang, 'contacts')}>
-            {t(lang, 'emmi.final.cta1')}
-          </MagneticButton>
-          <MagneticButton as="button" variant="ghost" onClick={onTryWidget}>
-            {t(lang, 'emmi.final.cta2')}
-          </MagneticButton>
+          <Plate item={WIDGET_OPEN} lang={lang} sizes="(max-width: 860px) 32vw, 13vw" className="em-wid__phone" />
         </div>
       </div>
-    </section>
+    </Room>
+  )
+}
+
+/** "How Emmi works" as one ordered list (the 2026-11 GEO pass asked for a
+ * quotable answer): the order is the content, so the steps are numbered.
+ * Beside them, the page of the dashboard where step one happens. */
+function HowItWorks({ lang }: { lang: Lang }) {
+  const stage = useScrollVar<HTMLDivElement>('--p', { start: 'top 95%', end: 'top 25%' })
+  return (
+    <Room
+      id="cum-functioneaza"
+      className="em-how"
+      title={t(lang, 'emmi.how.title')}
+      intro={t(lang, 'emmi.how.intro')}
+      mode="chars"
+    >
+      <div className="em-how__grid">
+        <div>
+          <RevealText as="ol" className="em-how__steps rows" stagger={0.08}>
+            {HOW_STEPS.map((i) => (
+              <li key={i}>
+                <span className="em-how__n display-serif" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <p>{t(lang, `emmi.how.steps.${i}`)}</p>
+              </li>
+            ))}
+          </RevealText>
+          <p className="em-how__site">
+            {t(lang, 'emmi.how.site')}{' '}
+            <a className="textlink" href={EMMI_SITE} target="_blank" rel="noopener">
+              emmi-agent.com
+            </a>
+          </p>
+        </div>
+        <div className="em-how__stage" ref={stage}>
+          <Dash item={DASH_KNOWLEDGE} lang={lang} sizes="42vw" focus={62} className="em-how__back em-crop" />
+          <Dash
+            item={DASH_SOURCES}
+            lang={lang}
+            sizes="(max-width: 860px) 195vw, 45vw"
+            caption={t(lang, 'emmi.how.caption')}
+            focus={30}
+            className="em-how__front em-crop"
+          />
+        </div>
+      </div>
+    </Room>
+  )
+}
+
+/** What the agent can do, beside the dashboard page where an agent's
+ * language, voice and memory are set. */
+function Capabilities({ lang }: { lang: Lang }) {
+  return (
+    <Room className="em-cap" title={t(lang, 'emmi.capabilities.title')} mode="fall">
+      <div className="em-cap__grid">
+        <Dash
+          item={DASH_AGENTS}
+          lang={lang}
+          sizes="(max-width: 860px) 300vw, 100vw"
+          caption={t(lang, 'emmi.capabilities.caption')}
+          className="em-cap__shot em-zoom"
+        />
+        <RevealText as="ul" className="em-cap__list" stagger={0.06}>
+          {CAPABILITIES.map((i) => (
+            <li key={i}>
+              <h3>{t(lang, `emmi.capabilities.items.${i}.title`)}</h3>
+              <p>{t(lang, `emmi.capabilities.items.${i}.text`)}</p>
+            </li>
+          ))}
+        </RevealText>
+      </div>
+    </Room>
+  )
+}
+
+/** What stands behind an answer. The last statement is the trust page's own
+ * (`trust.items.isolation`), quoted, never reworded here. */
+function Guarantees({ lang }: { lang: Lang }) {
+  return (
+    <Room className="em-guar" variant="field center" title={t(lang, 'emmi.guarantees.title')} mode="depth">
+      <RevealText as="ul" className="em-guar__list" stagger={0.07}>
+        {GUARANTEES.map((key) => (
+          <li key={key}>
+            <h3>{t(lang, `emmi.guarantees.${key}.title`)}</h3>
+            <p>{t(lang, `emmi.guarantees.${key}.text`)}</p>
+          </li>
+        ))}
+        <li>
+          <h3>{t(lang, 'trust.items.isolation.title')}</h3>
+          <p>{t(lang, 'trust.items.isolation.text')}</p>
+        </li>
+      </RevealText>
+      <div className="em-guar__more">
+        <Pill href={localePath(lang, 'incredere')} tone="line">
+          {t(lang, 'footer.legal.trust')}
+        </Pill>
+      </div>
+    </Room>
   )
 }
 
 /**
- * "Try Emmi Live" / "Open the Live Widget" — ported from the inline
- * `<script>` at the bottom of `_legacy/emmi.html`. If the widget has
- * finished loading (its FAB, `#voiceagent-widget-root`, exists), scroll to
- * it and pulse-glow it; otherwise fall back to the contacts page, since
- * there's nothing on this page yet worth scrolling to.
+ * "Try Emmi live" / "Open the live widget". If the widget has finished
+ * loading (its root, `#voiceagent-widget-root`, exists), bring it into view
+ * and lift it for a moment; otherwise there is nothing on the page to point
+ * at yet, so fall back to the contacts page.
  */
 function useEmmiWidgetTrigger(lang: Lang): () => void {
   return useCallback(() => {
@@ -219,7 +242,7 @@ function useEmmiWidgetTrigger(lang: Lang): () => void {
     root.scrollIntoView({ behavior: 'smooth', block: 'end' })
     root.style.transition = 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease'
     root.style.transform = 'scale(1.18)'
-    root.style.filter = 'drop-shadow(0 0 24px rgba(103, 232, 249, 0.9))'
+    root.style.filter = 'drop-shadow(0 0 24px rgba(157, 185, 255, 0.9))'
     window.setTimeout(() => {
       root.style.transform = 'scale(1)'
       window.setTimeout(() => {
@@ -233,56 +256,57 @@ export default function Emmi() {
   const lang = useLang()
   const openWidget = useEmmiWidgetTrigger(lang)
 
-  // The widget itself is no longer injected here: since the 2026-09 audit
-  // (item 9) `SiteLayout` mounts `EmmiWidget` on every page, so the FAB is
-  // already present — or arriving right after `load` — when this page
-  // renders. `useEmmiWidgetTrigger` above only needs its root element.
-
   return (
     <>
       <Seo page="emmi" lang={lang} jsonLd={[softwareApplicationJsonLd('emmi', lang), faqPageJsonLd(lang, 'emmi')]} />
 
-      <ProductPage
-        background={
-          <ThreadsBackground
-            className="scene-canvas"
-            poster={<div className="scene-poster scene-poster--convergence" aria-hidden="true" />}
-          />
-        }
-        accent={ACCENT}
-        hero={{
-          logo: (
-            <img
-              src="/emmi-avatar.webp"
-              alt="Emmi"
-              className="product-hero__logo product-hero__logo--avatar"
-            />
-          ),
-          label: t(lang, 'emmi.hero.label'),
-          title: t(lang, 'emmi.hero.title'),
-          sub: t(lang, 'emmi.hero.sub'),
-          ctas: (
-            <>
-              <MagneticButton variant="primary" href={localePath(lang, 'contacts')}>
-                {t(lang, 'emmi.hero.cta1')}
-              </MagneticButton>
-              <MagneticButton as="button" variant="ghost" onClick={openWidget}>
-                {t(lang, 'emmi.hero.cta2')}
-              </MagneticButton>
-            </>
-          ),
-        }}
-        chapters={
+      <ProductHero
+        className="em-hero"
+        name={t(lang, 'emmi.hero.name')}
+        line={t(lang, 'emmi.hero.line')}
+        sky={<ThreadsBackground className="pp-hero__sky" poster={<div className="sky sky--emmi" />} />}
+        actions={
           <>
-            <Channels lang={lang} />
-            <HowItWorks lang={lang} />
-            <Capabilities lang={lang} />
-            <Guarantees lang={lang} />
-            <Questions lang={lang} />
-            <FinalCta lang={lang} onTryWidget={openWidget} />
+            <Pill href={localePath(lang, 'contacts')}>{t(lang, 'emmi.hero.cta1')}</Pill>
+            <button type="button" className="textlink" onClick={openWidget}>
+              {t(lang, 'emmi.hero.cta2')}
+            </button>
           </>
         }
-      />
+        extra={
+          <ul className="em-hero__channels">
+            {CHANNELS.map((key) => (
+              <li key={key}>{t(lang, `emmi.channels.items.${key}.title`)}</li>
+            ))}
+          </ul>
+        }
+      >
+        <Plate
+          item={WIDGET_OPEN}
+          lang={lang}
+          sizes="(max-width: 860px) 36vw, 13vw"
+          className="pp-hero__screen pp-hero__screen--far em-hero__phone--0"
+        />
+        <Plate item={WIDGET_TALK} lang={lang} sizes="(max-width: 860px) 46vw, 15vw" className="pp-hero__screen em-hero__phone--1" />
+      </ProductHero>
+
+      <Channels lang={lang} />
+      <Widget lang={lang} onTry={openWidget} />
+      <HowItWorks lang={lang} />
+      <Capabilities lang={lang} />
+      <Guarantees lang={lang} />
+      <FaqRoom page="emmi" lang={lang} />
+
+      <ProductFinal
+        sky={<ThreadsBackground poster={<div className="sky sky--emmi" />} />}
+        title={t(lang, 'emmi.final.title')}
+        text={t(lang, 'emmi.final.text')}
+      >
+        <Pill onClick={openWidget}>{t(lang, 'emmi.final.cta2')}</Pill>
+        <Pill href={localePath(lang, 'contacts')} tone="line">
+          {t(lang, 'emmi.final.cta1')}
+        </Pill>
+      </ProductFinal>
     </>
   )
 }

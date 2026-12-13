@@ -1,173 +1,218 @@
-/* "Încredere și date" page (src/pages/Trust.tsx): the one page procurement
-   reads before a first call. Calm, dense, no scene — facts in a two-column
-   list, the legal identity set in mono, one CTA. */
+/* "Încredere și date" (src/pages/Trust.tsx): the page procurement reads
+   before a first call. Calm and exact. No scene until the last arch: the
+   title and scope hold on the left under one quiet niche while the
+   statements pass on the right as a ledger of hairline rows; then the
+   wall's second room, entered over a sill, for the framework and the legal
+   entity. */
 
-.trust-hero {
-  padding-block: 9.5rem 3rem;
-  display: grid;
-  gap: 1.5rem;
+/* ------------------------------------------------------------------- top */
+
+.tr-top {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(7rem, 17vh, 10rem) clamp(6rem, 16vh, 10rem);
 }
 
-.trust-hero__title {
-  font-family: var(--font-display);
+/* One niche of light, as wide as the head it holds: it belongs to the head
+   and stays with it while the ledger passes. */
+.tr-top__arch {
+  inset: -3.2rem -1.6rem auto -2rem;
+  z-index: -1;
+  height: 130vh;
+  opacity: 0.85;
+}
+
+.tr-top__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.tr-top__head {
+  position: sticky;
+  top: 7rem;
+  isolation: isolate;
+}
+
+.tr-top__title {
+  max-width: 9em;
+  font-size: clamp(2.2rem, 4.3vw, 4.3rem);
   font-weight: 500;
-  font-size: clamp(2rem, 4.6vw, 4rem);
+  letter-spacing: -0.04em;
   line-height: 1.02;
+  text-wrap: balance;
+}
+
+.tr-top__intro {
+  max-width: calc(40 * var(--ch));
+  margin-top: 1.8rem;
+}
+
+.tr-top__date {
+  margin-top: 1.6rem;
+}
+
+/* The ledger: what is stated on the left of each row, the statement itself
+   on the right. */
+.tr-item {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: 0.7rem clamp(1.2rem, 2.4vw, 2.4rem);
+  padding: 1.7rem 0 1.9rem;
+}
+
+.tr-item__title {
+  font-size: clamp(1.2rem, 1.55vw, 1.45rem);
+  font-weight: 500;
   letter-spacing: -0.02em;
-  max-width: calc(20 * var(--display-ch));
+  line-height: 1.2;
   text-wrap: balance;
 }
 
-.trust-hero__intro {
-  max-width: 62ch;
-  color: rgb(237 237 242 / 0.78);
-  font-size: clamp(1.02rem, 1.2vw, 1.15rem);
-  line-height: 1.6;
+.tr-item__text {
+  max-width: calc(46 * var(--ch));
+  color: var(--ink-3);
+  text-wrap: pretty;
 }
 
-.trust-items {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* ------------------------------------------------------------------ room
+   The second tone of the wall, rising over a sill and settling back into
+   the wall before the last arch. */
+
+.tr-room {
+  position: relative;
+  z-index: 1;
+  padding: calc(14vh + clamp(4rem, 9vh, 7rem)) 0 clamp(6rem, 18vh, 11rem);
+  border-radius: 50% 50% 0 0 / 14vh 14vh 0 0;
+  background: linear-gradient(180deg, var(--haze) 0%, var(--haze) 58%, var(--ground) 100%);
+}
+
+.tr-room__in {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.tr-block {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
-  gap: 0 3rem;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  scroll-margin-top: 6rem;
 }
 
-.trust-items li {
-  display: grid;
-  gap: 0.5rem;
-  padding-block: 1.6rem;
-  border-top: 1px solid rgba(237, 237, 242, 0.1);
+.tr-block + .tr-block {
+  margin-top: clamp(5rem, 15vh, 9.5rem);
 }
 
-.trust-items h2 {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.2rem;
-  letter-spacing: -0.01em;
+.tr-block .tr-block__title {
+  max-width: 8em;
+  font-size: clamp(1.9rem, 3.4vw, 3.3rem);
+  line-height: 1.04;
 }
 
-.trust-items p {
-  color: rgb(237 237 242 / 0.78);
-  line-height: 1.6;
-  max-width: 52ch;
+.tr-block__body .lead {
+  max-width: calc(50 * var(--ch));
 }
 
-.trust-compliance {
-  display: grid;
-  gap: 1.25rem;
-  max-width: 62ch;
+.tr-links {
+  margin-top: 2.2rem;
 }
 
-.trust-compliance p {
-  color: rgb(237 237 242 / 0.8);
-  line-height: 1.6;
-}
-
-.trust-compliance ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.tr-links a {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
-.trust-compliance a {
-  display: inline-block;
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
-  border: 1px solid rgba(237, 237, 242, 0.14);
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 0.9rem;
-  transition: border-color 0.3s var(--ease-out);
-}
-
-.trust-compliance a:hover {
-  border-color: var(--brand-cyan);
-}
-
-.trust-entity {
-  display: grid;
-  gap: 0.75rem;
-  max-width: 62ch;
-  color: rgb(237 237 242 / 0.8);
-  line-height: 1.6;
-}
-
-.trust-entity__id {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-}
-
-.trust-entity a {
-  color: var(--brand-cyan);
-  text-decoration: none;
-}
-
-.trust-entity a:hover {
-  text-decoration: underline;
-}
-
-.trust-cta {
-  display: grid;
-  gap: 1.25rem;
-  justify-items: start;
-  padding: 3rem 0 6rem;
-}
-
-.trust-cta__title {
-  font-family: var(--font-display);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.1rem 0;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
   font-weight: 500;
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
   letter-spacing: -0.015em;
-  max-width: calc(22 * var(--display-ch));
-  text-wrap: balance;
+  transition: padding 0.7s var(--ease);
 }
 
-.trust-cta__text {
-  max-width: 50ch;
-  color: rgb(237 237 242 / 0.78);
-}
-
-@media (max-width: 720px) {
-  .trust-hero {
-    padding-top: 7.5rem;
+@media (hover: hover) {
+  .tr-links a:hover {
+    padding-left: 0.9rem;
   }
 }
 
-/* ---------- 404 ---------- */
+.tr-entity {
+  margin-top: 2.2rem;
+}
 
-.not-found {
-  min-height: 70vh;
+.tr-entity > div {
   display: grid;
-  align-content: center;
-  gap: 1.5rem;
-  padding-block: 9rem 6rem;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1rem 0;
 }
 
-.not-found__title {
-  font-family: var(--font-display);
+.tr-entity dd {
+  font-size: 1.12rem;
   font-weight: 500;
-  font-size: clamp(2.2rem, 5vw, 4.5rem);
-  letter-spacing: -0.02em;
-  line-height: 1;
 }
 
-.not-found__text {
-  max-width: 48ch;
-  color: rgb(237 237 242 / 0.78);
+.tr-entity__contact {
+  max-width: calc(50 * var(--ch));
+  margin-top: 1.8rem;
+  color: var(--ink-3);
 }
 
-.not-found__links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+.tr-entity__contact a {
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 1100px) {
+  .tr-item {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .tr-top {
+    padding-block: 6.5rem 4.5rem;
+  }
+
+  .tr-top__arch {
+    inset: -2.6rem -0.6rem auto auto;
+    width: 58vw;
+    height: 32rem;
+  }
+
+  .tr-top__grid,
+  .tr-block {
+    grid-template-columns: 1fr;
+  }
+
+  .tr-top__head {
+    position: static;
+  }
+
+  .tr-top__title {
+    font-size: clamp(2.1rem, 9.6vw, 2.9rem);
+  }
+
+  .tr-item {
+    padding: 1.4rem 0 1.5rem;
+  }
+
+  .tr-room {
+    padding-top: calc(9vh + 3.5rem);
+    border-radius: 50% 50% 0 0 / 9vh 9vh 0 0;
+  }
+
+  .tr-block .tr-block__title {
+    font-size: clamp(1.9rem, 8.4vw, 2.5rem);
+  }
+
+  .tr-entity > div {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
 }

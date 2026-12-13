@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { whenStageFree } from '../motion/stage'
 
 // Values are load-bearing, not decorative: don't change `data-agent-id`
 // without coordinating with the Emmi backend, and bump the `?v=` query
@@ -19,7 +20,8 @@ export const WIDGET_ROOT_ID = 'voiceagent-widget-root'
  * changes, so the FAB survives navigation without re-injecting.
  *
  * Client-only and deliberately late: the loader is a third-party script,
- * so it is injected only after `window.load` plus a short idle wait, never
+ * so it is injected only after `window.load` plus a short idle wait (and
+ * not while the hero's arrival is playing), never
  * competing with the fonts, CSS and hydration the LCP depends on (the
  * 2026-09 speed audit measured that critical path at 1–3 s on a mid-range
  * phone; the widget added to it would push the first paint out further).
@@ -51,9 +53,15 @@ export function EmmiWidget() {
 
     // ~300ms after `load`: enough for the browser to paint and settle
     // hydration work, short enough that a visitor scrolling straight to a
-    // CTA finds the FAB already there.
+    // CTA finds the FAB already there. Then wait out a move the visitor is
+    // watching (motion/stage.ts): when the loader adds its root to <body>
+    // the whole document is laid out again (36ms on the home page, measured
+    // 2026-12-13), which used to land in the middle of the hero's arrival.
+    let cancelWait: (() => void) | undefined
     const scheduleInject = () => {
-      timeoutId = window.setTimeout(inject, 300)
+      timeoutId = window.setTimeout(() => {
+        cancelWait = whenStageFree(inject)
+      }, 300)
     }
 
     if (document.readyState === 'complete') scheduleInject()
@@ -63,6 +71,7 @@ export function EmmiWidget() {
       cancelled = true
       window.removeEventListener('load', scheduleInject)
       if (timeoutId !== undefined) window.clearTimeout(timeoutId)
+      cancelWait?.()
       script?.remove()
       document.getElementById(WIDGET_ROOT_ID)?.remove()
     }

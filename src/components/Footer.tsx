@@ -11,94 +11,92 @@ const CONTACT = {
   address: 'Mihai Viteazul 2a, Chișinău, Moldova',
 }
 
-const PRODUCTS = ['legalia', 'emmi', 'precedentia'] as const
+const PRODUCTS = ['legalia', 'precedentia', 'emmi'] as const
 
+const LEGAL = [
+  ['incredere', 'footer.legal.trust'],
+  ['terms-and-conditions', 'footer.legal.terms'],
+  ['privacy-policy', 'footer.legal.privacy'],
+  ['cookie-policy', 'footer.legal.cookies'],
+  ['ai-ethics', 'footer.legal.aiEthics'],
+  ['accessibility', 'footer.legal.accessibility'],
+  ['esg', 'footer.legal.esg'],
+] as const
+
+/**
+ * The site footer: the darkest room, rising as a curve over the end of every
+ * page (`--footer-rise`, see layout.css). Products, company, every legal
+ * page, contacts, and the legal entity line — verify-dist asserts
+ * "IDNO <number>" on every page, so that line must stay.
+ */
 export function Footer() {
   const lang = useLang()
   const year = new Date().getFullYear()
 
   return (
     <footer className="footer">
-      <div className="container footer__grid">
-        <div className="footer__brand">
-          <Link to={localePath(lang, '')} className="footer__logo" aria-label="Applexium">
-            <img src="/brand/applexium-horizontal.png" alt="Applexium" width={726} height={180} />
-          </Link>
-          <p className="footer__copy mono-label">
-            © {year} Applexium. {t(lang, 'footer.rights')}
-          </p>
-          {/* verify-dist asserts "IDNO <number>" on every page. */}
-          <p className="footer__entity mono-label">
-            {`${t(lang, 'footer.operatedBy')} ${LEGAL_ENTITY.name} · IDNO ${LEGAL_ENTITY.idno}`}
-          </p>
-        </div>
+      <div className="footer__top wrap">
+        <Link to={localePath(lang, '')} className="footer__brand" aria-label="Applexium">
+          <img src="/brand/applexium-horizontal.png" alt="" width={726} height={180} loading="lazy" />
+        </Link>
 
-        <nav className="footer__col" aria-label={t(lang, 'nav.products')}>
-          <span className="mono-label">{t(lang, 'nav.products')}</span>
-          <ul>
-            {PRODUCTS.map(id => (
-              <li key={id}>
-                <Link to={localePath(lang, id)}>{id[0].toUpperCase() + id.slice(1)}</Link>
+        <div className="footer__cols">
+          <nav aria-label={t(lang, 'nav.products')}>
+            <p className="footer__head">{t(lang, 'nav.products')}</p>
+            <ul className="footer__list">
+              {PRODUCTS.map((id) => (
+                <li key={id}>
+                  <Link to={localePath(lang, id)}>{id[0].toUpperCase() + id.slice(1)}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={t(lang, 'footer.company')}>
+            <p className="footer__head">{t(lang, 'footer.company')}</p>
+            <ul className="footer__list">
+              <li>
+                <Link to={localePath(lang, 'team')}>{t(lang, 'nav.team')}</Link>
               </li>
-            ))}
-          </ul>
-        </nav>
+              <li>
+                <Link to={localePath(lang, 'projects')}>{t(lang, 'nav.portfolio')}</Link>
+              </li>
+              <li>
+                <Link to={localePath(lang, 'contacts')}>{t(lang, 'nav.contact')}</Link>
+              </li>
+            </ul>
+          </nav>
 
-        <nav className="footer__col" aria-label={t(lang, 'footer.company')}>
-          <span className="mono-label">{t(lang, 'footer.company')}</span>
-          <ul>
-            <li>
-              <Link to={localePath(lang, 'team')}>{t(lang, 'nav.team')}</Link>
-            </li>
-            <li>
-              <Link to={localePath(lang, 'projects')}>{t(lang, 'nav.portfolio')}</Link>
-            </li>
-            <li>
-              <Link to={localePath(lang, 'contacts')}>{t(lang, 'nav.contact')}</Link>
-            </li>
-          </ul>
-        </nav>
+          <nav aria-label={t(lang, 'footer.legal.heading')}>
+            <p className="footer__head">{t(lang, 'footer.legal.heading')}</p>
+            <ul className="footer__list">
+              {LEGAL.map(([slug, key]) => (
+                <li key={slug}>
+                  <Link to={localePath(lang, slug)}>{t(lang, key)}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        <nav className="footer__col" aria-label={t(lang, 'footer.legal.heading')}>
-          <span className="mono-label">{t(lang, 'footer.legal.heading')}</span>
-          <ul>
-            <li>
-              <Link to={localePath(lang, 'incredere')}>{t(lang, 'footer.legal.trust')}</Link>
-            </li>
-            <li>
-              <Link to={localePath(lang, 'terms-and-conditions')}>{t(lang, 'footer.legal.terms')}</Link>
-            </li>
-            <li>
-              <Link to={localePath(lang, 'privacy-policy')}>{t(lang, 'footer.legal.privacy')}</Link>
-            </li>
-            <li>
-              <Link to={localePath(lang, 'cookie-policy')}>{t(lang, 'footer.legal.cookies')}</Link>
-            </li>
-            <li>
-              <Link to={localePath(lang, 'ai-ethics')}>{t(lang, 'footer.legal.aiEthics')}</Link>
-            </li>
-            <li>
-              <Link to={localePath(lang, 'accessibility')}>{t(lang, 'footer.legal.accessibility')}</Link>
-            </li>
-            <li>
-              <Link to={localePath(lang, 'esg')}>{t(lang, 'footer.legal.esg')}</Link>
-            </li>
-          </ul>
-        </nav>
-
-        <div className="footer__col" aria-label={t(lang, 'nav.contact')}>
-          <span className="mono-label">{t(lang, 'nav.contact')}</span>
-          <ul>
-            <li>
-              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-            </li>
-            <li>
-              <a href={`tel:${CONTACT.phone.replace(/\s+/g, '')}`}>{CONTACT.phone}</a>
-            </li>
-            <li>{CONTACT.address}</li>
-          </ul>
+          <div>
+            <p className="footer__head">{t(lang, 'nav.contact')}</p>
+            <ul className="footer__list">
+              <li>
+                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              </li>
+              <li>
+                <a href={`tel:${CONTACT.phone.replace(/\s+/g, '')}`}>{CONTACT.phone}</a>
+              </li>
+              <li>{CONTACT.address}</li>
+            </ul>
+          </div>
         </div>
       </div>
+
+      <p className="footer__legal wrap">
+        © {year} Applexium. {t(lang, 'footer.rights')}{' '}
+        {`${t(lang, 'footer.operatedBy')} ${LEGAL_ENTITY.name} · IDNO ${LEGAL_ENTITY.idno}`}
+      </p>
     </footer>
   )
 }

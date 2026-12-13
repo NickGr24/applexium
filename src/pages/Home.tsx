@@ -1,167 +1,81 @@
-import { CaseCard } from '../components/CaseCard'
+import { Sill } from '../components/Arch'
 import { Faq } from '../components/Faq'
-import { MagneticButton } from '../components/MagneticButton'
-import { MonoLabel } from '../components/MonoLabel'
-import { RevealText } from '../components/RevealText'
-import { Section } from '../components/Section'
+import { Room } from '../components/Room'
 import { Seo } from '../components/Seo'
-import { SplitHeading } from '../components/SplitHeading'
-import { SpotlightCard } from '../components/SpotlightCard'
-import { StatCount } from '../components/StatCount'
-import { localePath, t, useLang } from '../i18n'
-import { CASES } from '../site/cases'
+import { t, useLang } from '../i18n'
 import { faqItems } from '../site/faq'
 import { faqPageJsonLd, organizationJsonLd, webSiteJsonLd } from '../site/jsonld'
 import { TESTIMONIALS } from '../site/testimonials'
-import './cases.css'
 import './home.css'
-import { ClientLogos } from './home/ClientLogos'
-import { HeroSection } from './home/HeroSection'
-import { IconChart, IconChip, IconCloud, IconCode, IconCog, IconShield } from './home/icons'
-import { Manifesto } from './home/Manifesto'
-import { ProductShowcase } from './home/ProductShowcase'
+import { Final } from './home/Final'
+import { Hero } from './home/Hero'
+import { Pillars } from './home/Pillars'
+import { Portfolio } from './home/Portfolio'
+import { Process } from './home/Process'
+import { Products } from './home/Products'
+import { Services } from './home/Services'
+import { Stats } from './home/Stats'
+import { TrustRoom } from './home/TrustRoom'
 
-/** The six services, in bento order. `key` indexes `home.services.*`; the
- * 1st and 6th cards are the wide ones (see `.bento` in home.css). */
-const SERVICES = [
-  { key: 'web', Icon: IconCode },
-  { key: 'ai', Icon: IconChip },
-  { key: 'saas', Icon: IconCloud },
-  { key: 'compliance', Icon: IconShield },
-  { key: 'integrations', Icon: IconCog },
-  { key: 'advisory', Icon: IconChart },
-] as const
-
+/**
+ * The home page — a walk through a colonnade. Twelve blocks, in order:
+ * hero and manifesto (one corridor), pillars, the three product windows,
+ * services, process, portfolio, stats, trust, FAQ, the final room (a second
+ * corridor); the footer is SiteLayout's.
+ *
+ * Every block is still, readable, in-flow HTML on the server and under
+ * reduced motion; motion arms after hydration.
+ */
 export default function Home() {
   const lang = useLang()
 
   return (
     <>
-      <Seo
-        page="home"
-        lang={lang}
-        jsonLd={[organizationJsonLd(lang), webSiteJsonLd(lang), faqPageJsonLd(lang)]}
-      />
+      <Seo page="home" lang={lang} jsonLd={[organizationJsonLd(lang), webSiteJsonLd(lang), faqPageJsonLd(lang)]} />
 
-      <HeroSection lang={lang} />
+      <Hero lang={lang} />
+      <Sill tall />
+      <Pillars lang={lang} />
+      <Products lang={lang} />
+      <Services lang={lang} />
+      <Process lang={lang} />
+      <Portfolio lang={lang} />
 
-      <Manifesto lang={lang} />
-
-      <ProductShowcase lang={lang} />
-
-      <Section
-        id="servicii"
-        index="03"
-        label={t(lang, 'home.services.label')}
-        title={t(lang, 'home.services.title')}
-      >
-        <div className="bento">
-          {SERVICES.map(({ key, Icon }) => (
-            <SpotlightCard
-              key={key}
-              icon={<Icon />}
-              title={t(lang, `home.services.${key}.title`)}
-              text={t(lang, `home.services.${key}.text`)}
-            />
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        id="portofoliu"
-        index="04"
-        label={t(lang, 'home.portfolio.label')}
-        title={t(lang, 'home.portfolio.title')}
-      >
-        <ClientLogos lang={lang} />
-
-        {/* The three case studies (2026-09 audit, item 2) replaced the old
-            external-link cards: the same clients, but now each card opens a
-            page with context, what was built, and — once the client supplies
-            them — results and a quote. */}
-        <div className="case-cards">
-          {CASES.map((item) => (
-            <CaseCard key={item.key} item={item} lang={lang} />
-          ))}
-        </div>
-
-        <div className="cases__more">
-          <MagneticButton variant="ghost" href={localePath(lang, 'projects')}>
-            {t(lang, 'home.portfolio.all')}
-          </MagneticButton>
-        </div>
-      </Section>
-
-      {/* Named testimonials (2026-09 audit, item 2). Renders nothing until
-          src/site/testimonials.ts has real, signed-off quotes; when it
-          does, renumber the sections below (stats becomes 06, and so on). */}
+      {/* Named testimonials. Renders nothing until src/site/testimonials.ts
+          has real, signed-off quotes. */}
       {TESTIMONIALS.length > 0 && (
-        <Section id="referinte" index="05" label={t(lang, 'home.testimonials.label')} title={t(lang, 'home.testimonials.title')}>
-          <div className="testimonials">
+        <Room id="referinte" className="quotes" title={t(lang, 'home.testimonials.title')}>
+          <ul className="quotes__list rows">
             {TESTIMONIALS.map((item) => (
-              <blockquote className="testimonial" key={item.author}>
-                <p>“{t(lang, item.quote)}”</p>
-                <footer>
-                  {item.photo && <img src={item.photo} alt="" loading="lazy" decoding="async" />}
-                  <span>
-                    <b>{item.author}</b>
-                    {item.role}, {item.org}
-                  </span>
-                </footer>
-              </blockquote>
+              <li key={item.author}>
+                <blockquote className="quote">
+                  <p>“{t(lang, item.quote)}”</p>
+                  <footer>
+                    <b>{item.author}</b>, {item.role}, {item.org}
+                  </footer>
+                </blockquote>
+              </li>
             ))}
-          </div>
-        </Section>
+          </ul>
+        </Room>
       )}
 
-      <section className="stats container">
-        <MonoLabel index="05">{t(lang, 'home.stats.label')}</MonoLabel>
-        <SplitHeading as="h2" className="stats__title">
-          {t(lang, 'home.stats.title')}
-        </SplitHeading>
-        <div className="stats__row">
-          <StatCount value={3} label={t(lang, 'home.stats.products.label')} />
-          <StatCount
-            value={7}
-            suffix={t(lang, 'home.stats.platforms.suffix')}
-            label={t(lang, 'home.stats.platforms.label')}
-          />
-          <StatCount
-            value={275}
-            suffix={t(lang, 'home.stats.decisions.suffix')}
-            label={t(lang, 'home.stats.decisions.label')}
-          />
-          <StatCount
-            value={11}
-            suffix={t(lang, 'home.stats.questions.suffix')}
-            label={t(lang, 'home.stats.questions.label')}
-          />
-        </div>
-      </section>
+      <Stats lang={lang} />
+      <TrustRoom lang={lang} />
+      <Sill always />
 
-      <Section
+      <Room
         id="intrebari"
-        index="06"
-        label={t(lang, 'home.faq.label')}
+        className="faq-room"
+        variant="split"
         title={t(lang, 'home.faq.title')}
+        mode="chars"
       >
-        <Faq items={faqItems(lang)} />
-      </Section>
+        {/* The second answer is open on arrival: the first is the long one. */}
+        <Faq items={faqItems(lang)} defaultOpen={1} />
+      </Room>
 
-      <section className="final">
-        <div className="final__inner container">
-          <MonoLabel index="07">{t(lang, 'home.final.label')}</MonoLabel>
-          <SplitHeading as="h2" className="final__title">
-            {t(lang, 'home.final.title')}
-          </SplitHeading>
-          <RevealText>
-            <p className="final__text">{t(lang, 'home.final.text')}</p>
-          </RevealText>
-          <MagneticButton variant="primary" href={localePath(lang, 'contacts')}>
-            {t(lang, 'home.final.button')}
-          </MagneticButton>
-        </div>
-      </section>
+      <Final lang={lang} />
     </>
   )
 }

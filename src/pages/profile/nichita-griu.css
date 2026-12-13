@@ -1,114 +1,155 @@
-/* Nichita Griu's own chapters: the two products he built, and the tech
-   stack behind them. Chip styling (`.chip`, `.chip-row`) is shared with
-   diana-tatar.css's brand tags — see profile.css. */
+/* Nichita Griu's own rooms: the two products he built and the stack. The
+   opening and the last room are profile.css. */
 
-.product-grid {
+/* ---------------------------------------------------------------- built
+   Each product is a window onto its own sky with one real capture of it
+   standing inside, and what it is beside the window. */
+
+.built__row {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 5.5rem);
 }
 
-.product-card {
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-  padding: 2rem;
-  border-radius: 20px;
-  background: var(--bg-raise);
-  border: 1px solid rgb(139 147 167 / 0.15);
-  color: inherit;
-  text-decoration: none;
-  transition:
-    transform 0.35s var(--ease-out),
-    border-color 0.35s var(--ease-out);
-}
-
-.product-card:hover {
-  transform: translateY(-6px);
-  border-color: rgb(31 205 255 / 0.4);
-}
-
-/* Color/width come from global.css's default :focus-visible ring; a card
-   this size just needs a bit more breathing room than the 3px default. */
-.product-card:focus-visible {
-  outline-offset: 4px;
-}
-
-.product-card__head {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-}
-
-.product-card__icon {
+.built__link {
   display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  overflow: hidden;
-  background: rgb(255 255 255 / 0.06);
+  grid-template-columns: clamp(9.5rem, 16.5vw, 15.5rem) minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.6vw, 2.75rem);
+  align-items: end;
 }
 
-.product-card__icon img {
-  max-width: 68%;
-  max-height: 68%;
-  object-fit: contain;
+.built__link:focus-visible {
+  outline-offset: 8px;
+  border-radius: 8px;
 }
 
-.product-card__icon--plate {
-  background: #fff;
+.built__window {
+  aspect-ratio: 5 / 8;
 }
 
-.product-card__icon:not(.product-card__icon--plate) img {
-  max-width: 100%;
-  max-height: 100%;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
+/* The second window stands a step lower: two things, not a pair of cards. */
+.built__item--emmi {
+  margin-top: clamp(2rem, 9vh, 6rem);
 }
 
-.product-card__name {
-  font-family: var(--font-display);
+/* The capture as it is, no drawn device around it: only its own corners.
+   It stands on the window's floor and runs out of the bottom of it. */
+.built__shot {
+  position: absolute;
+  left: 17%;
+  top: 22%;
+  width: 66%;
+  height: auto;
+  border-radius: 9% / 4.2%;
+  box-shadow: 0 1.2rem 2.4rem color-mix(in oklab, black 34%, transparent);
+  translate: 0 calc((0.5 - var(--p, 0.5)) * 14%);
+  transition: scale 1.4s var(--ease);
+  transform-origin: 50% 0;
+}
+
+@media (hover: hover) {
+  .built__link:hover .built__shot {
+    scale: 1.04;
+  }
+}
+
+.built__body {
+  display: block;
+  padding-bottom: 0.4rem;
+}
+
+.built__name {
+  font-size: var(--t-h3);
   font-weight: 500;
-  font-size: 1.3rem;
-  color: var(--ink);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 }
 
-.product-card__text {
-  color: var(--ink-dim);
-  font-size: 0.95rem;
-  line-height: 1.65;
+.built__name .swap {
+  display: inline-grid;
+  margin-left: 0.3rem;
 }
 
-.product-card__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: auto;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--brand-cyan);
-  transition: gap 0.3s var(--ease-out);
+.built__kind {
+  display: block;
+  margin-top: 0.4rem;
+  font-weight: 500;
+  color: var(--ink-3);
 }
 
-.product-card:hover .product-card__cta {
-  gap: 0.75rem;
+.built__text {
+  display: block;
+  max-width: calc(42 * var(--ch));
+  margin-top: 0.9rem;
+  color: var(--ink-2);
+  text-wrap: pretty;
 }
 
-.stack-groups {
+.built__tags {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--t-small);
+  color: var(--ink-3);
+}
+
+/* ---------------------------------------------------------------- stack
+   Four groups read down a hairline: the area, then what is in it. */
+
+.stack__row {
   display: grid;
-  gap: 1.75rem;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+  align-items: baseline;
+  padding: 1.3rem 0;
 }
 
-.stack-group h3 {
-  margin-bottom: 0.9rem;
+.stack__group {
+  font-size: var(--t-body);
+  font-weight: 500;
+  color: var(--ink-3);
 }
 
-@media (max-width: 720px) {
-  .product-grid {
+.stack__items {
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 1.45;
+}
+
+.stack {
+  padding-bottom: var(--room-y);
+}
+
+@media (max-width: 860px) {
+  .built__row {
     grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+
+  .built__link {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+
+  .built__window {
+    width: min(58%, 15rem);
+  }
+
+  /* On a phone the two windows stand left and right of the walk. */
+  .built__item--emmi {
+    margin-top: 0;
+  }
+
+  .built__item--emmi .built__window {
+    margin-left: auto;
+  }
+
+  .stack__row {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    padding: 1.1rem 0;
+  }
+
+  .stack__group {
+    font-size: var(--t-small);
   }
 }

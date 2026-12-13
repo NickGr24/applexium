@@ -1,0 +1,2671 @@
+/* A2 · GALERIE
+   A promenade along one long gallery wall. Every colour below is built from
+   the active palette's tokens (shared/palettes.tsx) and from the daylight
+   variables (Daylight.tsx); pure white and black appear only with alpha, for
+   fog, grain and the plates under client marks. */
+
+:root {
+  /* Default palette — azur — so nothing flashes before the script runs. */
+  --ground: #e3eaf6;
+  --haze: #c9d7f1;
+  --light: #ffecd6;
+  --ink: #0e1538;
+  --ink-2: #4a5478;
+  --ink-3: #2a3358;
+  --line: rgba(14, 21, 56, 0.16);
+  --paper: #f8faff;
+  --accent: #245efe;
+  --footer: #0e1538;
+  --vignette: rgba(20, 40, 110, 0.14);
+  --sky-air:
+    radial-gradient(60% 55% at 78% 18%, rgba(201, 215, 241, 0.95), transparent 70%),
+    radial-gradient(55% 60% at 12% 82%, rgba(255, 236, 214, 0.85), transparent 70%), #e3eaf6;
+  --sky-legalia: linear-gradient(180deg, #bcb2f6 0%, #d2caf6 55%, #e8e2f6 100%);
+  --sky-precedentia: linear-gradient(180deg, #0c1030 0%, #1b2254 48%, #3b4182 84%, #7a76b4 100%);
+  --sky-emmi: linear-gradient(180deg, #ffe3cd 0%, #ffcfae 50%, #fbb493 100%);
+  --sky-sun: linear-gradient(180deg, #ffe9d2 0%, #ffd3b2 55%, #f7b99c 100%);
+
+  /* The hour, as Daylight.tsx writes it (these are the morning values). */
+  --day: 0;
+  --sun-g: 118deg;
+  --sun-o: 0.8;
+  --warm: 0.1;
+  --dusk: 0;
+  --sun-x: 0%;
+  --sun-skew: 26deg;
+
+  /* The wall at this hour: the ground, warmed by the light, cooled by dusk. */
+  --wall: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--ink) 62%, var(--accent)) calc(var(--dusk) * 10%),
+    color-mix(in oklab, var(--light) calc(var(--warm) * 42%), var(--ground))
+  );
+  /* The light itself: nearly white at noon, the palette's own warm at dusk. */
+  --shaft: color-mix(in oklab, var(--light) calc(34% + var(--warm) * 66%), white);
+
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --serif: 'Boska', 'Iowan Old Style', 'Times New Roman', serif;
+  --sans: 'Switzer', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html {
+  background: var(--ground);
+}
+
+body {
+  font: 400 1.0625rem/1.5 var(--sans);
+  color: var(--ink);
+  background: var(--ground);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 105rem;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* ------------------------------------------------------------- daylight */
+
+.day {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.day__wall,
+.day__shafts {
+  position: absolute;
+  inset: 0;
+}
+
+.day__wall {
+  background: var(--wall);
+}
+
+/* Two shafts of one sun. Their angle goes from steep (morning) through nearly
+   upright (noon) to long and raking (golden hour); plain alpha, no blending. */
+.day__shafts {
+  opacity: var(--sun-o);
+  background:
+    linear-gradient(
+      var(--sun-g),
+      transparent calc(24% + var(--sun-x)),
+      color-mix(in oklab, var(--shaft) 38%, transparent) calc(36% + var(--sun-x)),
+      color-mix(in oklab, var(--shaft) 62%, transparent) calc(43% + var(--sun-x)),
+      color-mix(in oklab, var(--shaft) 20%, transparent) calc(54% + var(--sun-x)),
+      transparent calc(64% + var(--sun-x))
+    ),
+    linear-gradient(
+      var(--sun-g),
+      transparent calc(66% + var(--sun-x)),
+      color-mix(in oklab, var(--shaft) 34%, transparent) calc(73% + var(--sun-x)),
+      color-mix(in oklab, var(--shaft) 10%, transparent) calc(80% + var(--sun-x)),
+      transparent calc(88% + var(--sun-x))
+    );
+}
+
+/* ---------------------------------------------------------------- type */
+
+/* The human register. Boska's italic sits a touch small beside Switzer, so it
+   is optically enlarged wherever the two share a line. */
+.serif {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  font-size: 1.07em;
+}
+
+.kicker {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.kicker--quiet {
+  color: var(--ink-2);
+}
+
+.h2 {
+  font-size: clamp(2.3rem, 5.4vw, 5.2rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  max-width: 15em;
+  text-wrap: balance;
+}
+
+.h2 .serif {
+  letter-spacing: -0.025em;
+}
+
+/* Title words are their own masks; the padding keeps comma-below diacritics
+   (ș ț) and the italic's overhang inside the clip. `clip`, not `hidden`, so
+   each word keeps its text baseline next to the other register. */
+.tw {
+  display: inline-block;
+  overflow: clip;
+  padding: 0.14em 0.16em 0.28em;
+  margin: -0.14em -0.16em -0.28em;
+}
+
+.tw__in,
+.tc {
+  display: inline-block;
+}
+
+.title--slide .tw,
+.title--flip .tw {
+  overflow: visible;
+}
+
+/* ------------------------------------------------------------- controls */
+
+.arrow {
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  overflow: hidden;
+}
+
+.arrow svg {
+  position: absolute;
+  inset: 0;
+  transition: translate 0.6s var(--ease);
+}
+
+.arrow svg:last-child {
+  translate: -130% -130%;
+}
+
+a:hover .arrow svg:first-child,
+.door__link:focus-visible .arrow svg:first-child {
+  translate: 130% 130%;
+}
+
+a:hover .arrow svg:last-child,
+.door__link:focus-visible .arrow svg:last-child {
+  translate: 0 0;
+}
+
+.pill {
+  display: inline-flex;
+  padding: 0.95rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition:
+    background-color 0.5s var(--ease),
+    color 0.5s var(--ease),
+    box-shadow 0.6s var(--ease);
+}
+
+.pill__in {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.pill--ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pill--ink:hover {
+  background: color-mix(in oklab, var(--ink) 84%, var(--paper));
+}
+
+.pill--light,
+.pill--glow {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.pill--light:hover {
+  background: color-mix(in oklab, var(--paper) 70%, white);
+}
+
+/* The last call to action is the one lit thing in the night. */
+.pill--glow {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--light) 70%, transparent),
+    0 0 2.6rem 0.3rem color-mix(in oklab, var(--light) 46%, transparent),
+    0 0 8rem 1.6rem color-mix(in oklab, var(--accent) 34%, transparent);
+}
+
+.pill--glow:hover {
+  box-shadow:
+    0 0 0 1px var(--light),
+    0 0 3.4rem 0.7rem color-mix(in oklab, var(--light) 64%, transparent),
+    0 0 10rem 2.6rem color-mix(in oklab, var(--accent) 46%, transparent);
+}
+
+.pill--line {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.pill--line:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.2rem;
+  font-weight: 500;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.6s var(--ease);
+}
+
+a.textlink:hover {
+  background-size: 0 1px;
+  background-position: 100% 100%;
+}
+
+/* --------------------------------------------------------------- cursor */
+
+.cur {
+  display: none;
+}
+
+html.has-cursor.is-cursor-in .cur {
+  display: block;
+}
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+.cur__dot,
+.cur__ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 95;
+  pointer-events: none;
+}
+
+.cur__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.25rem 0 0 -0.25rem;
+  border-radius: 50%;
+  background: white;
+  mix-blend-mode: difference;
+  transition: scale 0.45s var(--ease);
+}
+
+.cur__dot.is-off {
+  scale: 0;
+}
+
+.cur__ring {
+  display: grid;
+  place-items: center;
+  width: 5.8rem;
+  height: 5.8rem;
+  margin: -2.9rem 0 0 -2.9rem;
+}
+
+.cur__ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px white;
+  mix-blend-mode: difference;
+  scale: 0.42;
+  transition:
+    scale 0.6s var(--ease),
+    background-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.cur__ring.is-link::before {
+  scale: 0.74;
+}
+
+.cur__ring.is-drag::before {
+  scale: 0.86;
+}
+
+.cur__ring.is-word::before {
+  scale: 1;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--paper) 46%, transparent);
+  mix-blend-mode: normal;
+}
+
+.cur__ring.is-down::before {
+  scale: 0.34;
+}
+
+.cur__ring.is-word.is-down::before,
+.cur__ring.is-drag.is-down::before {
+  scale: 0.8;
+}
+
+.cur__word {
+  position: relative;
+  max-width: 4.8rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--paper);
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 0.35s var(--ease),
+    scale 0.6s var(--ease);
+}
+
+.cur__ring.is-word .cur__word {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Two chevrons: the wall can be pulled either way. */
+.cur__drag {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.25rem;
+  opacity: 0;
+  mix-blend-mode: difference;
+  transition: opacity 0.35s var(--ease);
+}
+
+.cur__ring.is-drag .cur__drag {
+  opacity: 1;
+}
+
+.cur__drag i {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-left: 1.5px solid white;
+  border-bottom: 1.5px solid white;
+  rotate: 45deg;
+}
+
+.cur__drag i:last-child {
+  rotate: -135deg;
+}
+
+/* ------------------------------------------------- grain and vignette */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background:
+    radial-gradient(125% 95% at 50% 42%, transparent 58%, var(--vignette) 100%),
+    /* Film grain, not speckle: the noise sets each grain's tone (dark to light
+       around mid-grey) at one low alpha, so it never thresholds into dots and
+       never shifts the palette underneath. Drawn at half size to stay fine. */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.2 0 0 0 -.6 2.2 0 0 0 -.6 2.2 0 0 0 -.6 0 0 0 0 .13'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+      0 0 / 128px 128px;
+}
+
+/* ------------------------------------------------------------------ skies
+   Posters for the WebGL slots: the whole visual under reduced motion, without
+   WebGL2, and until the first frame. */
+
+.sky {
+  position: absolute;
+  inset: 0;
+}
+
+.sky--air {
+  background: var(--sky-air);
+}
+
+.sky--legalia {
+  background: var(--sky-legalia);
+}
+
+.sky--precedentia {
+  background: var(--sky-precedentia);
+}
+
+.sky--emmi {
+  background: var(--sky-emmi);
+}
+
+/* Night, made from the palette's own ink and accent, with the last of the
+   day's light along the horizon. */
+.sky--night {
+  background:
+    radial-gradient(90% 46% at 50% 108%, color-mix(in oklab, var(--light) 42%, transparent), transparent 70%),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--ink) 86%, black) 0%,
+      color-mix(in oklab, var(--ink) 84%, var(--accent)) 46%,
+      color-mix(in oklab, var(--ink) 56%, var(--accent)) 100%
+    );
+}
+
+.bit {
+  width: 100%;
+  height: 100%;
+}
+
+.bit canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Galaxy writes dim glow with a high alpha, which darkens anything lighter
+   than black behind it; screened over its poster, the stars can only add
+   light. (On the fading wrapper, not the canvas: the wrapper's opacity
+   animation isolates whatever is inside it.) */
+.pw--precedentia .scene__canvas,
+.final .scene__canvas {
+  mix-blend-mode: screen;
+}
+
+/* ----------------------------------------------------------------- arch */
+
+/* A recess in the wall: fog that thins toward the floor, the wall's own
+   thickness as a crescent on the shadowed side, a hair of light on the other.
+   No mask: the crescent is simply covered by wall colour as it goes down. */
+.arch {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  border-radius: 999vmax 999vmax 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.48) 42%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.arch::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 1.5vw 0 0 0 color-mix(in oklab, var(--haze) 62%, transparent),
+    inset -2px 0 0 0 color-mix(in oklab, var(--shaft) 80%, transparent);
+}
+
+.arch::after {
+  content: '';
+  position: absolute;
+  inset: 44% 0 0 0;
+  background: linear-gradient(180deg, transparent, var(--wall) 92%);
+}
+
+/* Light falling through an arch onto the wall beside it. The skew is the
+   sun's height: as the day goes on the patch leans further and reaches longer. */
+.cast {
+  position: absolute;
+  display: block;
+  border-radius: 999vmax 999vmax 0 0;
+  transform-origin: 50% 100%;
+  transform: skewX(calc(var(--sun-skew) * -1));
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--shaft) 78%, transparent) 0%,
+    color-mix(in oklab, var(--shaft) 40%, transparent) 55%,
+    transparent 100%
+  );
+  opacity: calc(0.3 + var(--warm) * 0.6);
+}
+
+.deco {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ nav */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--pad);
+  transition: transform 0.7s var(--ease);
+}
+
+.nav.is-hidden {
+  transform: translateY(-120%);
+}
+
+.nav__brand,
+.nav__links {
+  border-radius: 999px;
+  transition: background-color 0.5s var(--ease);
+}
+
+.nav__brand {
+  display: block;
+  padding: 0.55rem 0.9rem;
+  margin-left: -0.9rem;
+}
+
+.nav__brand img {
+  height: 1.55rem;
+  width: auto;
+}
+
+.nav__links {
+  display: flex;
+  gap: 0.1rem;
+  padding: 0.3rem;
+  margin-right: -0.3rem;
+}
+
+.nav__links a {
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.4s var(--ease);
+}
+
+.nav__links a:hover {
+  background: color-mix(in oklab, var(--ink) 8%, transparent);
+}
+
+/* Once the page has moved, the chrome carries its own piece of wall so it
+   stays legible over any sky. */
+.nav.is-scrolled .nav__brand,
+.nav.is-scrolled .nav__links {
+  background: color-mix(in oklab, var(--ground) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.nav__links .nav__cta {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 0.35rem;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.nav__links .nav__cta:hover {
+  background: color-mix(in oklab, var(--ink) 84%, var(--paper));
+}
+
+/* Between the hero and the last scene there is otherwise no way to book
+   without walking the whole wall; the scrolled chrome carries it. */
+.nav.is-scrolled .nav__cta {
+  display: inline-flex;
+  animation: cta-in 0.7s var(--ease) both;
+}
+
+@keyframes cta-in {
+  from {
+    opacity: 0;
+    translate: 0.6rem 0;
+  }
+}
+
+.nav__toggle {
+  display: none;
+  position: relative;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  background: var(--paper);
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.nav__toggle span {
+  width: 0.32rem;
+  height: 0.32rem;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: translate 0.5s var(--ease);
+}
+
+.nav__toggle[aria-expanded='true'] span:first-child {
+  translate: 0.31rem 0;
+}
+
+.nav__toggle[aria-expanded='true'] span:last-child {
+  translate: -0.31rem 0;
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 7rem var(--pad) 2.5rem;
+  background: var(--ground);
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 0.8s var(--ease),
+    visibility 0s 0.8s;
+}
+
+.menu.is-open {
+  clip-path: inset(0);
+  visibility: visible;
+  transition:
+    clip-path 0.8s var(--ease),
+    visibility 0s;
+}
+
+.menu nav {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.menu nav a {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(2.6rem, 12vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+/* ----------------------------------------------------------------- hero */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: max(100svh, 46rem);
+  overflow: clip;
+}
+
+.hero__air {
+  z-index: -2;
+}
+
+/* The morning air thins into plain wall where the promenade begins. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: -1;
+  height: 34%;
+  background: linear-gradient(180deg, transparent, var(--wall) 92%);
+  pointer-events: none;
+}
+
+.hero__arches {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* One sun, high on the left: a cool shaft across the wall and a pool of it on
+   the floor under the middle arch. */
+.hero__shaft {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    transparent 30%,
+    color-mix(in oklab, var(--shaft) 40%, transparent) 41%,
+    color-mix(in oklab, var(--shaft) 62%, transparent) 47%,
+    color-mix(in oklab, var(--shaft) 18%, transparent) 57%,
+    transparent 66%
+  );
+}
+
+.hero__pool {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 62vw;
+  height: 30%;
+  translate: -42% 0;
+  transform-origin: 50% 100%;
+  background: radial-gradient(50% 100% at 50% 100%, color-mix(in oklab, var(--light) 70%, transparent), transparent 100%);
+}
+
+/* Three depths. Far things lag behind the scroll the most and answer the
+   pointer the least. */
+.hero .arch--back {
+  left: 50%;
+  bottom: 0;
+  width: 37vw;
+  height: 86%;
+  translate: calc(-50% + var(--mx, 0) * -8px) calc(var(--p, 0) * 20vh + var(--my, 0) * -5px);
+}
+
+.hero .arch--left {
+  left: -7vw;
+  bottom: 0;
+  width: 24vw;
+  height: 60%;
+  translate: calc(var(--mx, 0) * -18px) calc(var(--p, 0) * 11vh + var(--my, 0) * -10px);
+}
+
+.hero .arch--right {
+  right: -4vw;
+  bottom: 0;
+  width: 21vw;
+  height: 95%;
+  translate: calc(var(--mx, 0) * -32px) calc(var(--p, 0) * 3vh + var(--my, 0) * -16px);
+}
+
+.hero .arch::after {
+  display: none;
+}
+
+.hero__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 7.5rem var(--pad) 2.5rem;
+  text-align: center;
+  translate: 0 calc(var(--p, 0) * -6vh);
+}
+
+.hero__title {
+  margin-top: 1.5rem;
+  font-size: clamp(2.15rem, 5.8vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.hero__title .serif {
+  letter-spacing: -0.02em;
+}
+
+/* Each line is its own mask; the padding keeps comma-below diacritics and the
+   italic's overhang inside it. */
+.line {
+  display: block;
+  overflow: hidden;
+  padding: 0.05em 0.14em 0.16em;
+  margin: -0.05em -0.14em -0.16em;
+}
+
+.line__in {
+  display: block;
+  text-wrap: balance;
+}
+
+.hero__sub {
+  margin-top: 1.9rem;
+  max-width: 58ch;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem 1.8rem;
+  margin-top: 2.3rem;
+}
+
+.hero__trust {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0 var(--pad) 2.4rem;
+}
+
+.hero__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem clamp(1.4rem, 3.4vw, 3.4rem);
+}
+
+/* Quietened to one tone so six different marks read as a row, not a banner. */
+.hero__logos img {
+  width: auto;
+  height: 2.05rem;
+  filter: grayscale(1) contrast(1.12);
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+}
+
+.hero__logos .is-tall img {
+  height: 3.1rem;
+}
+
+/* EU lockups carry two lines of small lettering beside the flag; at wordmark
+   height they turn into microtext, so they get the height of the seals. */
+.hero__logos .is-wide img {
+  height: 2.8rem;
+}
+
+/* ================================================================= WALK
+   Default (no script, reduced motion, short viewports): an ordinary vertical
+   run — statement, three doors, three open windows. `.walk--h` turns the same
+   markup into the sideways promenade. */
+
+.walk {
+  position: relative;
+}
+
+.walk__anchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.walk__stage {
+  position: relative;
+}
+
+.walk__far,
+.walk__fore,
+.walk__progress {
+  display: none;
+}
+
+.walk__text {
+  padding: clamp(6rem, 20vh, 13rem) var(--pad) 0;
+}
+
+/* ---- manifesto */
+
+.mani {
+  max-width: 78rem;
+}
+
+.mani__text {
+  font-size: clamp(1.9rem, 4.3vw, 4.4rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.mani__lead {
+  display: block;
+  margin-bottom: 0.3em;
+  font-size: 1.32em;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.mani__tail {
+  display: block;
+  max-width: 25em;
+  margin-left: clamp(0rem, 9vw, 10rem);
+  font-size: 0.8em;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+}
+
+/* --w is how many words the walk has reached; without it every word is ink. */
+.mani .w {
+  opacity: clamp(0.16, calc(var(--w, 999) - var(--i)), 1);
+}
+
+/* ---- pillars: three doors */
+
+.pil__head {
+  margin-top: clamp(6rem, 20vh, 13rem);
+}
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5vw;
+  align-items: end;
+  padding: clamp(2.5rem, 7vh, 5rem) var(--pad) 0;
+}
+
+.door {
+  position: relative;
+  height: 34rem;
+  container-type: inline-size;
+}
+
+.door--custom {
+  height: 30rem;
+}
+
+.door--legal {
+  height: 32rem;
+}
+
+.door__link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: 37cqw 10cqw 0;
+  border-radius: 999vmax 999vmax 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.66) 52%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: auto;
+}
+
+.door__link:focus-visible {
+  outline-offset: -6px;
+  border-radius: 999vmax 999vmax 0 0;
+}
+
+/* The wall's thickness, as on every arch. */
+.door__link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--ink) 20%, transparent),
+    inset 1.3vw 0 0 0 color-mix(in oklab, var(--haze) 72%, transparent),
+    inset -2px 0 0 0 color-mix(in oklab, var(--shaft) 80%, transparent);
+  pointer-events: none;
+}
+
+.door__link::after {
+  content: '';
+  position: absolute;
+  inset: 62% 0 0 0;
+  background: linear-gradient(180deg, transparent, var(--wall) 94%);
+  pointer-events: none;
+}
+
+/* The room beyond lights up as you come level with the door. */
+.door__light {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--shaft) 96%, transparent) 0%,
+    color-mix(in oklab, var(--shaft) 60%, transparent) 52%,
+    transparent 92%
+  );
+  opacity: var(--near, 1);
+}
+
+.door__body,
+.door__go {
+  position: relative;
+  z-index: 1;
+}
+
+.door__title {
+  font-size: clamp(1.4rem, 9.2cqw, 2.3rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.door__text {
+  margin-top: 0.9rem;
+  max-width: 30ch;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.door__go {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  margin-top: 1.5rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--ink);
+  transition:
+    background-color 0.5s var(--ease),
+    color 0.5s var(--ease);
+}
+
+.door__link:hover .door__go,
+.door__link:focus-visible .door__go {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---- product windows */
+
+.walk__products {
+  position: relative;
+  margin-top: clamp(4rem, 12vh, 8rem);
+}
+
+.pw {
+  position: relative;
+  min-height: max(100svh, 46rem);
+  overflow: clip;
+  pointer-events: none;
+  /* The opening, in the stage's own space (Walk.tsx writes pixels here; these
+     are the open state). */
+  --l: 18%;
+  --r: 18%;
+  --t: 5vh;
+  --b: 0px;
+  --rad: 32vw;
+  /* Where the window stands relative to the middle of the stage. */
+  --wx: 0px;
+  /* How far it has opened, and how far the copy has arrived. */
+  --o: 1;
+  --q: 2;
+  --name-top: 18%;
+  --name-size: clamp(4.2rem, 15vw, 15rem);
+}
+
+/* A keyboard user can reach a CTA before walking to its window; arriving in
+   full on focus keeps the control and its ring from being hidden. */
+.pw:has(:focus-visible) {
+  --q: 2 !important;
+}
+
+.pw__open {
+  position: absolute;
+  inset: 0;
+  /* The radius is always half the opening's width: a true arch throughout. */
+  clip-path: inset(var(--t) var(--r) var(--b) var(--l) round var(--rad) var(--rad) 0 0);
+}
+
+/* The sky settles as you step up to it. */
+.pw__sky {
+  scale: calc(1.14 - var(--o) * 0.14);
+}
+
+/* Emmi's threads run under the copy, in the lower third of the sky. */
+.pw--emmi .scene__canvas {
+  translate: 0 27%;
+}
+
+.pw--precedentia {
+  --name-size: clamp(4rem, 13vw, 13rem);
+}
+
+/* The giant name is set twice in the same place — ink on the wall, the sky's
+   own colour inside the opening — so it changes colour exactly at the rim. */
+.pw__name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--name-top);
+  margin: 0;
+  font-size: var(--name-size);
+  font-weight: 200;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pw--ink .pw__name--in {
+  color: color-mix(in oklab, var(--accent) 82%, var(--ink));
+}
+
+.pw--light .pw__name--in,
+.pw--light .pw__body {
+  color: var(--paper);
+}
+
+.pw--light :focus-visible {
+  outline-color: var(--light);
+}
+
+.pw__body {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--name-top) + var(--name-size) + 1.6rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(54vw, 62rem);
+  translate: calc(-50% + var(--wx)) 0;
+  text-align: center;
+}
+
+.pw__body a {
+  pointer-events: auto;
+}
+
+.walk--h .pw:not(.is-open) .pw__body a {
+  pointer-events: none;
+}
+
+.pw__line {
+  max-width: 36ch;
+  font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.pw__facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 clamp(1.2rem, 2.4vw, 2.6rem);
+  width: 100%;
+  margin: 2rem 0 2.2rem;
+  text-align: left;
+}
+
+.pw__facts li {
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  font-size: 1rem;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+/* Arrive one after another as the camera closes in (--q runs 0..1 over the
+   last stretch before the window is centred; without it everything is simply
+   there), and leave together when the window closes behind you. */
+.pw__line,
+.pw__facts li,
+.pw__body .pill,
+.phone {
+  --a: clamp(0, calc((var(--q, 2) - var(--at, 0)) * 6), 1);
+  --k: clamp(0, calc((var(--o, 1) - 0.45) * 3), 1);
+  opacity: calc(var(--a) * var(--k));
+}
+
+.pw__line,
+.pw__facts li,
+.pw__body .pill {
+  translate: 0 calc((1 - var(--a)) * 1.4rem);
+}
+
+.pw__line {
+  --at: 0.04;
+}
+.pw__facts li:nth-child(1) {
+  --at: 0.2;
+}
+.pw__facts li:nth-child(2) {
+  --at: 0.32;
+}
+.pw__facts li:nth-child(3) {
+  --at: 0.44;
+}
+.pw__body .pill {
+  --at: 0.58;
+}
+
+/* Legalia's own screens stand at the foot of its window, two either side of
+   the call to action, each at its own depth. Nothing bends them. */
+.pw__media {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.phone {
+  position: absolute;
+  left: calc(50% + var(--x));
+  top: var(--y);
+  width: var(--pw, 9.6vw);
+  overflow: hidden;
+  border-radius: calc(var(--pw, 9.6vw) * 0.13);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ink) 14%, transparent),
+    0 2.4rem 4rem -2rem color-mix(in oklab, var(--ink) 46%, transparent);
+  translate: calc(-50% + var(--wx) * var(--depth, 1)) calc((1 - var(--a)) * 22%);
+}
+
+.phone img,
+.phone video {
+  width: 100%;
+  height: auto;
+}
+
+/* --hang is the distance from the top of the copy to the CTA: the screens
+   start level with it, never over the facts. */
+.pw__media {
+  --hang: calc(var(--name-top) + var(--name-size) + 15.4rem);
+}
+.phone--a {
+  --x: -25.2vw;
+  --y: calc(var(--hang) + 2.6rem);
+  --depth: 0.96;
+  --at: 0.3;
+}
+.phone--b {
+  --x: -14.6vw;
+  --y: var(--hang);
+  --depth: 1.04;
+  --at: 0.4;
+}
+.phone--v {
+  --x: 14.6vw;
+  --y: calc(var(--hang) - 0.6rem);
+  --depth: 1.05;
+  --at: 0.5;
+}
+.phone--c {
+  --x: 25.2vw;
+  --y: calc(var(--hang) + 3.2rem);
+  --depth: 0.97;
+  --at: 0.6;
+}
+
+/* Lettering on the rim (bits/CurvedLoop). */
+.rim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rim__text {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  fill: var(--ink);
+}
+
+/* ---------------------------------------------- the promenade (script on) */
+
+.walk--h .walk__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  touch-action: pan-y;
+}
+
+.walk--h .walk__stage.is-dragging {
+  user-select: none;
+}
+
+.walk--h .walk__layer {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.walk--h .walk__far {
+  display: block;
+  z-index: 1;
+  --r: 0.32;
+  /* The far arcade is a long way off: it must never be mistaken for a door. */
+  opacity: 0.5;
+}
+
+/* The promenade has no top or bottom edge. These two bands belong to the
+   track, not to the sticky stage, so they leave with the section before and
+   arrive with the one after: columns and arches fade into plain wall there. */
+.walk--h::before,
+.walk--h::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  height: 26vh;
+  pointer-events: none;
+}
+
+.walk--h::before {
+  top: 0;
+  background: linear-gradient(180deg, var(--wall) 8%, transparent);
+}
+
+.walk--h::after {
+  bottom: 0;
+  background: linear-gradient(0deg, var(--wall) 8%, transparent);
+}
+
+.walk--h .walk__wall {
+  z-index: 2;
+  --r: 1;
+}
+
+.walk--h .walk__products {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  margin: 0;
+  pointer-events: none;
+}
+
+.walk--h .walk__text {
+  z-index: 4;
+  --r: 1.18;
+}
+
+.walk--h .walk__fore {
+  display: block;
+  z-index: 6;
+  --r: 2.3;
+}
+
+/* A thing at station --s is centred when the camera stands there. */
+.walk--h .at {
+  position: absolute;
+  left: calc(50% + var(--s) * var(--r) * var(--u, 1vw));
+}
+
+.walk--h .walk__far .arch {
+  bottom: 0;
+  width: calc(var(--aw) * 1vw);
+  height: var(--ah);
+  translate: -50% 0;
+}
+
+.walk--h .mani {
+  top: 50%;
+  width: min(74vw, 84rem);
+  max-width: none;
+  translate: -50% -52%;
+}
+
+.walk--h .pil__head {
+  top: 46%;
+  width: max-content;
+  max-width: 46vw;
+  margin: 0;
+  translate: -50% -50%;
+}
+
+.walk--h .doors {
+  display: contents;
+}
+
+.walk--h .door {
+  bottom: 0;
+  width: 24vw;
+  height: 76%;
+  translate: -50% 0;
+}
+
+.walk--h .door--custom {
+  height: 64%;
+  width: 26vw;
+}
+
+.walk--h .door--legal {
+  height: 71%;
+}
+
+.walk--h .pw {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+
+.pw.is-parked .pw__open {
+  clip-path: inset(0 0 100% 0);
+}
+
+.pw.is-parked .pw__name--wall,
+.pw.is-parked .rim {
+  visibility: hidden;
+}
+
+/* Foreground columns: closer than anything else, so they pass fastest and,
+   being out of focus, have no hard edge — the softness is in the gradient. */
+.col {
+  top: -6%;
+  width: calc(var(--cw) * 1vw);
+  height: 112%;
+  translate: -50% 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklab, var(--wall) 85%, var(--ink)) 10%,
+    color-mix(in oklab, var(--wall) 95%, var(--ink)) 24%,
+    color-mix(in oklab, var(--shaft) 74%, var(--wall)) 46%,
+    var(--wall) 68%,
+    color-mix(in oklab, var(--wall) 82%, var(--ink)) 90%,
+    transparent 100%
+  );
+}
+
+/* Where you are along the wall. */
+.walk--h .walk__progress {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 1.6rem;
+  z-index: 7;
+  width: min(28rem, 52vw);
+  height: 1px;
+  translate: -50% 0;
+  background: var(--line);
+  pointer-events: none;
+}
+
+.walk__progress i {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.walk__progress b {
+  position: absolute;
+  top: -3px;
+  left: calc(var(--at) * 100%);
+  width: 1px;
+  height: 7px;
+  background: color-mix(in oklab, var(--ink) 50%, transparent);
+}
+
+/* ------------------------------------------------------------- services */
+
+.svc,
+.proc,
+.pf,
+.stats,
+.trust {
+  position: relative;
+  isolation: isolate;
+}
+
+.svc {
+  padding-block: clamp(6rem, 18vh, 12rem) clamp(2rem, 6vh, 4rem);
+}
+
+.svc .arch--v1 {
+  right: 6vw;
+  bottom: -4vh;
+  width: 26vw;
+  height: 78%;
+  translate: 0 calc((var(--p, 0.5) - 0.5) * -22vh);
+}
+
+.svc .cast--v1 {
+  right: 34vw;
+  bottom: -4vh;
+  width: 22vw;
+  height: 58%;
+}
+
+.svc__list {
+  position: relative;
+  margin-top: clamp(3rem, 9vh, 6rem);
+}
+
+.svc__row {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hairlines are drawn, left to right, the first time the list comes into
+   view. `is-armed` is set by script, so without it they are simply there. */
+.svc__row::before,
+.svc__list::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: 0 50%;
+  transition: scale 1.5s var(--ease);
+  transition-delay: calc(var(--i, 6) * 90ms);
+}
+
+.svc__row::before {
+  top: 0;
+}
+
+.svc__list::after {
+  bottom: 0;
+}
+
+.svc__list.is-armed:not(.is-in) .svc__row::before,
+.svc__list.is-armed:not(.is-in)::after {
+  scale: 0 1;
+}
+
+.svc__cell {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 2rem;
+  align-items: baseline;
+  max-width: 105rem;
+  margin-inline: auto;
+  padding: clamp(1.4rem, 3.2vh, 2.3rem) var(--pad);
+}
+
+.svc__title {
+  font-size: clamp(1.5rem, 3.1vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.svc__text {
+  max-width: 44ch;
+  color: var(--ink-3);
+}
+
+/* The ink echo: the same row again in the other register, wiped in from the
+   edge the pointer came through (the wipe is two opposite translations). */
+.svc__band {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(101%);
+  pointer-events: none;
+}
+
+.svc__band .svc__cell {
+  height: 100%;
+}
+
+.svc__band .svc__title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.62rem, 3.35vw, 3.25rem);
+  letter-spacing: -0.02em;
+}
+
+.svc__band .svc__text {
+  color: color-mix(in oklab, var(--paper) 82%, var(--ink));
+}
+
+/* -------------------------------------------------------------- process */
+
+.proc {
+  padding-block: clamp(5rem, 14vh, 10rem) clamp(4rem, 10vh, 7rem);
+}
+
+.proc__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.6vw, 3rem);
+  margin-top: clamp(2rem, 6vh, 4rem);
+}
+
+.proc__step {
+  /* How much of the golden light has reached this arch. */
+  --f: clamp(0, calc(var(--p, 1) * 4.6 - var(--i) * 1.05), 1);
+}
+
+/* Every niche has the same floor; the arches in them climb. */
+.proc__niche {
+  display: flex;
+  align-items: flex-end;
+  height: clamp(15rem, 25vw, 23rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.proc__arch {
+  position: relative;
+  width: min(100%, 15rem);
+  height: calc(52% + var(--i) * 16%);
+  overflow: hidden;
+  border-radius: 999vmax 999vmax 0 0;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.proc__fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  transform: scaleY(var(--f));
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--shaft) 96%, transparent) 0%,
+    color-mix(in oklab, var(--shaft) 70%, transparent) 60%,
+    color-mix(in oklab, var(--shaft) 30%, transparent) 100%
+  );
+}
+
+.proc__num {
+  position: absolute;
+  left: 50%;
+  bottom: 0.4rem;
+  font-size: clamp(3.4rem, 6.4vw, 6.4rem);
+  font-weight: 200;
+  line-height: 1;
+  translate: -50% calc((1 - var(--f)) * 0.6rem);
+  opacity: calc(0.28 + var(--f) * 0.72);
+}
+
+.proc__title {
+  margin-top: 1.3rem;
+  font-size: clamp(1.3rem, 1.9vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.proc__text {
+  max-width: 30ch;
+  margin-top: 0.6rem;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------ portfolio */
+
+.pf {
+  padding-block: clamp(5rem, 14vh, 10rem);
+}
+
+.pf .arch--f1 {
+  left: -6vw;
+  top: 4%;
+  width: 22vw;
+  height: 52%;
+}
+
+.pf .cast--f1 {
+  left: 18vw;
+  top: 22%;
+  width: 18vw;
+  height: 34%;
+}
+
+.pf__rows {
+  position: relative;
+  margin-top: clamp(3rem, 9vh, 6rem);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Two registers in one row: who it was built for, and what it is. */
+.pf__row {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(1.2rem, 4vw, 4rem);
+  align-items: end;
+  padding: clamp(1.25rem, 3vh, 2rem) 0;
+  border-top: 1px solid var(--line);
+  transition: opacity 0.6s var(--ease);
+}
+
+.pf__name {
+  font-size: clamp(1.9rem, 4.4vw, 4.4rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  transition: translate 0.9s var(--ease);
+}
+
+.pf__tag {
+  display: inline-block;
+  font-size: 0.56em;
+  letter-spacing: -0.01em;
+  color: var(--ink-3);
+}
+
+.pf__side {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.pf__text {
+  max-width: 40ch;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* A light plate under a client's mark: the marks were drawn for white. */
+.plate,
+.trail__plate {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.plate.is-dark,
+.trail__plate.is-dark {
+  background: var(--ink);
+}
+
+/* Inline plates are for touch and reduced motion; a hovering pointer gets the
+   trail instead. */
+.plate {
+  display: none;
+  flex: none;
+  height: 3.4rem;
+  padding: 0 1.2rem;
+}
+
+.plate img {
+  width: auto;
+  height: 1.6rem;
+}
+
+.plate.is-tall img {
+  height: 2.4rem;
+}
+
+/* bits/LogoTrail: plates that follow the pointer over the list. */
+.trail {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.trail__plate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 5.2rem;
+  margin: -2.6rem 0 0 2.4rem;
+  padding: 0 2.1rem;
+  opacity: 0;
+  box-shadow: 0 1.6rem 3rem -1.4rem color-mix(in oklab, var(--ink) 50%, transparent);
+  will-change: transform, opacity;
+}
+
+.trail__plate img {
+  width: auto;
+  height: 2.3rem;
+}
+
+.trail__plate.is-tall img {
+  height: 3.5rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pf__rows:hover .pf__row {
+    opacity: 0.5;
+  }
+
+  .pf__rows:hover .pf__row:hover {
+    opacity: 1;
+  }
+
+  .pf__row:hover .pf__name {
+    translate: 1.1rem 0;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .trail {
+    display: none;
+  }
+
+  .plate {
+    display: grid;
+  }
+}
+
+.pf__more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2.5rem, 7vh, 4.5rem);
+}
+
+.pf__clients {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: clamp(4rem, 11vh, 7rem);
+  overflow: clip;
+}
+
+.pf__clients .kicker {
+  margin-bottom: 0.6rem;
+  color: var(--ink-2);
+}
+
+/* Two rows drawn past each other by the scroll itself; nothing loops. */
+.chips {
+  position: relative;
+  left: 50%;
+  display: flex;
+  gap: 0.9rem;
+  width: max-content;
+}
+
+.chips--a {
+  translate: calc(-50% + (var(--p, 0.5) - 0.5) * -24%) 0;
+}
+
+.chips--b {
+  translate: calc(-50% + (var(--p, 0.5) - 0.5) * 24%) 0;
+}
+
+.chip {
+  display: grid;
+  place-items: center;
+  height: 4.6rem;
+  padding: 0 2.1rem;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.chip img {
+  width: auto;
+  height: 2rem;
+}
+
+.chip.is-tall img {
+  height: 3.1rem;
+}
+
+.chip.is-dark {
+  background: var(--ink);
+}
+
+/* ---------------------------------------------------------------- stats */
+
+.stats {
+  padding-block: clamp(6rem, 18vh, 12rem);
+}
+
+.stats .arch--s1 {
+  left: 30vw;
+  top: 8%;
+  width: 26vw;
+  height: 92%;
+  translate: 0 calc((var(--p, 0.5) - 0.5) * -30vh);
+}
+
+.stats .cast--s1 {
+  left: 2vw;
+  bottom: 0;
+  width: 24vw;
+  height: 46%;
+}
+
+.stats .arch--s2 {
+  right: -3vw;
+  top: 40%;
+  width: 14vw;
+  height: 60%;
+  opacity: 0.8;
+  translate: 0 calc((var(--p, 0.5) - 0.5) * 26vh);
+}
+
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: clamp(2.5rem, 9vh, 6rem);
+  margin-top: clamp(3.5rem, 11vh, 7.5rem);
+}
+
+/* Each figure hangs at its own height and drifts at its own rate (--k). */
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  translate: 0 calc((var(--p, 0.5) - 0.5) * var(--k, 0) * 1vh);
+}
+
+.stat dd {
+  font-size: clamp(4.6rem, 13vw, 13rem);
+  font-weight: 200;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  white-space: nowrap;
+}
+
+.stat dt {
+  max-width: 22ch;
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+}
+
+.stat--0 {
+  grid-area: 1 / 1 / auto / span 3;
+  --k: -9;
+}
+
+.stat--2 {
+  grid-area: 1 / 5 / auto / span 8;
+  --k: 9;
+}
+
+.stat--1 {
+  grid-area: 2 / 3 / auto / span 3;
+  --k: 7;
+}
+
+.stat--3 {
+  grid-area: 2 / 6 / auto / span 7;
+  --k: -11;
+}
+
+/* ---------------------------------------------------------------- trust */
+
+.trust {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding-block: clamp(4rem, 12vh, 9rem);
+}
+
+.trust__head {
+  position: sticky;
+  top: 6.5rem;
+  display: grid;
+  gap: 2rem;
+  justify-items: start;
+}
+
+.trust__head .h2 {
+  font-size: clamp(2.1rem, 4.4vw, 4.2rem);
+}
+
+.trust__list {
+  border-bottom: 1px solid var(--line);
+}
+
+.trust__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.5rem;
+  padding: 1.7rem 0;
+}
+
+/* Hairlines drawn in turn, as in Services; there by default. */
+.trust__item::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: 0 50%;
+  transition: scale 1.5s var(--ease);
+  transition-delay: calc(var(--i) * 110ms);
+}
+
+.trust__list.is-armed:not(.is-in) .trust__item::before {
+  scale: 0 1;
+}
+
+.trust__item dt {
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.trust__item dd {
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------------ faq */
+
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding-block: clamp(4rem, 12vh, 9rem) clamp(6rem, 16vh, 11rem);
+}
+
+.faq__title {
+  position: sticky;
+  top: 6.5rem;
+  order: 2;
+}
+
+.faq__list {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__item {
+  border-top: 1px solid var(--line);
+}
+
+.faq__item button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+  padding: 1.45rem 0;
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.faq__mark {
+  position: relative;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    rotate 0.7s var(--ease),
+    background-color 0.5s var(--ease),
+    color 0.5s var(--ease);
+}
+
+.faq__mark::before,
+.faq__mark::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.8rem;
+  height: 1px;
+  background: currentColor;
+  translate: -50% -50%;
+}
+
+.faq__mark::after {
+  rotate: 90deg;
+  transition: rotate 0.7s var(--ease);
+}
+
+.faq__item button:hover .faq__mark,
+.faq__item.is-open .faq__mark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.faq__item.is-open .faq__mark {
+  rotate: 180deg;
+}
+
+.faq__item.is-open .faq__mark::after {
+  rotate: 0deg;
+}
+
+.faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.8s var(--ease);
+}
+
+.faq__item.is-open .faq__panel {
+  grid-template-rows: 1fr;
+}
+
+.faq__panel > div {
+  overflow: hidden;
+}
+
+.faq__panel p {
+  max-width: 66ch;
+  padding: 0 3.5rem 1.9rem 0;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------- final */
+
+.final {
+  position: relative;
+  height: 230vh;
+}
+
+.final__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  /* Page.tsx writes pixels; these are the open arch. */
+  --l: 8%;
+  --t: 8vh;
+  --rad: 42vw;
+  --o: 1;
+}
+
+/* The last arch rises from the floor until the room is night. */
+.final__arch {
+  position: absolute;
+  inset: 0;
+  color: var(--paper);
+  clip-path: inset(var(--t) var(--l) 0 var(--l) round var(--rad) var(--rad) 0 0);
+}
+
+.final__arch :focus-visible {
+  outline-color: var(--light);
+}
+
+.final__body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14vh var(--pad) 10vh;
+  text-align: center;
+  translate: 0 calc((1 - var(--o)) * -8vh);
+}
+
+.final__title {
+  max-width: 12em;
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.final__title .serif {
+  letter-spacing: -0.025em;
+}
+
+.final__text {
+  max-width: 40ch;
+  margin: 1.7rem 0 2.3rem;
+  font-size: 1.12rem;
+}
+
+.final__body--wall .final__text {
+  color: var(--ink-3);
+}
+
+.final__rim {
+  opacity: clamp(0, calc((var(--o, 1) - 0.7) * 4), 1);
+}
+
+.final__rim .rim__text {
+  fill: var(--ink);
+}
+
+/* The wall closes behind you as a curve, not a straight seam: the footer's
+   own colour rising over the foot of the last arch. */
+.sill {
+  position: relative;
+  z-index: 2;
+  height: 15vh;
+  margin-top: -15vh;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
+}
+
+.sill--night {
+  background: var(--footer);
+}
+
+/* --------------------------------------------------------------- footer */
+
+.footer {
+  padding-block: clamp(3rem, 8vh, 6rem) 2rem;
+  background: var(--footer);
+  color: color-mix(in oklab, var(--paper) 92%, var(--footer));
+}
+
+.footer :focus-visible {
+  outline-color: var(--light);
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 3rem;
+}
+
+.footer__mark {
+  width: clamp(9rem, 14vw, 13rem);
+  height: auto;
+  filter: invert(1);
+}
+
+.footer__cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.footer .kicker {
+  color: color-mix(in oklab, var(--paper) 68%, var(--footer));
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.footer ul {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.footer a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease);
+}
+
+.footer a:hover {
+  background-size: 100% 1px;
+}
+
+.footer__legal {
+  margin-top: clamp(3rem, 8vh, 6rem);
+  padding-top: 1.4rem;
+  font-size: 0.85rem;
+  color: color-mix(in oklab, var(--paper) 74%, var(--footer));
+}
+
+.footer__legal::before {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-bottom: 1.4rem;
+  background: color-mix(in oklab, var(--paper) 18%, transparent);
+}
+
+/* ----------------------------------------------------------- responsive */
+
+@media (max-width: 1100px) {
+  .pw__body {
+    width: min(58vw, 62rem);
+  }
+
+  .pw__facts li {
+    font-size: 0.94rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .nav__links {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: inline-flex;
+  }
+
+  .hero .arch--back {
+    width: 76vw;
+    height: 74%;
+  }
+
+  .hero .arch--left {
+    left: -30vw;
+    width: 50vw;
+    height: 44%;
+  }
+
+  .hero .arch--right {
+    right: -24vw;
+    width: 46vw;
+    height: 84%;
+  }
+
+  .arch::before {
+    box-shadow:
+      inset 3vw 0 0 0 color-mix(in oklab, var(--haze) 62%, transparent),
+      inset -2px 0 0 0 color-mix(in oklab, var(--shaft) 80%, transparent);
+  }
+
+  /* Keeps both logo rows above the fold on a phone. */
+  .hero__body {
+    padding-top: 5.6rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .hero__sub {
+    margin-top: 1.3rem;
+    font-size: 1.02rem;
+  }
+
+  .hero__cta {
+    margin-top: 1.6rem;
+  }
+
+  .hero__trust {
+    gap: 0.8rem;
+    padding-bottom: 1.4rem;
+  }
+
+  .hero__logos {
+    gap: 0.7rem 1.4rem;
+  }
+
+  .hero__logos img {
+    height: 1.5rem;
+  }
+
+  .hero__logos .is-tall img {
+    height: 2.3rem;
+  }
+
+  .hero__logos .is-wide img {
+    height: 1.8rem;
+  }
+
+  .hero__pool {
+    width: 120vw;
+    height: 22%;
+  }
+
+  .svc .arch--v1 {
+    right: -14vw;
+    width: 54vw;
+    height: 46%;
+  }
+
+  .svc .cast--v1 {
+    display: none;
+  }
+
+  .svc__cell {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .svc__band {
+    display: none;
+  }
+
+  .proc__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2.6rem;
+  }
+
+  .proc__niche {
+    height: 13rem;
+  }
+
+  .pf .arch--f1 {
+    left: -22vw;
+    width: 52vw;
+    height: 30%;
+  }
+
+  .pf .cast--f1 {
+    display: none;
+  }
+
+  .pf__row {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .pf__tag {
+    display: block;
+    margin-top: 0.3em;
+    font-size: 0.66em;
+  }
+
+  .chip {
+    height: 3.6rem;
+    padding: 0 1.4rem;
+  }
+
+  .chip img {
+    height: 1.5rem;
+  }
+
+  .chip.is-tall img {
+    height: 2.3rem;
+  }
+
+  .chips--a {
+    translate: calc(-50% + (var(--p, 0.5) - 0.5) * -60%) 0;
+  }
+
+  .chips--b {
+    translate: calc(-50% + (var(--p, 0.5) - 0.5) * 60%) 0;
+  }
+
+  .stats .arch--s1 {
+    left: 34vw;
+    width: 58vw;
+  }
+
+  .stats .arch--s2,
+  .stats .cast--s1 {
+    display: none;
+  }
+
+  .stats__grid {
+    grid-template-columns: 1fr;
+    row-gap: 2.6rem;
+  }
+
+  .stat,
+  .stat--0,
+  .stat--1,
+  .stat--2,
+  .stat--3 {
+    grid-area: auto;
+    --k: 0;
+  }
+
+  .stat dd {
+    font-size: clamp(4.4rem, 21vw, 8rem);
+  }
+
+  .trust,
+  .faq {
+    grid-template-columns: 1fr;
+  }
+
+  .trust__head,
+  .faq__title {
+    position: static;
+  }
+
+  .faq__title {
+    order: -1;
+  }
+
+  .trust__item {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .faq__panel p {
+    padding-right: 0;
+  }
+
+  .footer__top {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sill {
+    height: 9vh;
+    margin-top: -9vh;
+  }
+}
+
+/* The walk on a phone: the same wall, wider strides. */
+@media (max-width: 760px) {
+  .doors {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    justify-items: center;
+  }
+
+  .door,
+  .door--custom,
+  .door--legal {
+    width: min(100%, 20rem);
+    height: 27rem;
+  }
+
+  .walk--h .walk__far .arch {
+    width: calc(var(--aw) * 2.3vw);
+  }
+
+  .walk--h .mani {
+    width: 86vw;
+  }
+
+  .mani__tail {
+    margin-left: 0;
+  }
+
+  .walk--h .pil__head {
+    max-width: 84vw;
+  }
+
+  .walk--h .door,
+  .walk--h .door--custom,
+  .walk--h .door--legal {
+    width: 72vw;
+  }
+
+  .door__link::before {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--ink) 20%, transparent),
+      inset 3.4vw 0 0 0 color-mix(in oklab, var(--haze) 72%, transparent),
+      inset -2px 0 0 0 color-mix(in oklab, var(--shaft) 80%, transparent);
+  }
+
+  .pw {
+    --l: 3%;
+    --r: 3%;
+    --t: 9vh;
+    --rad: 47vw;
+    --name-top: 15.5%;
+  }
+
+  .pw__body {
+    top: calc(var(--name-top) + var(--name-size) + 1.1rem);
+    width: 82vw;
+  }
+
+  .pw__line {
+    font-size: 1.06rem;
+  }
+
+  .pw__facts {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin: 1.2rem 0 1.3rem;
+  }
+
+  .pw__facts li {
+    padding-top: 0.6rem;
+    font-size: 0.94rem;
+    line-height: 1.36;
+  }
+
+  .phone {
+    --pw: 21vw;
+  }
+
+  .phone--a {
+    --x: -34vw;
+    --y: 76%;
+  }
+  .phone--b {
+    --x: -11.5vw;
+    --y: 73%;
+  }
+  .phone--v {
+    --x: 11.5vw;
+    --y: 72%;
+    --pw: 22vw;
+  }
+  .phone--c {
+    --x: 34vw;
+    --y: 77%;
+  }
+
+  .rim__text {
+    font-size: 0.62rem;
+  }
+
+  .walk--h .walk__progress {
+    bottom: 1.1rem;
+    width: 44vw;
+  }
+}
+
+/* Settled state: nothing eases, nothing drifts; the walk is an ordinary page
+   and every window stands open (Walk.tsx stays in its vertical mode, and
+   shared/motion parks every scroll variable at its rest value). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .svc__band {
+    display: none;
+  }
+
+  .final {
+    height: auto;
+  }
+
+  .final__stage {
+    position: relative;
+    min-height: max(100svh, 40rem);
+  }
+}

@@ -1,0 +1,2943 @@
+/* FORK A3 · LUMINĂ
+   Atrium's wall, grain and arches — lit. One sun (--sun, written by
+   sundial.ts on the rooms in view) turns every shadow, jamb, rim and shaft;
+   rooms rise over each other through an arch; the pointer pours light.
+
+   Colour: every themed colour is one of the palette's custom properties or a
+   color-mix() of them (shared/palettes.tsx). The values below are the default
+   palette (Salvie), so there is no flash before the script runs. Pure white
+   with alpha is fog and logo plates only. */
+
+:root {
+  --ground: #dfe5da;
+  --haze: #c8d5c3;
+  --light: #ffdcbc;
+  --ink: #14211a;
+  --ink-2: #4c5b50;
+  --ink-3: #2c3b31;
+  --line: rgba(20, 33, 26, 0.16);
+  --paper: #f7f9f4;
+  --accent: #2f6b4f;
+  --footer: #14211a;
+  --vignette: rgba(30, 60, 40, 0.14);
+  --sky-air: radial-gradient(60% 55% at 78% 18%, rgba(200, 213, 195, 0.95), transparent 70%),
+    radial-gradient(55% 60% at 12% 82%, rgba(255, 220, 188, 0.85), transparent 70%), #dfe5da;
+  --sky-legalia: linear-gradient(180deg, #c8bff5 0%, #d9d2f4 55%, #eae6f2 100%);
+  --sky-precedentia: linear-gradient(180deg, #0b1a16 0%, #153228 48%, #2b5a48 84%, #6f9a84 100%);
+  --sky-emmi: linear-gradient(180deg, #ffe6cf 0%, #ffd2b0 50%, #f9b996 100%);
+  --sky-sun: linear-gradient(180deg, #ffe8cf 0%, #ffd4b0 55%, #f6bb98 100%);
+
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --serif: 'Boska', 'Iowan Old Style', 'Times New Roman', serif;
+  --sans: 'Switzer', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Derived tones, all from the palette. */
+  --shade: color-mix(in oklab, var(--ink) 15%, transparent);
+  --shade-soft: color-mix(in oklab, var(--ink) 7%, transparent);
+  --jamb: color-mix(in oklab, color-mix(in oklab, var(--ink) 24%, var(--haze)) 82%, transparent);
+  --rim: color-mix(in oklab, var(--light) 72%, white);
+  --ray: color-mix(in oklab, var(--light) 44%, transparent);
+  --wall-2: color-mix(in oklab, var(--haze) 52%, var(--ground));
+  --wall-3: color-mix(in oklab, var(--paper) 46%, var(--ground));
+  --ink-hover: color-mix(in oklab, var(--ink) 84%, var(--paper));
+
+  /* The sun, settled at mid-morning until sundial.ts takes over. */
+  --sun: -0.62;
+  --sun-abs: 0.62;
+  --vel: 0;
+}
+
+html {
+  background: var(--ground);
+}
+
+body {
+  font: 400 1.0625rem/1.5 var(--sans);
+  color: var(--ink);
+  background: var(--ground);
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The native cursor is hidden only while kit.tsx <Cursor> is drawing its own. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 105rem;
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* ---------------------------------------------------------------- type */
+
+/* The human register. Boska's italic sits a touch small beside Switzer, so it
+   is optically enlarged wherever the two share a line. */
+.serif {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  font-size: 1.07em;
+}
+
+.kicker {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.kicker--quiet {
+  color: var(--ink-2);
+}
+
+.h2 {
+  font-size: clamp(2.3rem, 5.4vw, 5.2rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  max-width: 15em;
+  text-wrap: balance;
+}
+
+.h2--xl {
+  font-size: clamp(2.8rem, 8.4vw, 8.6rem);
+  line-height: 0.98;
+  max-width: none;
+}
+
+.h2 .serif {
+  letter-spacing: -0.025em;
+}
+
+/* Split titles (kit.tsx <Title>): every word is its own mask. The mask is a
+   clip-path, not overflow, so the baseline stays the text's own; it reaches
+   past the word box on every side for comma-below diacritics (ș ț), raised
+   ones (ă â î) and the italic's overhang. */
+.title__vis {
+  display: block;
+}
+
+.wd {
+  display: inline-block;
+  clip-path: inset(-0.16em -0.5em -0.28em -0.5em);
+}
+
+.wd__in,
+.ch {
+  display: inline-block;
+}
+
+/* ------------------------------------------------------------- controls */
+
+.arrow {
+  flex: none;
+  transition: translate 0.7s var(--ease);
+}
+
+.pill {
+  display: inline-flex;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition:
+    background-color 0.5s var(--ease),
+    color 0.5s var(--ease),
+    box-shadow 0.5s var(--ease);
+}
+
+.pill__in {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.5rem;
+}
+
+/* The arrow answers the hover: it leaves through the corner it points at and
+   a second one comes in from the opposite corner. */
+.pill__arrow {
+  display: inline-grid;
+  width: 11px;
+  height: 11px;
+  overflow: hidden;
+  flex: none;
+}
+
+.pill__arrow .arrow {
+  grid-area: 1 / 1;
+}
+
+.pill__arrow .arrow + .arrow {
+  translate: -130% -130%;
+}
+
+.pill:hover .pill__arrow .arrow:first-child {
+  translate: 130% 130%;
+}
+
+.pill:hover .pill__arrow .arrow + .arrow {
+  translate: 0 0;
+}
+
+.textlink:hover .arrow {
+  translate: 3px 3px;
+}
+
+.pill--ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.pill--ink:hover {
+  background: var(--ink-hover);
+}
+
+.pill--light {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.pill--light:hover {
+  background: color-mix(in oklab, var(--paper) 70%, white);
+}
+
+.pill--line {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.pill--line:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.2rem;
+  font-weight: 500;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.6s var(--ease);
+}
+
+a.textlink:hover {
+  background-size: 0 1px;
+  background-position: 100% 100%;
+}
+
+/* ------------------------------------------------- grain and vignette */
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background:
+    radial-gradient(125% 95% at 50% 42%, transparent 58%, var(--vignette) 100%),
+    /* Film grain, not speckle: the noise sets each grain's tone (dark to light
+       around mid-grey) at one low alpha, so it never thresholds into dots and
+       never shifts the palette underneath. Drawn at half size to stay fine. */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.2 0 0 0 -.6 2.2 0 0 0 -.6 2.2 0 0 0 -.6 0 0 0 0 .13'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+      0 0 / 128px 128px;
+}
+
+/* ------------------------------------------------------------------ skies
+   Posters for the WebGL slots: the whole visual under reduced motion, without
+   WebGL2, and until the first frame. */
+
+.sky {
+  position: absolute;
+  inset: 0;
+}
+
+.sky--air {
+  background: var(--sky-air);
+}
+
+.sky--emmi {
+  background: var(--sky-emmi);
+}
+
+.sky--legalia {
+  background: var(--sky-legalia);
+}
+
+.sky--precedentia {
+  background: var(--sky-precedentia);
+}
+
+.sky--sun {
+  background: var(--sky-sun);
+}
+
+.bit {
+  width: 100%;
+  height: 100%;
+}
+
+.bit canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Galaxy writes dim glow with a high alpha, which darkens anything lighter
+   than black behind it; screened over its poster, the stars can only add
+   light to the dusk. (On the fading wrapper, not the canvas: the wrapper's
+   opacity animation isolates whatever is inside it.) */
+.portal--precedentia .scene__canvas {
+  mix-blend-mode: screen;
+}
+
+/* The settled light under the liquid one: a still pool on the wall. It is the
+   whole of device 1 for reduced motion and where WebGL2 is missing. */
+.lightpool {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(34% 40% at 27% 36%, color-mix(in oklab, var(--light) 62%, transparent), transparent 72%),
+    radial-gradient(26% 30% at 70% 62%, color-mix(in oklab, var(--light) 30%, transparent), transparent 74%);
+}
+
+.lightpool--final {
+  background: radial-gradient(46% 50% at 50% 44%, color-mix(in oklab, var(--paper) 62%, transparent), transparent 74%);
+}
+
+/* ---------------------------------------------------------- the sundial
+   Everything below reads --sun (-1 morning … 0 noon … +1 evening) and
+   --sun-abs from the nearest [data-sun] room. Transforms and opacity only. */
+
+.arch {
+  position: absolute;
+  display: block;
+  --jw: 1.35vw;
+  --rw: 2px;
+}
+
+.arch > i {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The opening itself: fogged light, thinning toward the floor. */
+.arch__fill {
+  border-radius: 999vmax 999vmax 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 255, 255, 0.5) 42%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+}
+
+/* The cast shadow: the arch again, hinged at its base, leaning away from the
+   sun and stretching as the sun gets lower. A second copy a few degrees
+   further out at part strength is the penumbra, wider the further it falls. */
+.arch__cast,
+.plate__cast {
+  border-radius: 999vmax 999vmax 0 0;
+  transform-origin: 50% 100%;
+  transform: skewX(calc(var(--sun) * 54deg)) scaleY(calc(0.78 + var(--sun-abs) * 0.32));
+  opacity: calc(0.15 + var(--sun-abs) * 0.85);
+  background: linear-gradient(0deg, var(--shade) 0%, var(--shade-soft) 58%, transparent 100%);
+}
+
+.arch__cast::after,
+.plate__cast::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: 50% 100%;
+  transform: skewX(calc(var(--sun) * 5deg));
+  background: inherit;
+  opacity: 0.6;
+}
+
+/* Jamb and rim for one half of the day. The cap is a border whose width runs
+   from the jamb's thickness on one side, thin over the crown, to a hairline of
+   lit edge on the other — the browser draws the crescent; the legs below it
+   are two gradient strips that thin out toward the floor like the opening. */
+.arch__edge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.arch__edge::before {
+  content: '';
+  flex: none;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  box-sizing: border-box;
+  border-radius: 999vmax 999vmax 0 0;
+  border-style: solid;
+  border-width: calc(var(--jw, 1.35vw) * 0.34) var(--rw, 2px) 0 var(--jw, 1.35vw);
+  border-color: var(--jamb) var(--rim) transparent var(--jamb);
+}
+
+.arch__edge::after {
+  content: '';
+  flex: 1;
+  background:
+    linear-gradient(180deg, var(--jamb), transparent 92%) left / var(--jw, 1.35vw) 100% no-repeat,
+    linear-gradient(180deg, var(--rim), transparent 92%) right / var(--rw, 2px) 100% no-repeat;
+}
+
+/* Morning: the sun is on the left, so the left jamb is in shadow and the
+   right edge catches the light. Evening is the mirror image. */
+.arch__edge--am {
+  opacity: clamp(0, calc(var(--sun) * -1.7 + 0.08), 1);
+}
+
+.arch__edge--pm {
+  transform: scaleX(-1);
+  opacity: clamp(0, calc(var(--sun) * 1.7 + 0.08), 1);
+}
+
+/* A shaft of light raking the wall, leaning with the shadows. */
+.shaft {
+  position: absolute;
+  left: var(--x, 40%);
+  bottom: -8vh;
+  width: var(--w, 20vw);
+  height: 170vh;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  transform: skewX(calc(var(--sun) * 54deg));
+  opacity: calc(0.3 + var(--sun-abs) * 0.7);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklab, var(--ray) 70%, transparent) 26%,
+    var(--ray) 50%,
+    color-mix(in oklab, var(--ray) 40%, transparent) 72%,
+    transparent 100%
+  );
+}
+
+/* ------------------------------------------------------- stacked rooms
+   kit.tsx <Hold>. A room waits (sticky, bottom-aligned) while whatever follows
+   — pulled up by one viewport — rises over it. `.is-live` is set by script
+   and never under reduced motion, so without it the rooms simply follow one
+   another. --dome is 1 on a room that is rising over another: its top edge is
+   then a true arch (radius = half its width). */
+
+.room {
+  position: relative;
+  overflow: clip;
+}
+
+.hold {
+  position: relative;
+  pointer-events: none;
+}
+
+.hold > * {
+  pointer-events: auto;
+}
+
+/* A real box, not padding: a sticky child may only travel inside its parent's
+   content box. */
+.hold.is-live::after {
+  content: '';
+  display: block;
+  height: calc(var(--over, 100vh) + var(--dwell, 0vh));
+}
+
+.hold.is-live > .room {
+  position: sticky;
+  top: calc(100vh - var(--room-h, 100vh));
+}
+
+.hold.is-live > .room::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  border-radius: inherit;
+  /* It dims as it is covered: the room behind you goes into shadow. */
+  background: var(--ink);
+  opacity: calc(var(--cover, 0) * 0.2);
+  pointer-events: none;
+}
+
+.hold.is-live + .rise {
+  margin-top: -100vh;
+  --dome: 1;
+}
+
+.hold--long {
+  --over: 220vh;
+}
+
+.hold--long.is-live + .rise {
+  margin-top: -220vh;
+}
+
+.dome {
+  border-radius: calc(var(--dome, 0) * 50vw) calc(var(--dome, 0) * 50vw) 0 0;
+  /* The arch's own light: a lit edge along its crown, and the shadow it
+     throws on the room it is covering. Static paint that scrolls with it. */
+  box-shadow:
+    inset 0 2px 0 0 color-mix(in oklab, var(--rim) calc(var(--dome, 0) * 90%), transparent),
+    0 -3vh 9vh -2vh color-mix(in oklab, var(--ink) calc(var(--dome, 0) * 26%), transparent);
+}
+
+/* ------------------------------------------------------------------ nav */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--pad);
+  transition: transform 0.7s var(--ease);
+}
+
+.nav.is-hidden {
+  transform: translateY(-120%);
+}
+
+.nav__brand,
+.nav__links {
+  position: relative;
+  isolation: isolate;
+  border-radius: 999px;
+}
+
+.nav__brand {
+  display: block;
+  padding: 0.55rem 0.9rem;
+  margin-left: -0.9rem;
+}
+
+.nav__brand img {
+  height: 1.55rem;
+  width: auto;
+}
+
+.nav__links {
+  display: flex;
+  gap: 0.1rem;
+  padding: 0.3rem;
+  margin-right: -0.3rem;
+}
+
+.nav__links a {
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.4s var(--ease);
+}
+
+.nav__links a:hover {
+  background: color-mix(in oklab, var(--ink) 9%, transparent);
+}
+
+/* Once the page has moved, the chrome is a piece of glass (React Bits
+   GlassSurface): it refracts whichever room is behind it, with enough wall
+   in it to stay legible over any sky. */
+.nav__glass {
+  z-index: -1;
+  --frost: 0.6;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s var(--ease),
+    visibility 0s 0.5s;
+}
+
+.nav.is-scrolled .nav__glass {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.5s var(--ease),
+    visibility 0s;
+}
+
+.nav__links .nav__cta {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 0.35rem;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.nav__links .nav__cta:hover {
+  background: var(--ink-hover);
+}
+
+.nav__cta:hover .arrow {
+  translate: 2px 2px;
+}
+
+/* Between the hero and the last room there is otherwise no way to book
+   without scrolling the whole house; the scrolled chrome carries it. */
+.nav.is-scrolled .nav__cta {
+  display: inline-flex;
+  animation: cta-in 0.7s var(--ease) both;
+}
+
+@keyframes cta-in {
+  from {
+    opacity: 0;
+    translate: 0.6rem 0;
+  }
+}
+
+.nav__toggle {
+  display: none;
+  position: relative;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  background: var(--paper);
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.nav__toggle span {
+  width: 0.32rem;
+  height: 0.32rem;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: translate 0.5s var(--ease);
+}
+
+.nav__toggle[aria-expanded='true'] span:first-child {
+  translate: 0.31rem 0;
+}
+
+.nav__toggle[aria-expanded='true'] span:last-child {
+  translate: -0.31rem 0;
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 7rem var(--pad) 2.5rem;
+  background: var(--ground);
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 0.8s var(--ease),
+    visibility 0s 0.8s;
+}
+
+.menu.is-open {
+  clip-path: inset(0);
+  visibility: visible;
+  transition:
+    clip-path 0.8s var(--ease),
+    visibility 0s;
+}
+
+.menu nav {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.menu nav a {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(2.6rem, 12vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+/* ---------------------------------------------------------------- glass
+   bits/GlassSurface.tsx. The SVG path refracts; the fallback (Safari,
+   Firefox) is frosted. */
+
+.glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glass--arch {
+  border-radius: 999vmax 999vmax 0 0;
+}
+
+.glass__filter {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glass--svg {
+  background: color-mix(in oklab, var(--ground) calc(var(--frost, 0) * 100%), transparent);
+  -webkit-backdrop-filter: var(--glass-filter) saturate(1.15);
+  backdrop-filter: var(--glass-filter) saturate(1.15);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.75),
+    0 8px 24px -14px color-mix(in oklab, var(--ink) 55%, transparent);
+}
+
+.glass--fallback {
+  background: color-mix(in oklab, var(--ground) calc(30% + var(--frost, 0) * 56%), transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+/* --------------------------------------------------------------- cursor */
+
+.cur {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  --cc: var(--ink);
+  --cp: var(--paper);
+}
+
+.cur.is-on {
+  opacity: 1;
+}
+
+/* Over a dark sky or the footer the cursor is drawn in paper. */
+.cur.is-light {
+  --cc: var(--paper);
+  --cp: var(--ink);
+}
+
+.cur__dot,
+.cur__ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.cur__dot i {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cc);
+  transition:
+    scale 0.5s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.cur__circle {
+  position: absolute;
+  left: -20px;
+  top: -20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--cc);
+  opacity: 0.5;
+  transition:
+    scale 0.6s var(--ease),
+    opacity 0.4s var(--ease);
+}
+
+.cur.is-link .cur__circle {
+  scale: 1.75;
+  opacity: 0.9;
+}
+
+.cur.is-link .cur__dot i {
+  scale: 0;
+}
+
+.cur.is-word .cur__circle,
+.cur.is-lens .cur__circle {
+  scale: 0;
+  opacity: 0;
+}
+
+.cur__word {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  background: var(--cc);
+  color: var(--cp);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.1;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  scale: 0;
+  opacity: 0;
+  transition:
+    scale 0.6s var(--ease),
+    opacity 0.3s var(--ease);
+}
+
+.cur.is-word .cur__word {
+  scale: 1;
+  opacity: 1;
+}
+
+/* The lens: a small arch of glass around the dot. */
+.cur__lens {
+  position: absolute;
+  left: -54px;
+  top: -80px;
+  width: 108px;
+  height: 148px;
+  transform-origin: 50% 54%;
+  scale: 0.2;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    scale 0.7s var(--ease),
+    opacity 0.35s var(--ease),
+    visibility 0s 0.7s;
+}
+
+.cur.is-lens .cur__lens {
+  scale: 1;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    scale 0.7s var(--ease),
+    opacity 0.35s var(--ease),
+    visibility 0s;
+}
+
+/* ----------------------------------------------------------------- hero */
+
+.hero {
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: max(100svh, 46rem);
+}
+
+.hero__air {
+  z-index: -3;
+}
+
+.hero__wall {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.hero__light {
+  z-index: -1;
+}
+
+.hero__rays {
+  position: absolute;
+  inset: 0;
+}
+
+.hero .shaft--a {
+  --x: 30%;
+  --w: 17vw;
+}
+
+.hero .shaft--b {
+  --x: 52%;
+  --w: 7vw;
+  opacity: calc(0.18 + var(--sun-abs) * 0.42);
+}
+
+/* A pool of the same light on the floor under the middle arch. */
+.hero__pool {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 62vw;
+  height: 30%;
+  translate: -42% 0;
+  background: radial-gradient(50% 100% at 50% 100%, color-mix(in oklab, var(--light) 62%, transparent), transparent 100%);
+}
+
+/* Three depths. Far things answer the pointer the least; while the next room
+   rises over the hero (--cover) they sink at different rates. */
+.hero .arch--back {
+  left: 50%;
+  bottom: 0;
+  width: 37vw;
+  height: 86%;
+  translate: calc(-50% + var(--mx, 0) * -8px) calc(var(--cover, 0) * 16vh + var(--my, 0) * -5px);
+}
+
+.hero .arch--left {
+  left: -7vw;
+  bottom: 0;
+  width: 24vw;
+  height: 60%;
+  translate: calc(var(--mx, 0) * -18px) calc(var(--cover, 0) * 9vh + var(--my, 0) * -10px);
+}
+
+.hero .arch--right {
+  right: -4vw;
+  bottom: 0;
+  width: 21vw;
+  height: 95%;
+  translate: calc(var(--mx, 0) * -32px) calc(var(--cover, 0) * 3vh + var(--my, 0) * -16px);
+}
+
+.hero__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 7.5rem var(--pad) 2.5rem;
+  text-align: center;
+  translate: 0 calc(var(--cover, 0) * -7vh);
+}
+
+.hero__title {
+  margin-top: 1.5rem;
+  font-size: clamp(2.5rem, 7.1vw, 7.4rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.hero__title .serif {
+  letter-spacing: -0.025em;
+}
+
+/* Each line is its own mask; the padding keeps comma-below diacritics and the
+   italic's overhang inside it. */
+.line {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.16em 0.18em;
+  margin: -0.06em -0.16em -0.18em;
+}
+
+.line__in {
+  display: block;
+  text-wrap: balance;
+}
+
+.hero__sub {
+  margin-top: 1.9rem;
+  max-width: 60ch;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem 1.8rem;
+  margin-top: 2.3rem;
+}
+
+.hero__trust {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 0 var(--pad) 2.4rem;
+}
+
+.hero__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem clamp(1.4rem, 3.4vw, 3.4rem);
+}
+
+/* Quietened to one tone so six different marks read as a row, not a banner. */
+.hero__logos img {
+  width: auto;
+  height: 2.05rem;
+  filter: grayscale(1) contrast(1.12);
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+}
+
+.hero__logos .is-tall img {
+  height: 3.1rem;
+}
+
+/* EU lockups carry two lines of small lettering beside the flag; at wordmark
+   height they turn into microtext, so they get the height of the seals. */
+.hero__logos .is-wide img {
+  height: 2.8rem;
+}
+
+.hero__cue {
+  position: absolute;
+  right: var(--pad);
+  /* On the line of the trust label, clear of the logo row beneath it. */
+  bottom: 6.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--ink-2);
+}
+
+@media (max-width: 1279px) {
+  .hero__cue {
+    display: none;
+  }
+}
+
+.hero__cue i {
+  width: 2.6rem;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ------------------------------------------------------------ manifesto */
+
+.manifesto {
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: calc(clamp(6rem, 18vh, 11rem) + var(--dome, 0) * 13vw) var(--pad) clamp(6rem, 16vh, 10rem);
+  background: var(--wall-2);
+}
+
+.manifesto__wall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.manifesto .shaft--m {
+  --x: 64%;
+  --w: 14vw;
+}
+
+.manifesto .arch--m1 {
+  right: 5vw;
+  bottom: 0;
+  width: 17vw;
+  height: 62%;
+  translate: 0 calc((1 - var(--p, 1)) * 18vh);
+}
+
+.manifesto .arch--m2 {
+  left: 4vw;
+  bottom: 0;
+  width: 11vw;
+  height: 42%;
+  translate: 0 calc((1 - var(--p, 1)) * 34vh);
+}
+
+.manifesto__text {
+  max-width: 17.5em;
+  font-size: clamp(1.9rem, 4.3vw, 4.4rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.manifesto__text .serif {
+  letter-spacing: -0.02em;
+}
+
+/* --w is how many words the scroll has reached; without it every word is ink. */
+.manifesto__text .w {
+  opacity: clamp(0.14, calc(var(--w, 999) - var(--i)), 1);
+}
+
+/* -------------------------------------------------------------- pillars
+   Three thresholds, not three cards: doorways of different heights on one
+   floor line, each lit by the sun, each leading somewhere. */
+
+.pillars {
+  isolation: isolate;
+  min-height: 100vh;
+  padding: calc(6.5rem + var(--dome, 0) * 14vw) var(--pad) clamp(3.5rem, 9vh, 6rem);
+  background: var(--wall-3);
+}
+
+.pillars__wall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.pillars .shaft--pl {
+  --x: 18%;
+  --w: 16vw;
+}
+
+.pillars__title {
+  max-width: none;
+  text-align: center;
+}
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(1.5rem, 5vw, 5.5rem);
+  max-width: 84rem;
+  margin: clamp(3rem, 8vh, 5.5rem) auto 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* They come up from the floor at their own rates while the room rises. */
+.door {
+  position: relative;
+  translate: 0 calc((1 - var(--p, 1)) * var(--k, 0) * 1vh);
+}
+
+.door--0 {
+  --k: 12;
+  --h: 56vh;
+}
+
+.door--1 {
+  --k: 30;
+  --h: 70vh;
+}
+
+.door--2 {
+  --k: 6;
+  --h: 47vh;
+}
+
+.door a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: max(var(--h), 24rem);
+  border-radius: 999vmax 999vmax 0 0;
+}
+
+.door .arch {
+  inset: 0;
+}
+
+/* The light comes on in the doorway you are about to walk through. */
+.door .arch__fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--light) 88%, white) 0%,
+    color-mix(in oklab, var(--light) 55%, transparent) 55%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 1s var(--ease);
+}
+
+.door a:hover .arch__fill::after,
+.door a:focus-visible .arch__fill::after {
+  opacity: 1;
+}
+
+.door__body {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  padding: 0 clamp(1.3rem, 2.6vw, 2.6rem) clamp(1.5rem, 3.4vh, 2.4rem);
+}
+
+.door__title {
+  font-size: clamp(1.9rem, 3vw, 3.1rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.door__text {
+  max-width: 32ch;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.door__go {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  margin-top: 0.4rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--ink);
+  transition:
+    background-color 0.5s var(--ease),
+    color 0.5s var(--ease);
+}
+
+.door a:hover .door__go {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.door a:hover .arrow {
+  translate: 2px 2px;
+}
+
+/* ------------------------------------------------------------- products */
+
+.products {
+  position: relative;
+  overflow: clip;
+  background: var(--ground);
+}
+
+.products__head {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: calc(46vh + var(--dome, 0) * 22vw);
+  padding: calc(5rem + var(--dome, 0) * 9vw) var(--pad) 4rem;
+  overflow: clip;
+}
+
+.products__wall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.products .shaft--ph {
+  --x: 70%;
+  --w: 15vw;
+}
+
+.products .arch--h1 {
+  left: 9vw;
+  bottom: 0;
+  width: 13vw;
+  height: 52%;
+}
+
+.products .arch--h2 {
+  right: 11vw;
+  bottom: 0;
+  width: 9vw;
+  height: 36%;
+}
+
+.products__title {
+  text-align: center;
+}
+
+.portal {
+  position: relative;
+  height: 250vh;
+  /* Window insets while closed. */
+  --wi: 33vw;
+  --ti: 13vh;
+  /* How far the arch has opened: 0 a window, 1 the whole wall. */
+  --o: clamp(0, calc((var(--p, 1) - 0.05) * 2), 1);
+  --c: calc(1 - var(--o));
+  /* Side and top insets of the opening. They end negative: the arch never
+     squares off into a card, it grows until its curve has left the viewport
+     (25vw past each side, 20vw above the top clears both corners). */
+  --s: calc(var(--c) * var(--wi) - var(--o) * 25vw);
+  --t: calc(var(--c) * var(--ti) - var(--o) * 20vw);
+  /* The radius is always half the opening's width: a true arch throughout. */
+  --r: calc(50vw - var(--s));
+  /* Progress for the copy's arrival, kept apart from --o so the facts and
+     the CTA can come in during the hold, after the arch has opened. */
+  --q: var(--p, 1);
+  /* The reveal: how far the sun pushes the sky sideways behind the opening,
+     leaving a crescent of wall thickness on the side away from it. */
+  --jx: calc(var(--sun) * -1.2vw);
+}
+
+/* A keyboard user can reach the CTA before scrolling the arch open; opening
+   it on focus keeps the focused control and its ring from being clipped. */
+.portal:has(:focus-visible) {
+  --o: 1;
+  --q: 1;
+}
+
+.portal__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+}
+
+.portal .shaft--p {
+  --x: 14%;
+  --w: 13vw;
+  opacity: calc((0.3 + var(--sun-abs) * 0.7) * var(--c));
+}
+
+/* The window's own long shadow on the wall beside it, gone once you are through. */
+.portal__cast {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(var(--t) var(--s) 0 var(--s) round var(--r) var(--r) 0 0);
+  transform-origin: 50% 100%;
+  transform: skewX(calc(var(--sun) * 40deg));
+  background: linear-gradient(0deg, var(--shade) 0%, var(--shade-soft) 60%, transparent 96%);
+  opacity: calc((0.2 + var(--sun-abs) * 0.8) * var(--c));
+  pointer-events: none;
+}
+
+.portal__open {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(var(--t) var(--s) 0 var(--s) round var(--r) var(--r) 0 0);
+  /* Seen in the crescent the shifted sky leaves: the thickness of the wall. */
+  background: color-mix(in oklab, var(--ink) 34%, var(--haze));
+}
+
+.portal__in {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(
+    calc(var(--t) + 0.5vw) calc(var(--s) - var(--jx)) 0 calc(var(--s) + var(--jx)) round var(--r) var(--r) 0 0
+  );
+}
+
+/* The wall closes behind you as a curve, not a straight seam: a ground-coloured
+   rise that overlaps the last stretch of each stuck stage. */
+.sill {
+  position: relative;
+  z-index: 2;
+  height: 18vh;
+  margin-top: -18vh;
+  background: var(--ground);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  box-shadow: inset 0 2px 0 0 color-mix(in oklab, var(--rim) 80%, transparent);
+}
+
+/* Emmi's threads run under the copy, in the lower third of the sky. */
+.portal--emmi .scene__canvas {
+  translate: 0 27%;
+}
+
+/* The sky settles as you step through. */
+.portal__sky {
+  scale: calc(1.16 - var(--o) * 0.16);
+}
+
+.pc {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6.5rem var(--pad) 3rem;
+  text-align: center;
+}
+
+.pc--wall {
+  pointer-events: none;
+}
+
+.pc--light {
+  color: var(--paper);
+}
+
+.pc--light :focus-visible {
+  outline-color: var(--paper);
+}
+
+/* The name, at full size, drawn twice (ink on the wall, the sky's tone inside
+   the arch). It leans a few degrees with the scroll and its weight follows
+   the pointer — both copies identically, so they stay one word. */
+.pc__name {
+  margin: 0.06em 0 0.12em;
+  font-size: clamp(4.2rem, 16vw, 16rem);
+  font-weight: 200;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  transform: skewX(calc(var(--vel) * -5deg));
+}
+
+.pc__name .wd {
+  clip-path: none;
+}
+
+.pc__line {
+  max-width: 34rem;
+  margin-bottom: 2rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.pc__facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 clamp(1.5rem, 3vw, 3rem);
+  width: 100%;
+  max-width: 66rem;
+  margin-bottom: 2.2rem;
+  text-align: left;
+}
+
+.pc__line,
+.pc__facts li,
+.pc .pill {
+  /* Arrive one after another once the arch is open (--q runs 0..1 across the
+     stage; without it everything is simply there). */
+  --a: clamp(0, calc((var(--q, 1) - var(--at, 0)) * 9), 1);
+  opacity: var(--a);
+  translate: 0 calc((1 - var(--a)) * 1.4rem);
+}
+
+.pc__line {
+  --at: 0.36;
+}
+.pc__facts li:nth-child(1) {
+  --at: 0.44;
+}
+.pc__facts li:nth-child(2) {
+  --at: 0.52;
+}
+.pc__facts li:nth-child(3) {
+  --at: 0.6;
+}
+.pc .pill {
+  --at: 0.7;
+}
+
+.pc__facts li {
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in oklab, currentColor 32%, transparent);
+  font-size: 1.02rem;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+/* Legalia's window holds the real thing: its demo video and phone captures,
+   floating at different depths. They rise as you step through (--q), drift
+   with the pointer by depth (--z), and are never distorted. */
+.portal--legalia .pc__facts {
+  max-width: 46rem;
+}
+
+.lm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lm__phone {
+  position: absolute;
+  width: var(--pw);
+  margin: 0;
+  border-radius: calc(var(--pw) * 0.11);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 2.2vw 4vw -1.6vw color-mix(in oklab, var(--ink) 45%, transparent);
+  rotate: var(--rot, 0deg);
+  translate: calc(var(--mx, 0) * var(--z) * -18px)
+    calc((1 - var(--q, 1)) * var(--z) * 34vh + var(--my, 0) * var(--z) * -12px);
+}
+
+.lm__phone img,
+.lm__phone video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lm__phone--a {
+  --pw: 12.5vw;
+  --z: 1;
+  --rot: -5deg;
+  left: 4vw;
+  top: 17vh;
+}
+
+.lm__phone--b {
+  --pw: 9.6vw;
+  --z: 0.5;
+  --rot: 3deg;
+  left: 14.2vw;
+  top: 47vh;
+}
+
+.lm__phone--v {
+  --pw: 13.2vw;
+  --z: 1.15;
+  --rot: 4deg;
+  right: 4.2vw;
+  top: 32vh;
+}
+
+.lm__phone--c {
+  --pw: 9.2vw;
+  --z: 0.45;
+  --rot: -3deg;
+  right: 15.6vw;
+  top: 13vh;
+}
+
+/* ------------------------------------------------------------- services */
+
+.svc {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(6rem, 18vh, 12rem) clamp(2rem, 6vh, 4rem);
+  background: linear-gradient(180deg, var(--ground) 0%, var(--wall-2) 22%, var(--wall-2) 78%, var(--ground) 100%);
+}
+
+.svc__h {
+  margin-inline: var(--pad);
+}
+
+.svc__wall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.svc .shaft--v {
+  --x: 58%;
+  --w: 12vw;
+}
+
+.svc .arch--v1 {
+  right: 6vw;
+  bottom: 0;
+  width: 24vw;
+  height: 74%;
+  translate: 0 calc((var(--p, 0.5) - 0.5) * -14vh);
+}
+
+.svc__list {
+  position: relative;
+  margin-top: clamp(3rem, 9vh, 6rem);
+}
+
+.svc__row {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hairlines are drawn, left to right, the first time the list comes into
+   view. `is-armed` is set by script, so without it they are simply there. */
+.svc__row::before,
+.svc__list::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: 0 50%;
+  transition: scale 1.5s var(--ease);
+  transition-delay: calc(var(--i, 6) * 90ms);
+}
+
+.svc__row::before {
+  top: 0;
+}
+
+.svc__list::after {
+  bottom: 0;
+}
+
+.svc__list.is-armed:not(.is-in) .svc__row::before,
+.svc__list.is-armed:not(.is-in)::after {
+  scale: 0 1;
+}
+
+.svc__cell {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 2rem;
+  align-items: baseline;
+  padding: clamp(1.4rem, 3.2vh, 2.3rem) var(--pad);
+}
+
+.svc__title {
+  font-size: clamp(1.5rem, 3.1vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.svc__text {
+  max-width: 44ch;
+  color: var(--ink-2);
+}
+
+/* The ink echo: the same row again in the other register, wiped in from the
+   edge the pointer came through (the wipe is two opposite translations). */
+.svc__band {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(101%);
+  pointer-events: none;
+}
+
+.svc__band .svc__cell {
+  height: 100%;
+}
+
+.svc__band .svc__title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.62rem, 3.35vw, 3.25rem);
+  letter-spacing: -0.02em;
+}
+
+.svc__band .svc__text {
+  color: color-mix(in oklab, var(--paper) 82%, transparent);
+}
+
+/* -------------------------------------------------------------- process
+   The sundial made literal: four steps stand on a half-dial and the light
+   sweeps across it as you scroll, reaching them in order. The sweep is one
+   rotated half-plane inside the clipped dial; its leading edge is the hand. */
+
+.proc {
+  position: relative;
+  height: 280vh;
+  background: var(--ground);
+  /* The hand's half-turn, with a little rest at both ends of the track. */
+  --pp: clamp(0, calc((var(--p, 1) - 0.1) * 1.32), 1);
+  --d: min(66vw, 124vh);
+}
+
+.proc__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+}
+
+.proc__title {
+  position: absolute;
+  left: var(--pad);
+  top: clamp(6rem, 13vh, 8.5rem);
+  z-index: 2;
+}
+
+.proc__dial {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: var(--d);
+  aspect-ratio: 2 / 1;
+  translate: -50% 0;
+  border-radius: 999vmax 999vmax 0 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.3));
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.proc__sweep {
+  position: absolute;
+  left: -10%;
+  top: 100%;
+  width: 120%;
+  height: 120%;
+  transform-origin: 50% 0;
+  transform: rotate(calc(var(--pp) * 180deg));
+  background: linear-gradient(180deg, color-mix(in oklab, var(--light) 78%, transparent), color-mix(in oklab, var(--light) 34%, transparent));
+  border-top: 1px solid var(--ink);
+}
+
+/* Marks on the rim where each step stands. */
+.proc__tick {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1px;
+  height: 100%;
+  transform-origin: 50% 100%;
+  transform: rotate(calc(var(--deg) - 90deg));
+  background: linear-gradient(0deg, transparent 93%, var(--ink) 93%);
+}
+
+.proc__steps {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: var(--d);
+  height: calc(var(--d) / 2);
+  translate: -50% 0;
+}
+
+.step {
+  /* 0 until the light reaches this step, then 1. */
+  --on: clamp(0, calc((var(--pp) - var(--at) + 0.07) * 14), 1);
+  position: absolute;
+  left: calc(50% + var(--cx) * 33%);
+  bottom: calc(var(--cy) * 66%);
+  width: 13rem;
+  text-align: center;
+  translate: -50% calc(50% + (1 - var(--on)) * 0.8rem);
+}
+
+.step__n {
+  display: block;
+  font-size: clamp(2.2rem, 3.4vw, 3.4rem);
+  line-height: 1;
+  opacity: calc(0.28 + var(--on) * 0.72);
+}
+
+.step__title {
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.step__text {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+  text-wrap: balance;
+}
+
+/* ------------------------------------------------------------ portfolio */
+
+.pf {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(5rem, 14vh, 10rem);
+  overflow: clip;
+}
+
+.pf__wall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.pf .shaft--pf {
+  --x: 44%;
+  --w: 18vw;
+  bottom: auto;
+  top: 0;
+  height: 150vh;
+  /* Hinged at the top here; a shear leans the same way wherever it is hinged. */
+  transform-origin: 50% 0%;
+}
+
+/* Seven arch-topped plates in a staggered gallery. Each drifts at its own
+   rate (--k) as the gallery crosses the screen, leans a few degrees toward
+   the pointer (kit: CSS 3D) and with the scroll (--vel), and throws its
+   shadow at the sun's angle. */
+.plates {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+  row-gap: clamp(3.5rem, 11vh, 7rem);
+  margin-top: clamp(3.5rem, 10vh, 7rem);
+}
+
+.plate {
+  translate: 0 calc((var(--p, 0.5) - 0.5) * var(--k, 0) * 1vh);
+}
+
+.plate--0 {
+  grid-column: 1 / span 4;
+  --k: -10;
+  --sky: var(--sky-legalia);
+}
+
+.plate--1 {
+  grid-column: 6 / span 3;
+  margin-top: 18vh;
+  --k: 10;
+  --sky: var(--sky-emmi);
+}
+
+.plate--2 {
+  grid-column: 10 / span 3;
+  margin-top: 5vh;
+  --k: -22;
+  --sky: linear-gradient(180deg, var(--haze), var(--paper));
+}
+
+.plate--3 {
+  grid-column: 2 / span 3;
+  --k: 14;
+  --sky: var(--sky-sun);
+}
+
+.plate--4 {
+  grid-column: 6 / span 4;
+  margin-top: 12vh;
+  --k: -8;
+  --sky: var(--sky-air);
+}
+
+.plate--5 {
+  grid-column: 10 / span 3;
+  margin-top: -8vh;
+  --k: 18;
+  --sky: var(--sky-precedentia);
+}
+
+.plate--6 {
+  grid-column: 3 / span 4;
+  --k: -14;
+  --sky: var(--sky-legalia);
+}
+
+.plate__arch {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  transform: skewY(calc(var(--vel) * 1.6deg));
+}
+
+.plate__cast {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.plate__card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 999vmax 999vmax 0 0;
+  --jw: 0.9vw;
+}
+
+.plate__sky {
+  position: absolute;
+  inset: -9% 0;
+  background: var(--sky);
+  translate: 0 calc((var(--p, 0.5) - 0.5) * 12%);
+}
+
+.plate--6 .plate__sky {
+  scale: 1 -1;
+}
+
+/* Light on the plate: it sits toward the sun and follows the pointer. */
+.plate__sheen {
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.55), transparent);
+  translate: calc(var(--sun) * 18% + var(--gx, 0%)) calc(-22% + var(--gy, 0%));
+  pointer-events: none;
+}
+
+.plate__logo {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  display: grid;
+  place-items: center;
+  width: max-content;
+  max-width: 82%;
+  padding: 0.95rem 1.4rem;
+  border-radius: 999px;
+  background: white;
+  translate: -50% calc(-50% + (var(--p, 0.5) - 0.5) * -1.4rem);
+}
+
+.plate__logo.is-dark {
+  background: var(--ink);
+}
+
+.plate__logo img {
+  width: auto;
+  max-width: 100%;
+  height: 2.3rem;
+  object-fit: contain;
+}
+
+.plate__logo.is-tall img {
+  height: 3.6rem;
+}
+
+.plate__body {
+  margin-top: 1.4rem;
+  max-width: 30rem;
+}
+
+.plate__tag {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.plate__name {
+  margin: 0.3rem 0 0.5rem;
+  font-size: clamp(1.4rem, 2.1vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.plate__text {
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.pf__more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(3.5rem, 10vh, 6rem);
+}
+
+.pf__clients {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: clamp(4rem, 12vh, 8rem);
+}
+
+.pf__clients .kicker {
+  margin-bottom: 0.6rem;
+  color: var(--ink-2);
+}
+
+/* Two rows drawn past each other by the scroll itself; nothing loops. */
+.chips {
+  position: relative;
+  left: 50%;
+  display: flex;
+  gap: 0.9rem;
+  width: max-content;
+}
+
+.chips--a {
+  translate: calc(-50% + (var(--p, 0.5) - 0.5) * -24%) 0;
+}
+
+.chips--b {
+  translate: calc(-50% + (var(--p, 0.5) - 0.5) * 24%) 0;
+}
+
+.chip {
+  display: grid;
+  place-items: center;
+  height: 4.6rem;
+  padding: 0 2.1rem;
+  border-radius: 999px;
+  background: white;
+}
+
+.chip img {
+  width: auto;
+  height: 2rem;
+}
+
+.chip.is-tall img {
+  height: 3.1rem;
+}
+
+.chip.is-dark {
+  background: var(--ink);
+}
+
+/* ---------------------------------------------------------------- stats */
+
+.stats {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(6rem, 18vh, 12rem);
+  overflow: clip;
+  background: linear-gradient(
+    180deg,
+    var(--ground) 0%,
+    color-mix(in oklab, var(--light) 34%, var(--ground)) 35%,
+    color-mix(in oklab, var(--light) 34%, var(--ground)) 65%,
+    var(--ground) 100%
+  );
+}
+
+.stats__wall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.stats .shaft--s {
+  --x: 22%;
+  --w: 14vw;
+}
+
+.stats .arch--s1 {
+  left: 30vw;
+  bottom: 0;
+  width: 26vw;
+  height: 88%;
+  translate: 0 calc((var(--p, 0.5) - 0.5) * -16vh);
+}
+
+.stats .arch--s2 {
+  right: -3vw;
+  bottom: 0;
+  width: 14vw;
+  height: 58%;
+  translate: 0 calc((var(--p, 0.5) - 0.5) * 12vh);
+}
+
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: clamp(2.5rem, 9vh, 6rem);
+  margin-top: clamp(3.5rem, 11vh, 7.5rem);
+}
+
+/* Each figure hangs at its own height and drifts at its own rate (--k). */
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  translate: 0 calc((var(--p, 0.5) - 0.5) * var(--k, 0) * 1vh);
+}
+
+.stat dd {
+  font-size: clamp(4.6rem, 13vw, 13rem);
+  font-weight: 200;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  white-space: nowrap;
+  transform-origin: 0 100%;
+  transform: skewX(calc(var(--vel) * -5deg));
+}
+
+.stat dt {
+  max-width: 22ch;
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.stat--0 {
+  grid-area: 1 / 1 / auto / span 3;
+  --k: -9;
+}
+
+.stat--2 {
+  grid-area: 1 / 5 / auto / span 8;
+  --k: 9;
+}
+
+.stat--1 {
+  grid-area: 2 / 3 / auto / span 3;
+  --k: 7;
+}
+
+.stat--3 {
+  grid-area: 2 / 6 / auto / span 7;
+  --k: -11;
+}
+
+/* ---------------------------------------------------------------- trust
+   Four statements as two offset columns of text under drawn hairlines — the
+   register changes (the claim in the italic), nothing is boxed. */
+
+.trust {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(6rem, 16vh, 11rem);
+  overflow: clip;
+}
+
+.trust__wall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.trust .shaft--t {
+  --x: 36%;
+  --w: 11vw;
+}
+
+.trust .arch--t1 {
+  left: 27vw;
+  bottom: 0;
+  width: 15vw;
+  height: 64%;
+  translate: 0 calc((var(--p, 0.5) - 0.5) * -12vh);
+}
+
+.trust__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.trust__head {
+  position: sticky;
+  top: 6.5rem;
+  display: grid;
+  justify-items: start;
+  gap: 2.4rem;
+}
+
+.trust__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  row-gap: clamp(2.5rem, 7vh, 4.5rem);
+}
+
+.trust__item {
+  --draw: 1;
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+.trust__item:nth-child(even) {
+  margin-top: clamp(3rem, 10vh, 6.5rem);
+}
+
+.trust__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  opacity: 0.45;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--draw));
+}
+
+.trust__item h3 {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.7rem, 2.5vw, 2.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.trust__item p {
+  margin-top: 0.9rem;
+  max-width: 38ch;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------------ faq */
+
+.faq {
+  isolation: isolate;
+  padding-block: clamp(5rem, 14vh, 10rem);
+  background: var(--ground);
+}
+
+.faq__wall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.faq .shaft--f {
+  --x: 20%;
+  --w: 13vw;
+}
+
+.faq__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.faq__title {
+  position: sticky;
+  top: 6.5rem;
+}
+
+.faq__list {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__item {
+  border-top: 1px solid var(--line);
+}
+
+.faq__item button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+  padding: 1.45rem 0;
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.faq__mark {
+  position: relative;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    rotate 0.7s var(--ease),
+    background-color 0.5s var(--ease),
+    color 0.5s var(--ease);
+}
+
+.faq__mark::before,
+.faq__mark::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.8rem;
+  height: 1px;
+  background: currentColor;
+  translate: -50% -50%;
+}
+
+.faq__mark::after {
+  rotate: 90deg;
+  transition: rotate 0.7s var(--ease);
+}
+
+.faq__item button:hover .faq__mark,
+.faq__item.is-open .faq__mark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.faq__item.is-open .faq__mark {
+  rotate: 180deg;
+}
+
+.faq__item.is-open .faq__mark::after {
+  rotate: 0deg;
+}
+
+.faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.8s var(--ease);
+}
+
+.faq__item.is-open .faq__panel {
+  grid-template-rows: 1fr;
+}
+
+.faq__panel > div {
+  overflow: hidden;
+}
+
+.faq__panel p {
+  max-width: 66ch;
+  padding: 0 3.5rem 1.9rem 0;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------- final
+   The last room rises through an arch from the floor of the one before it
+   (which waits underneath, dimming) until the whole wall is evening light. */
+
+.final {
+  position: relative;
+  height: 250vh;
+  pointer-events: none;
+  --wi: 34vw;
+  --o: clamp(0, calc((var(--p, 1) - 0.34) * 1.9), 1);
+  --c: calc(1 - var(--o));
+  --s: calc(var(--c) * var(--wi) - var(--o) * 25vw);
+  --t: calc(var(--c) * 60vh - var(--o) * 20vw);
+  --r: calc(50vw - var(--s));
+}
+
+.final__anchor {
+  position: absolute;
+  top: 160vh;
+}
+
+.final__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+}
+
+.final__arch {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(var(--t) var(--s) 0 var(--s) round var(--r) var(--r) 0 0);
+  background: var(--ground);
+  pointer-events: auto;
+}
+
+.final__body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem var(--pad) 0;
+  text-align: center;
+  translate: 0 calc(var(--c) * 12vh);
+}
+
+.final__title {
+  max-width: 13em;
+  font-size: clamp(2.6rem, 7.4vw, 7rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.final__title .serif {
+  letter-spacing: -0.025em;
+}
+
+.final__text {
+  max-width: 40ch;
+  margin: 1.7rem 0 2.3rem;
+  font-size: 1.12rem;
+  color: var(--ink-3);
+}
+
+/* --------------------------------------------------------------- footer */
+
+.footer {
+  position: relative;
+  padding-block: clamp(4rem, 10vh, 7rem) 2rem;
+  background: var(--footer);
+  color: color-mix(in oklab, var(--paper) 92%, var(--footer));
+}
+
+.footer :focus-visible {
+  outline-color: var(--paper);
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 3rem;
+}
+
+.footer__mark {
+  width: clamp(9rem, 14vw, 13rem);
+  height: auto;
+  filter: invert(1);
+}
+
+.footer__cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.footer .kicker {
+  color: color-mix(in oklab, var(--paper) 68%, var(--footer));
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.footer ul {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.footer a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease);
+}
+
+.footer a:hover {
+  background-size: 100% 1px;
+}
+
+.footer__legal {
+  margin-top: clamp(3rem, 8vh, 6rem);
+  padding-top: 1.4rem;
+  font-size: 0.85rem;
+  color: color-mix(in oklab, var(--paper) 74%, var(--footer));
+}
+
+.footer__legal::before {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-bottom: 1.4rem;
+  background: color-mix(in oklab, var(--paper) 18%, transparent);
+}
+
+/* ----------------------------------------------------------- responsive */
+
+/* Below this the dial is too small to carry four blocks of text inside it:
+   the steps stand in a row under it instead, in the same order. */
+@media (max-width: 1180px) {
+  /* The captures move out to the edges and the facts narrow, so no screen
+     ever sits on a line of copy. */
+  .portal--legalia .pc__facts {
+    max-width: 34rem;
+  }
+
+  .lm__phone--a {
+    left: 4.5vw;
+    top: 12vh;
+  }
+
+  .lm__phone--b {
+    --pw: 10vw;
+    left: 2.5vw;
+    top: 58vh;
+  }
+
+  .lm__phone--v {
+    right: 5vw;
+    top: 44vh;
+  }
+
+  .lm__phone--c {
+    right: 2vw;
+    top: 8vh;
+  }
+
+  .proc {
+    --d: min(72vw, 78vh);
+  }
+
+  .proc__dial {
+    bottom: auto;
+    top: clamp(14rem, 34vh, 19rem);
+  }
+
+  .proc__steps {
+    left: 0;
+    width: 100%;
+    height: auto;
+    translate: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 0 var(--pad) clamp(1.5rem, 5vh, 3rem);
+  }
+
+  .step {
+    position: static;
+    width: auto;
+    text-align: left;
+    translate: 0 calc((1 - var(--on)) * 0.8rem);
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 860px) {
+  .nav__links {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: inline-flex;
+  }
+
+  .arch {
+    --jw: 3vw;
+  }
+
+  .hero .arch--back {
+    width: 76vw;
+    height: 74%;
+  }
+
+  .hero .arch--left {
+    left: -30vw;
+    width: 50vw;
+    height: 44%;
+  }
+
+  .hero .arch--right {
+    right: -24vw;
+    width: 46vw;
+    height: 84%;
+  }
+
+  .hero .shaft--a {
+    --x: 22%;
+    --w: 34vw;
+  }
+
+  .hero .shaft--b {
+    display: none;
+  }
+
+  /* Keeps both logo rows above the fold on a phone. */
+  .hero__body {
+    padding-top: 5.6rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2.5rem, 11.4vw, 4.6rem);
+  }
+
+  .hero__sub {
+    margin-top: 1.3rem;
+    font-size: 1.02rem;
+  }
+
+  .hero__cta {
+    margin-top: 1.6rem;
+  }
+
+  .hero__trust {
+    gap: 0.8rem;
+    padding-bottom: 1.4rem;
+  }
+
+  .hero__logos {
+    gap: 0.7rem 1.4rem;
+  }
+
+  .hero__logos img {
+    height: 1.5rem;
+  }
+
+  .hero__logos .is-tall img {
+    height: 2.3rem;
+  }
+
+  .hero__logos .is-wide img {
+    height: 1.8rem;
+  }
+
+  .hero__pool {
+    width: 120vw;
+    height: 22%;
+  }
+
+  .hero__cue {
+    display: none;
+  }
+
+  .manifesto {
+    padding-top: calc(6rem + var(--dome, 0) * 26vw);
+  }
+
+  .manifesto .arch--m1 {
+    right: -8vw;
+    width: 40vw;
+    height: 46%;
+  }
+
+  .manifesto .arch--m2 {
+    display: none;
+  }
+
+  .manifesto .shaft--m {
+    --w: 30vw;
+  }
+
+  .pillars {
+    padding-top: calc(5rem + var(--dome, 0) * 30vw);
+  }
+
+  .doors {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+    border-bottom: 0;
+  }
+
+  .door {
+    width: 78vw;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .door:nth-child(even) {
+    justify-self: end;
+  }
+
+  .door--0,
+  .door--1,
+  .door--2 {
+    --h: 23rem;
+    --k: 0;
+  }
+
+  .products__head {
+    min-height: calc(36vh + var(--dome, 0) * 34vw);
+    padding-top: calc(4rem + var(--dome, 0) * 22vw);
+  }
+
+  .products .arch--h1 {
+    left: -6vw;
+    width: 30vw;
+    height: 44%;
+  }
+
+  .products .arch--h2 {
+    right: -4vw;
+    width: 22vw;
+    height: 30%;
+  }
+
+  .portal {
+    height: 230vh;
+    --wi: 16vw;
+    --ti: 17vh;
+    --jx: calc(var(--sun) * -2.6vw);
+  }
+
+  .pc {
+    padding: 5.5rem var(--pad) 2rem;
+  }
+
+  .pc__line {
+    margin-bottom: 1.2rem;
+    font-size: 1.02rem;
+  }
+
+  .pc__facts {
+    grid-template-columns: 1fr;
+    max-width: 26rem;
+    gap: 0.7rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .pc__facts li {
+    padding-top: 0.6rem;
+    font-size: 0.94rem;
+  }
+
+  /* Legalia on a phone: the copy stands at the top of the window and the
+     captures pass along its floor, drawn sideways by the scroll. */
+  .portal--legalia .pc {
+    justify-content: flex-start;
+    padding-top: 5.2rem;
+  }
+
+  .portal--legalia .pc__name {
+    font-size: clamp(3.6rem, 19vw, 5.4rem);
+  }
+
+  .portal--legalia .pc__facts {
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .lm {
+    inset: auto 0 -3.2rem 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.9rem;
+    width: max-content;
+    padding-left: 1.2rem;
+    translate: calc((0.55 - var(--q, 1)) * 46vw) 0;
+  }
+
+  .lm__phone {
+    position: relative;
+    inset: auto;
+    --pw: 31vw;
+    --rot: 0deg;
+    flex: none;
+    translate: none;
+  }
+
+  .lm__phone--v {
+    --pw: 36vw;
+    order: -1;
+  }
+
+  .lm__phone--b {
+    margin-bottom: 1.4rem;
+  }
+
+  .svc__cell {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .svc__band {
+    display: none;
+  }
+
+  .svc .arch--v1 {
+    right: -14vw;
+    width: 54vw;
+    height: 46%;
+  }
+
+  /* The dial stands at the top; the four steps read down the screen. */
+  .proc {
+    height: 260vh;
+    --d: 92vw;
+  }
+
+  .proc__title {
+    top: 5.4rem;
+  }
+
+  .proc__dial {
+    top: 12.5rem;
+  }
+
+  .proc__steps {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-bottom: 1.2rem;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 3.4rem 1fr;
+    column-gap: 0.4rem;
+    align-items: baseline;
+    padding: 0.7rem 0 0.75rem;
+  }
+
+  .step__n {
+    grid-row: 1 / span 2;
+    font-size: 2rem;
+  }
+
+  .step__title {
+    margin-top: 0;
+    font-size: 1.1rem;
+  }
+
+  .step__text {
+    margin-top: 0.15rem;
+    font-size: 0.92rem;
+    text-wrap: pretty;
+  }
+
+  .plates {
+    grid-template-columns: 1fr;
+    row-gap: 3.2rem;
+  }
+
+  .plate,
+  .plate--0,
+  .plate--1,
+  .plate--2,
+  .plate--3,
+  .plate--4,
+  .plate--5,
+  .plate--6 {
+    grid-column: auto;
+    margin-top: 0;
+    width: 68vw;
+    --k: 0;
+  }
+
+  .plate:nth-child(even) {
+    justify-self: end;
+  }
+
+  .plate__card {
+    --jw: 2.4vw;
+  }
+
+  .chip {
+    height: 3.6rem;
+    padding: 0 1.4rem;
+  }
+
+  .chip img {
+    height: 1.5rem;
+  }
+
+  .chip.is-tall img {
+    height: 2.3rem;
+  }
+
+  .chips--a {
+    translate: calc(-50% + (var(--p, 0.5) - 0.5) * -60%) 0;
+  }
+
+  .chips--b {
+    translate: calc(-50% + (var(--p, 0.5) - 0.5) * 60%) 0;
+  }
+
+  .stats .arch--s1 {
+    left: 34vw;
+    width: 58vw;
+  }
+
+  .stats .arch--s2 {
+    display: none;
+  }
+
+  .stats__grid {
+    grid-template-columns: 1fr;
+    row-gap: 2.6rem;
+  }
+
+  .stat,
+  .stat--0,
+  .stat--1,
+  .stat--2,
+  .stat--3 {
+    grid-area: auto;
+    --k: 0;
+  }
+
+  .stat dd {
+    font-size: clamp(4.4rem, 21vw, 8rem);
+  }
+
+  .trust__grid,
+  .faq__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trust__head,
+  .faq__title {
+    position: static;
+  }
+
+  .trust .arch--t1 {
+    left: auto;
+    right: -10vw;
+    width: 44vw;
+    height: 40%;
+  }
+
+  .trust__list {
+    grid-template-columns: 1fr;
+    row-gap: 2.2rem;
+  }
+
+  .trust__item:nth-child(even) {
+    margin-top: 0;
+    margin-left: 14vw;
+  }
+
+  .faq__panel p {
+    padding-right: 0;
+  }
+
+  .final {
+    --wi: 21vw;
+  }
+
+  .footer__top {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sill {
+    height: 12vh;
+    margin-top: -12vh;
+  }
+}
+
+/* Settled state: nothing eases, nothing drifts; every portal stands open
+   (shared/motion sets --p to its rest value), the rooms follow one another in
+   normal flow (kit <Hold> never arms), the sun stays where sundial.ts put it
+   for each room, and all content is laid out and visible. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .svc__band,
+  .sill,
+  .pc--wall,
+  .portal__cast {
+    display: none;
+  }
+
+  .portal,
+  .final,
+  .proc {
+    height: auto;
+  }
+
+  .portal__stage,
+  .final__stage,
+  .proc__stage {
+    position: relative;
+    min-height: 100vh;
+    height: auto;
+  }
+
+  .pc {
+    position: relative;
+    min-height: 100vh;
+  }
+
+  .final__anchor {
+    top: 0;
+  }
+}

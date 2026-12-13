@@ -1,0 +1,340 @@
+/* <Corridor> — see Corridor.tsx for the geometry and the two states.
+
+   A wall is the arch-shaped hole plus the stone around it. The hole element
+   carries the shading: two offset inset shadows paint the wall's thickness
+   inside the opening — the left jamb and the soffit in shade, the right jamb
+   catching the light, which comes from the top left everywhere on this site;
+   its own background is the soft shadow the wall throws on whatever is
+   behind it. The stone is three plain rectangles (`.cor__stone`: above, left
+   and right of the opening's box), the floor a fourth, and a small outer
+   box-shadow fills the two corners between the arch and its box.
+   None of these values ever animates: per frame only `transform`, `opacity`
+   and `visibility` change. Depth is carried by that shading and by the floor
+   bands alone — there is no haze layer between the walls (the approved
+   picture is crisp; a fog plane per wall also cost a full-stage layer each).
+
+   Why rectangles and not one big box-shadow spread (which is what painted
+   the whole wall until 2026-12-13): every wall is its own GPU layer in the
+   3D scene, and Chrome only skips the texture for a tile it can prove is
+   one flat colour. A plain rectangle qualifies; a rounded shadow with the
+   element's shape clipped out of it does not, anywhere in the layer. With a
+   240vmax spread each wall was several screens of real texture: the GPU
+   process sat at 97% whenever the pointer tilted the scene, and every scroll
+   began with two or three 33ms frames while tiles were swapped (real Chrome,
+   120Hz Retina, 3456x1980 device pixels — headless frame timing sees none
+   of this). Built from rectangles the same walk holds 8.3ms frames with no
+   gap over 11ms. Keep any new wall decoration inside the opening's box.
+
+   Per-instance knobs (set them on the instance's class):
+     --a-w / --a-top   the opening, on the plane where things are life-size
+     --len             length of the scroll track once armed
+     --vp              eye level (the vanishing point) */
+
+.cor {
+  position: relative;
+  --a-w: 62vw;
+  --a-top: 6vh;
+  --a-floor: 100vh;
+  /* Eye level, as a fraction of the stage height (the stage is one viewport
+     tall, so the still state can also write it as a length). */
+  --vp-n: 0.58;
+  --vp: calc(var(--vp-n) * 100%);
+  /* The distance at which an arch just frames the viewport. Corridor.tsx
+     uses the same two numbers. */
+  --frame: 0.72;
+  /* How far the stone reaches around the opening (and the floor below it).
+     It has to cover what can be seen of a wall and no more: the nearest
+     wall must cover the viewport from at most distance 1.28 (the last
+     room's first wall), and a wall seen through the opening in front of it
+     shows at most ~2.3x that opening. To change it, or the geometry of a
+     corridor, repeat the check: paint `.sky` a flat magenta, walk both
+     corridors at several viewport shapes (wide, ultrawide, portrait, phone)
+     with the pointer in each corner, and compare every frame with the same
+     frame at 240vmax — no pixel may show sky where the larger wall showed
+     stone. */
+  --wall: 80vmax;
+  /* The outer shadow only fills the corners between the arch and its box:
+     the farthest point of a corner is (sqrt(2) - 1) = 0.414 radii from the
+     arc, and the radius is half the opening's width. */
+  --corner: calc(var(--a-w) * 0.22);
+  /* By how much neighbouring parts of a wall overlap (see .cor__stone). */
+  --lap: 4px;
+}
+
+.cor__stage {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--ground);
+  perspective: 1000px;
+  perspective-origin: 50% var(--vp);
+}
+
+.cor__world {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  transform-style: preserve-3d;
+  transform-origin: 50% var(--vp);
+}
+
+.cor__wall {
+  position: absolute;
+  left: calc(50% - var(--a-w) / 2);
+  top: var(--a-top);
+  width: var(--a-w);
+  height: calc(var(--a-floor) - var(--a-top));
+  border-radius: 999vmax 999vmax 0 0;
+  background: linear-gradient(124deg, color-mix(in oklab, black 26%, transparent) 0%, transparent 40%);
+  box-shadow:
+    inset 1.15vw 0.6vw 0 0 var(--shade),
+    inset -1.15vw 0.6vw 0 0 var(--lit),
+    0 0 0 var(--corner) var(--ground);
+  pointer-events: none;
+  /* The wall's parts stay separate layers (flat rectangles cost nothing as
+     such). Left to flatten, each wall would need them drawn into a
+     full-screen offscreen pass of its own before it could be placed in the
+     scene — eleven passes a frame on the home hero, fourteen if only the
+     wall is preserve-3d and its parts are not (a flat element inside a 3D
+     scene gets a pass of its own even when it has no children). With
+     preserve-3d on the wall AND on every part, each takes its place
+     directly; they share the wall's plane and keep their paint order. */
+  transform-style: preserve-3d;
+}
+
+.cor__stone,
+.cor__floor,
+.cor__floor::before,
+.cor__floor::after,
+.cor__pool {
+  transform-style: preserve-3d;
+}
+
+/* The stone around the opening's box. Every part is its own layer, and two
+   layers whose edges merely touch are each antialiased there and let a
+   hairline of whatever is behind them through. So parts never abut: the
+   side blocks reach `--lap` into the top block and the floor, and the floor
+   and the pool of light start `--lap` above the wall's foot. `--lap` is
+   large enough to survive the smallest scale a wall is drawn at (1/3.6). */
+.cor__stone {
+  position: absolute;
+  background: var(--ground);
+}
+
+.cor__stone--top {
+  left: calc(-1 * var(--wall));
+  right: calc(-1 * var(--wall));
+  bottom: 100%;
+  height: var(--wall);
+}
+
+.cor__stone--left,
+.cor__stone--right {
+  top: calc(-2 * var(--lap));
+  bottom: calc(-2 * var(--lap));
+  width: var(--wall);
+}
+
+.cor__stone--left {
+  right: 100%;
+}
+
+.cor__stone--right {
+  left: 100%;
+}
+
+/* The floor in front of each wall: a contact shadow at its foot, then lit
+   stone. Seen through the nearer openings, the bands step toward the eye. */
+.cor__floor {
+  position: absolute;
+  top: calc(100% - var(--lap));
+  left: calc(-1 * var(--wall));
+  right: calc(-1 * var(--wall));
+  height: var(--wall);
+}
+
+/* The floor is two parts so that all but a strip of it stays a flat colour
+   (see the header: a gradient anywhere in an element makes all of it
+   texture — the floors alone held 430MB on a Retina laptop): the lit stone,
+   and over its top edge the contact shadow at the wall's foot, which ends
+   in the stone's own colour. The stone starts below the shadow's top edge:
+   lying under it, its lighter colour would show through that edge's
+   antialiasing as a pale hairline along every wall's foot. */
+.cor__floor::before,
+.cor__floor::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.cor__floor::before {
+  top: calc(12vh - 2 * var(--lap));
+  bottom: 0;
+  background: var(--floor);
+}
+
+.cor__floor::after {
+  top: 0;
+  height: 12vh;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--ground) 70%, black), var(--floor));
+}
+
+/* Light falling through the opening onto the floor, leaning away from its
+   source. It also hides the contact shadow across the threshold. */
+.cor__pool {
+  position: absolute;
+  top: calc(100% - var(--lap));
+  left: 0;
+  width: 100%;
+  height: 52vh;
+  transform-origin: 50% 0;
+  transform: skewX(26deg);
+  background: linear-gradient(180deg, var(--lit) 0%, color-mix(in oklab, var(--lit) 0%, transparent) 100%);
+}
+
+.cor__plane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 6rem var(--pad) 8.5rem;
+  text-align: center;
+}
+
+.cor__front {
+  transform-style: preserve-3d;
+}
+
+.cor__overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  pointer-events: none;
+}
+
+.cor__after {
+  display: grid;
+  place-items: center;
+  padding: clamp(5rem, 16vh, 10rem) var(--pad);
+}
+
+/* ------------------------------------------------------------------ still
+   Server HTML and reduced motion: every plane is placed by CSS. --i is the
+   wall's index, --gap the spacing; the numbers are the ones draw() computes
+   for the walk's first frame.
+
+   The still picture is drawn FLAT. A plane parallel to the screen at
+   distance d projects as a plain 2D scale of 1/d about the vanishing point,
+   so `scale()` gives the identical picture to `translateZ` under
+   perspective — without making every wall its own 3D layer with a
+   screen-sized shadow to raster. That matters for the very first frame: measured
+   on the built home page (2026-12-13, phone profile, JS blocked) the 3D
+   still state painted 35ms later than a page without a corridor, which is
+   the difference between the first frame landing before the scripts arrive
+   or after them (see scripts/inline-css.mjs for why Lighthouse cares).
+   Real 3D starts when Corridor.tsx arms, in the same frame, at the same
+   positions. */
+
+.cor--still .cor__stage {
+  perspective: none;
+}
+
+.cor--still .cor__world,
+.cor--still .cor__wall,
+.cor--still .cor__wall > *,
+.cor--still .cor__floor::before,
+.cor--still .cor__floor::after,
+.cor--still .cor__front {
+  transform-style: flat;
+}
+
+.cor--still .cor__wall {
+  /* --back: how far behind its mark the camera stands (the arrival). */
+  transform: scale(calc(1 / (var(--frame) + var(--i) * var(--gap) + var(--back, 0))));
+  transform-origin: 50% calc(var(--vp-n) * 100vh - var(--a-top));
+  transform-origin: 50% calc(var(--vp-n) * 100svh - var(--a-top));
+}
+
+/* The arrival on a hard load. The first paint shows the colonnade from a
+   little further back — nothing hidden, nothing animating, nothing
+   composited — and Corridor.tsx brings it onto its mark as soon as it arms.
+   Only the walls BEHIND the type are set back (--back is INTRO of
+   Corridor.tsx): the first wall frames the viewport and the type hangs
+   life-size from the first frame on, so the headline is never scaled,
+   re-rastered or crossed by a jamb on its way in. Without script, or with
+   reduced motion, every wall simply stands on its mark. */
+.cor--arrive .cor__wall:not([data-near]) {
+  --back: 0.5;
+}
+
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  .cor--arrive .cor__wall:not([data-near]) {
+    --back: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ armed
+   Motion is on: a tall track, a sticky stage (never a GSAP pin), planes
+   stacked absolutely and placed per frame by Corridor.tsx. */
+
+.cor.is-armed {
+  height: var(--len, 320vh);
+}
+
+.cor.is-armed .cor__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+}
+
+.cor.is-armed .cor__world {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+
+.cor.is-armed .cor__plane {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+
+.cor.is-moving .cor__wall,
+.cor.is-moving .cor__plane {
+  will-change: transform;
+}
+
+@media (max-width: 860px) {
+  .cor {
+    --a-w: 66vw;
+    --a-top: 9vh;
+    --frame: 0.7;
+  }
+
+  .cor.is-armed {
+    height: var(--len-n, 300vh);
+  }
+
+  .cor__wall {
+    box-shadow:
+      inset 2.4vw 1.2vw 0 0 var(--shade),
+      inset -2.4vw 1.2vw 0 0 var(--lit),
+      0 0 0 var(--corner) var(--ground);
+  }
+
+  .cor__plane {
+    padding: 5rem 1.5rem 7.5rem;
+  }
+
+  /* The still colonnade is shorter on a phone, as the armed one is. */
+  .cor--still [data-far] {
+    display: none;
+  }
+}

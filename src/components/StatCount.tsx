@@ -1,47 +1,63 @@
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import { alreadySeen, useServerPainted } from '../motion/firstLoad'
+import { easeOut, gsap, ScrollTrigger } from '../motion/gsap'
 import { useReducedMotion } from '../motion/useReducedMotion'
 
-gsap.registerPlugin(ScrollTrigger)
+/**
+ * A number that counts up from 0 the first time it is seen. The final value
+ * is rendered up front (`value` + `suffix`), so the server HTML and reduced
+ * motion show the settled figure. Renders a bare `<span>` — style it from
+ * the parent. `StatCount` below is the ready-made figure-over-label block.
+ */
+export function Count({ value, suffix = '' }: { value: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const reduced = useReducedMotion()
+  const painted = useServerPainted()
+  const display = `${value}${suffix}`
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || reduced || alreadySeen(el, painted)) return
+    const state = { v: 0 }
+    const tween = gsap.to(state, {
+      v: value,
+      duration: 1.8,
+      ease: easeOut,
+      paused: true,
+      onUpdate: () => {
+        el.textContent = `${Math.round(state.v)}${suffix}`
+      },
+    })
+    const st = ScrollTrigger.create({
+      trigger: el,
+      start: 'top 92%',
+      once: true,
+      onEnter: () => {
+        el.textContent = `0${suffix}`
+        tween.play()
+      },
+    })
+    return () => {
+      st.kill()
+      tween.kill()
+      el.textContent = display
+    }
+  }, [reduced, painted, value, suffix, display])
+
+  return <span ref={ref}>{display}</span>
+}
 
 /**
- * Big mono digit that counts up from 0 to `value` once it enters the
- * viewport. The final number is rendered up front so SSG output and
- * reduced-motion visitors both see the settled value with no animation.
+ * A figure in the display serif over its hairline label, counting up on
+ * enter. Props: `value`, `suffix?` (e.g. ".000+"), `label`.
  */
 export function StatCount({ value, suffix = '', label }: { value: number; suffix?: string; label: string }) {
-  const numRef = useRef<HTMLSpanElement>(null)
-  const reduced = useReducedMotion()
-
-  useLayoutEffect(() => {
-    if (reduced || !numRef.current) return
-    const el = numRef.current
-    const obj = { val: value }
-
-    const tween = gsap.from(obj, {
-      val: 0,
-      snap: 'val',
-      duration: 1.4,
-      ease: 'power2.out',
-      onUpdate: () => {
-        el.textContent = `${Math.round(obj.val)}${suffix}`
-      },
-      scrollTrigger: { trigger: el, start: 'top 85%', once: true },
-    })
-
-    return () => {
-      tween.scrollTrigger?.kill()
-    }
-  }, [reduced, value, suffix])
-
   return (
     <div className="stat-count">
-      <span ref={numRef} className="stat-count__value">
-        {value}
-        {suffix}
+      <span className="stat-count__value">
+        <Count value={value} suffix={suffix} />
       </span>
-      <span className="stat-count__label mono-label">{label}</span>
+      <span className="stat-count__label">{label}</span>
     </div>
   )
 }

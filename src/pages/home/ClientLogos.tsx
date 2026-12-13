@@ -1,64 +1,48 @@
-import { useEffect, useRef, useState } from 'react'
-import { t, type Lang } from '../../i18n'
-import { CLIENTS } from '../../site/clients'
+import { type Lang, t } from '../../i18n'
+import { useReducedMotion } from '../../motion/useReducedMotion'
+import { useScrollVar } from '../../motion/useScrollVar'
+import { CLIENTS, type ClientLogo } from '../../site/clients'
+
+function Chip({ logo, hidden }: { logo: ClientLogo; hidden: boolean }) {
+  return (
+    <li className={`chip${logo.tall ? ' is-tall' : ''}${logo.plate === 'dark' ? ' is-dark' : ''}`}>
+      {/* width/height give the chip its final width before the lazy file
+          lands — see `srcW` in site/clients.ts. CSS still sets the size. */}
+      <img src={logo.src} alt={hidden ? '' : logo.name} width={logo.srcW} height={logo.srcH} loading="lazy" decoding="async" />
+    </li>
+  )
+}
+
+const REVERSED = [...CLIENTS].reverse()
 
 /**
- * The portfolio section's client marquee.
+ * Client and partner marks under the portfolio: two rows of chips drawn past
+ * each other by the page's own scroll (--p). NOTHING LOOPS — there is no
+ * running CSS animation here at all, so there is nothing to pause off
+ * screen: the old marquee's cost (an infinite animation re-ticked on every
+ * frame ScrollTrigger keeps alive, measured at 13.6% of a phone's main
+ * thread) cannot come back. tests/clients.test.tsx pins that.
  *
- * The scroll animation only runs while the strip is on screen. It looks free
- * (a compositor transform), but ScrollTrigger keeps a rAF alive for the whole
- * visit, so the browser produces a main frame every vsync and re-ticks every
- * *running* CSS animation in each one — off-screen and inside a
- * content-visibility-skipped section included. The 2026-09 weak-device pass
- * measured that on a phone profile (CPU x6), idle, with this strip 1500px
- * away: 120 style recalcs/s and 13.6% of the main thread, against 0 and 6.4%
- * with the animation paused. `onScreen` starts `true` so the no-JS /
- * pre-hydration markup still scrolls. Pinned by tests/clients.test.tsx.
+ * Settled state (server, reduced motion, no JS): one wrapped, centred row
+ * with every mark visible. The second row repeats the first in reverse and
+ * exists only for the armed, moving state; it is hidden from assistive tech.
  */
 export function ClientLogos({ lang }: { lang: Lang }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [onScreen, setOnScreen] = useState(true)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el || typeof IntersectionObserver === 'undefined') return
-    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), {
-      // Already moving by the time its first pixel scrolls in.
-      rootMargin: '120px',
-    })
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
-  // Two identical passes of the list, the second hidden from assistive tech:
-  // the CSS marquee translates the track by exactly -50%, so the seam lands
-  // where the copy begins and the loop is invisible.
-  const row = (hidden: boolean) => (
-    <ul className="marquee__row" aria-hidden={hidden || undefined}>
-      {CLIENTS.map(({ src, srcW, srcH, name, plate, tall }) => (
-        <li
-          className={`marquee__item marquee__item--${plate}${tall ? ' marquee__item--tall' : ''}`}
-          key={`${name}-${hidden}`}
-        >
-          {/* width/height give the chip its final width before the lazy file
-              lands — see `srcW` in site/clients.ts. CSS still sets the size. */}
-          <img src={src} alt={hidden ? '' : name} width={srcW} height={srcH} loading="lazy" decoding="async" />
-        </li>
-      ))}
-    </ul>
-  )
-
+  const reduced = useReducedMotion()
+  const ref = useScrollVar<HTMLDivElement>('--p')
   return (
-    <div
-      ref={ref}
-      className={onScreen ? 'marquee' : 'marquee marquee--offscreen'}
-      aria-label={t(lang, 'home.portfolio.clients')}
-      role="group"
-    >
-      <div className="marquee__track">
-        {row(false)}
-        {row(true)}
-      </div>
+    <div className={`clients${reduced ? '' : ' is-armed'}`} ref={ref}>
+      <p className="label label--quiet wrap">{t(lang, 'home.portfolio.clients')}</p>
+      <ul className="chips chips--a">
+        {CLIENTS.map((logo) => (
+          <Chip key={logo.name} logo={logo} hidden={false} />
+        ))}
+      </ul>
+      <ul className="chips chips--b" aria-hidden="true">
+        {REVERSED.map((logo) => (
+          <Chip key={logo.name} logo={logo} hidden />
+        ))}
+      </ul>
     </div>
   )
 }

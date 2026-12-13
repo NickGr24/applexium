@@ -1,0 +1,83 @@
+/* <Outro> (src/pages/cases/Outro.tsx): the last arch of a page. */
+
+.outro {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: min(96svh, 58rem);
+  margin-top: clamp(5rem, 16vh, 11rem);
+  /* The arch runs on under the footer's curve, so only the sides clip. */
+  overflow-x: clip;
+  --o-w: min(60vw, 60rem);
+}
+
+.outro__arch {
+  position: absolute;
+  left: calc(50% - var(--o-w) / 2);
+  top: 0;
+  bottom: calc(-1 * var(--footer-rise));
+  z-index: -1;
+  width: var(--o-w);
+  overflow: hidden;
+  border-radius: 999vmax 999vmax 0 0;
+  /* Seen from further back until the page reaches it. */
+  transform-origin: 50% 100%;
+  scale: calc(0.8 + var(--p, 1) * 0.2);
+}
+
+/* The wall's thickness inside the opening. */
+.outro__arch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 1.15vw 0.6vw 0 0 var(--shade),
+    inset -1.15vw 0.6vw 0 0 var(--lit);
+}
+
+.outro__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: calc(var(--o-w) - 6vw);
+  padding: 22vh 1.5rem 12vh;
+  text-align: center;
+}
+
+.outro__title {
+  max-width: 12em;
+  font-size: clamp(2.2rem, 5.2vw, 4.8rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.outro__text {
+  max-width: calc(38 * var(--ch));
+  margin: 1.5rem 0 2.2rem;
+  font-size: 1.12rem;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+@media (max-width: 860px) {
+  .outro {
+    min-height: min(88svh, 46rem);
+    --o-w: 90vw;
+  }
+
+  .outro__arch::after {
+    box-shadow:
+      inset 2.4vw 1.2vw 0 0 var(--shade),
+      inset -2.4vw 1.2vw 0 0 var(--lit);
+  }
+
+  .outro__body {
+    max-width: 80vw;
+    padding: 24vh 0.5rem 10vh;
+  }
+}

@@ -1,0 +1,130 @@
+/* A person standing in an arch (Portrait.tsx). The page gives the arch a
+   width; everything else is here.
+
+   Two openings, one behind the other. `.portrait` is the opening in the face
+   of the wall and never moves. `.portrait__back` is the same opening on the
+   far side of the wall: it sits a jamb's width toward the vanishing point
+   (`--side`) and follows the pointer a little (`--mx`), so the strip between
+   the two is the wall's thickness, shaded on the left and lit on the right
+   as everywhere on the site. The photograph is behind both.
+
+   Settled by default: without `--mx` the back opening rests at its offset. */
+
+.portrait {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 5;
+  overflow: hidden;
+  border-radius: 999vmax 999vmax 0 0;
+  /* The jamb and soffit faces between the two openings. */
+  background: linear-gradient(90deg, var(--shade) 0%, var(--shade) 58%, var(--lit) 100%);
+  --jamb: clamp(0.55rem, 1.05vw, 1rem);
+  /* The crop: where the face is, how close we stand. */
+  --pos: 50% 0%;
+  --face: 50% 32%;
+  --zoom: 1;
+}
+
+.portrait__back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--ground);
+  translate: calc((var(--side, 0) + var(--mx, 0) * 0.55) * var(--jamb)) calc(var(--jamb) * 0.5);
+}
+
+/* Wider than the opening by the pointer's travel, so the picture can drift
+   behind the wall without ever showing an edge. Anchored by --pos. */
+.portrait img {
+  position: absolute;
+  inset: 0 -5%;
+  width: 110%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos);
+  transform-origin: var(--origin, var(--face));
+  scale: var(--zoom);
+  translate: calc(var(--mx, 0) * var(--jamb) * 0.6) 0;
+  transition: scale 1.6s var(--ease);
+}
+
+/* Hard load: the picture settles back from a step closer. Nothing is hidden,
+   and `backwards` hands the property back to the cascade (the hover below)
+   when it ends. */
+.portrait.is-landed img {
+  animation: portrait-land 2.4s var(--ease) backwards;
+}
+
+@keyframes portrait-land {
+  from {
+    scale: calc(var(--zoom) * 1.05);
+  }
+}
+
+/* The veil that puts a daylight photograph in a navy room: the wall's shade
+   under the soffit, a falloff around the face, and the floor's dark rising
+   over the lower third. Flat colour only; the picture itself is untouched. */
+.portrait__tone {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--ground) 38%, transparent) 0%,
+      transparent 24%,
+      transparent 56%,
+      color-mix(in oklab, var(--ground) 72%, transparent) 84%,
+      var(--ground) 100%
+    ),
+    radial-gradient(
+      92% 62% at var(--face),
+      transparent 0%,
+      transparent 42%,
+      color-mix(in oklab, var(--ground) 56%, transparent) 100%
+    );
+}
+
+/* A breath of the room's blue over the whole picture, so warm evening light,
+   green daylight and a white studio read as one place. */
+.portrait__tone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--accent) 55%, var(--ground));
+  mix-blend-mode: soft-light;
+  opacity: 0.42;
+}
+
+@media (hover: hover) {
+  a:hover .portrait img {
+    scale: calc(var(--zoom) * 1.045);
+  }
+}
+
+/* ------------------------------------------------------------- the crops
+   Each source frames its person differently; these bring the three faces to
+   a comparable size and keep hair and chin clear of the arch at any width. */
+
+/* 691x1280, head against the top edge: shown from the top, full width. */
+.portrait--mircea {
+  --pos: 50% 0%;
+  --face: 46% 26%;
+}
+
+/* 640x640 with the face dead centre: the square is cut to its middle. */
+.portrait--nichita {
+  --pos: 51% 50%;
+  --face: 51% 46%;
+  --zoom: 1.12;
+}
+
+/* 467x560, a small figure in a wide studio: stepped closer. */
+.portrait--diana {
+  --pos: 40% 0%;
+  --face: 44% 27%;
+  --origin: 44% 10%;
+  --zoom: 1.3;
+}

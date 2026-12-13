@@ -1,163 +1,196 @@
-/* Projects — a single Section (header chrome + intro) framing a grid of
-   real client case studies, ported from `_legacy/index.html`'s
-   `.portfolio-grid` (see Projects.tsx's own comment for why, not from
-   `_legacy/projects.html`'s placeholder body). Card shape follows
-   `home.css`'s `.case`/`.case__media` (logo on its own light/dark chip,
-   `.photo-hover` for the calm hover — no shader distortion, per product
-   decision), extended here with the tag pill and dark-plate modifier that
-   Home's 3-card teaser never needed. The outer card itself borrows
-   `components.css`'s `.spotlight-card` language (radial gradient tracking
-   the pointer via --mx/--my, border that lights up on hover) rather than
-   the plain flat card the first pass shipped — `useSpotlightPointer` (see
-   Projects.tsx) is the same hook `SpotlightCard` uses internally. */
+/* /projects (src/pages/Projects.tsx): a wall of arched windows you walk
+   past. The windows themselves are <SiteWindow> (cases/site-window.css);
+   this file only places them along the wall.
 
-.projects-intro {
-  max-width: 56ch;
-  margin-bottom: 3rem;
-  color: var(--ink-dim);
-  font-size: 1.05rem;
-  line-height: 1.6;
-}
+   One ordered list in normal flow, in every state. A bay is a twelve-column
+   row: the window on one side, the text on the other, both standing on the
+   same floor line. Four bay shapes repeat, so near and far windows and left
+   and right sides alternate without a second pattern to maintain. */
 
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.75rem;
-}
-
-/* Same spotlight background/border formula as `components.css`'s
-   `.spotlight-card` — radial gradient centered on --mx/--my (written by
-   `useSpotlightPointer`, defaulting to the card's center before any pointer
-   move / on touch) over the raised panel colour, with the border lighting
-   up to brand-cyan on hover. Padding wraps the media/body/cta stack in that
-   panel rather than leaving them flush against the section background. */
-.project-card {
+.pj-head {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1.5rem;
-  color: inherit;
-  text-decoration: none;
-  border-radius: 16px;
-  background:
-    radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgb(36 94 254 / 0.14), transparent 65%),
-    var(--bg-raise);
-  border: 1px solid rgb(139 147 167 / 0.15);
-  transition: border-color 0.3s;
+  z-index: 1;
+  padding-top: clamp(7rem, 16vh, 9.5rem);
+  /* The first window rises beside the head; let the pointer through to it. */
+  pointer-events: none;
 }
 
-.project-card:hover {
-  border-color: rgb(31 205 255 / 0.4);
+.pj-head > * {
+  pointer-events: auto;
 }
 
-/* Whole card is the link target, same ring treatment as `.team-card` —
-   color/width come from global.css's default :focus-visible ring. */
-.project-card:focus-visible {
-  outline-offset: 6px;
-  border-radius: 18px;
-}
-
-.project-card__media {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  background: var(--bg-raise);
-  border: 1px solid rgb(139 147 167 / 0.15);
-  /* Query container for the cqw caps below — percentage max-height doesn't
-     resolve inside an auto-sized grid track (same fix as `.case__media`). */
-  container-type: inline-size;
-}
-
-/* Two ancestor classes beat `.photo-hover img`'s own `object-fit: cover` on
-   specificity alone (same trick `home.css`'s `.case .case__media img`
-   uses) — reliable regardless of chunk load order, unlike relying on
-   `projects.css` merely being imported after `components.css`. Logos need
-   `contain`, not `cover`: cropping a wordmark is never the right zoom. */
-.project-card .project-card__media img {
-  width: auto;
-  height: auto;
-  max-width: 76cqw;
-  /* Square marks (CMDA, Penița) hug this cap instead of ballooning into a
-     near-full-bleed plate; wide wordmarks stop at max-width first. */
-  max-height: 34cqw;
-  object-fit: contain;
-  padding: 0.9rem 1.1rem;
-  border-radius: 10px;
-  background: rgb(255 255 255 / 0.92);
-}
-
-/* Penița Dreptului's mark is white artwork — needs a dark chip instead of
-   the light one every other logo here sits on, same split as the marquee's
-   `marquee__item--dark` on the home page. */
-.project-card .project-card__media--dark img {
-  background: rgb(20 26 44 / 0.95);
-  border: 1px solid rgb(237 237 242 / 0.1);
-}
-
-.project-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.project-card__name {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
+.pj-head__title {
+  max-width: min(8.6em, 48%);
+  font-size: var(--t-hero);
   font-weight: 500;
-  color: var(--ink);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-wrap: balance;
 }
 
-.project-card__text {
-  color: var(--ink-dim);
-  font-size: 0.92rem;
-  line-height: 1.55;
+.pj-head__intro {
+  max-width: min(36rem, 40%);
+  margin-top: 1.6rem;
 }
 
-.project-card__tag {
-  color: var(--brand-cyan);
+.walk {
+  /* How far the first window rises beside the page head. Less than the
+     window's height minus its own text, so the two never meet. */
+  --lift: min(21vw, 19rem);
+  margin-top: calc(-1 * var(--lift));
 }
 
-.project-card__cta {
-  display: inline-flex;
+.bay {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+  align-items: end;
+  border-bottom: 1px solid var(--line);
+}
+
+.bay + .bay {
+  margin-top: clamp(4.5rem, 15vh, 10rem);
+}
+
+.bay__window,
+.bay__text {
+  grid-row: 1;
+}
+
+.bay__window {
+  display: block;
+}
+
+.bay__text {
+  padding-bottom: clamp(1.6rem, 4vh, 2.8rem);
+}
+
+/* Near, on the right. */
+.bay:nth-child(4n + 1) .bay__window {
+  grid-column: 7 / 13;
+}
+
+.bay:nth-child(4n + 1) .bay__text {
+  grid-column: 1 / 6;
+}
+
+/* Further, on the left. */
+.bay:nth-child(4n + 2) .bay__window {
+  grid-column: 2 / 7;
+}
+
+.bay:nth-child(4n + 2) .bay__text {
+  grid-column: 8 / 13;
+}
+
+/* Further, on the right. */
+.bay:nth-child(4n + 3) .bay__window {
+  grid-column: 8 / 13;
+}
+
+.bay:nth-child(4n + 3) .bay__text {
+  grid-column: 2 / 7;
+}
+
+/* Near, on the left. */
+.bay:nth-child(4n) .bay__window {
+  grid-column: 1 / 7;
+}
+
+.bay:nth-child(4n) .bay__text {
+  grid-column: 8 / 13;
+}
+
+.bay__name {
+  font-size: clamp(2.1rem, 4.4vw, 4.2rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.bay__line {
+  max-width: calc(34 * var(--ch));
+  margin-top: 1.1rem;
+  font-size: var(--t-lead);
+  line-height: 1.45;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.bay__tag {
+  margin-top: 0.9rem;
+}
+
+.bay__links {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
-  margin-top: auto;
-  padding-top: 0.2rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  color: var(--brand-cyan);
-  transition: gap 0.3s var(--ease-out);
+  gap: 1rem 1.8rem;
+  margin-top: 1.8rem;
 }
 
-.project-card:hover .project-card__cta,
-.project-card:focus-visible .project-card__cta {
-  gap: 0.75rem;
+/* The window answers the pointer: its sky comes a little closer. */
+.bay__window .sky {
+  transition: scale 1.4s var(--ease);
 }
 
-@media (max-width: 900px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (hover: hover) {
+  .bay__window:hover .sky {
+    scale: 1.08;
   }
 }
 
-@media (max-width: 620px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 860px) {
+  .pj-head {
+    padding-top: 6.5rem;
   }
 
-  .project-card__media {
-    aspect-ratio: 4 / 3;
+  .pj-head__title {
+    max-width: 9em;
+    font-size: clamp(2.2rem, 10.4vw, 3rem);
   }
-}
 
-/* Sub-headings that split the case studies from the other platforms. */
-.projects-subhead {
-  margin: 3rem 0 1.25rem;
-  color: var(--ink-dim);
-}
+  .pj-head__intro {
+    max-width: none;
+    margin-top: 1.2rem;
+  }
 
-.projects-subhead:first-of-type {
-  margin-top: 0;
+  .walk {
+    margin-top: 2.6rem;
+  }
+
+  /* One column: the window, then its text. The text stays first in the
+     document, so the order is reversed here, not in the markup. */
+  .bay {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 1.8rem;
+    padding-bottom: 2.2rem;
+  }
+
+  .bay + .bay {
+    margin-top: 3.4rem;
+  }
+
+  .bay__window {
+    width: 90%;
+  }
+
+  /* Windows step from one side of the wall to the other. */
+  .bay:nth-child(odd) .bay__window {
+    align-self: flex-end;
+  }
+
+  .bay__text {
+    padding-bottom: 0;
+  }
+
+  .bay__name {
+    font-size: clamp(2rem, 9.4vw, 2.7rem);
+  }
+
+  .bay__links {
+    margin-top: 1.4rem;
+  }
 }

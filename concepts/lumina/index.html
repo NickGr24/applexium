@@ -1,0 +1,39 @@
+<!doctype html>
+<!--
+  FORK A3 · LUMINĂ — direction contract
+
+  THESIS: the atrium is alive to the visitor. Light is the material: the cursor
+  pours it across the wall, one sun turns every shadow as you scroll, each room
+  rises over the last through an arch.
+  OWN-WORLD: Atrium's wall, grain, arch-only containers, Boska italic + Switzer
+  in one sentence; colour from shared palettes (default Salvie).
+  STORY: an institution meets a calm house that builds products and carries
+  their legal side, walks its rooms from morning to evening, books a talk.
+  FIRST VIEWPORT: the wall assembles as the sun swings to its morning angle:
+  three arches with long shadows, a shaft of light, the two-register headline,
+  one pill; the pointer leaves slow light behind it.
+  FORM: liquid light (React Bits SplashCursor, scoped), the sundial (one --sun
+  for all shadows), rooms rising through arches, glass lens, variable-weight
+  type. Seed a6dad3dc, direction pinned by the owner.
+-->
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#dfe5da" />
+    <title>Applexium — concept A3 · Lumină</title>
+    <link rel="icon" href="/favicon.ico" />
+    <!-- Prototype only: the winning concept self-hosts and subsets its faces
+         (scripts/fetch-fonts.sh), as the live site does. The variable files
+         (Boska 200–900 roman + italic, Switzer 100–900) are what lets the
+         type answer the pointer. -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=boska@1,2&f[]=switzer@1&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

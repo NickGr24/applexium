@@ -2,9 +2,9 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const DIR = 'public/fonts'
-// Fontshare already ships Clash Display / General Sans subset to Latin
-// (15–23 KB each); JetBrains Mono has to be subset by scripts/subset-fonts.sh
-// to land under the same budget. A full-glyph JetBrains Mono is ~92 KB.
+// Boska (italic 200, display only) and Switzer (400/500) from Fontshare, cut to Latin +
+// Romanian by scripts/subset-fonts.sh: 13–20 KB each. Unsubset, a Fontshare
+// face runs 25–45 KB and a full-glyph family far more.
 const BUDGET_BYTES = 40 * 1024
 
 const woff2Files = () => readdirSync(DIR).filter((f) => f.endsWith('.woff2')).sort()
